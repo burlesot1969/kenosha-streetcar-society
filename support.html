@@ -476,84 +476,37 @@
           </div>
         </div>
 
-        <!-- Secure Checkout Form (Right Column) -->
+        <!-- Safe Membership Portal Placeholder (Ready for Zeffy 0%-Fee Embed) -->
         <div class="lg:col-span-7" data-aos="fade-left">
-          <form onsubmit="processDigitalCheckout(event)" class="relative p-8 rounded-3xl bg-retroNavy-light/40 border-2 shadow-2xl space-y-6" style="border-color: #0A1C15;">
+          <div class="relative p-8 rounded-3xl bg-retroNavy-light/40 border-2 shadow-2xl space-y-6" style="border-color: rgba(212, 175, 55, 0.25);">
             
-            <div class="flex justify-between items-center border-b border-white/5 pb-4">
+            <div class="flex flex-wrap justify-between items-center gap-3 border-b border-white/10 pb-4">
               <div>
-                <h3 class="text-lg font-bold text-white font-sans">Secure Payment Portal</h3>
-                <p class="text-[10px] text-retroCream/50 font-mono">Selected: <span id="checkout-tier-label" class="text-retroAmber font-bold">Family Membership ($20)</span></p>
+                <h3 class="text-lg font-bold text-white font-sans">Digital Membership Portal</h3>
+                <p class="text-xs text-retroCream/60 font-mono mt-0.5">Selected: <span id="checkout-tier-label" class="text-retroAmber font-bold">Family Membership ($20 / year)</span></p>
               </div>
-              <span class="text-[10px] uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 px-2.5 py-0.5 rounded-full font-mono">SSL Encrypted</span>
+              <span class="text-[10px] uppercase tracking-wider bg-retroAmber/15 text-retroAmber border border-retroAmber/35 px-3 py-1 rounded-full font-mono font-bold">501(c)(3) Portal Launching Soon</span>
             </div>
 
-            <!-- Inputs -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="space-y-2">
-                <label class="block text-xs font-bold text-retroCream/70 uppercase tracking-wider">Full Name</label>
-                <input required type="text" placeholder="John Doe" class="w-full bg-retroNavy-dark border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
-              </div>
-              <div class="space-y-2">
-                <label class="block text-xs font-bold text-retroCream/70 uppercase tracking-wider">Email Address</label>
-                <input required type="email" placeholder="john@example.com" class="w-full bg-retroNavy-dark border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
-              </div>
-            </div>
-
-            <!-- Payment Method Tabs -->
-            <div class="space-y-2">
-              <label class="block text-xs font-bold text-retroCream/70 uppercase tracking-wider">Payment Method</label>
-              <div class="grid grid-cols-2 gap-3 p-1 rounded-xl bg-retroNavy-dark border border-white/5">
-                <button type="button" onclick="selectPaymentMethod('stripe')" id="btn-pay-stripe" class="py-2.5 rounded-lg text-xs font-bold transition duration-300 bg-white/5 text-white flex items-center justify-center space-x-2 border border-white/10">
-                  <span>💳</span> <span>Credit Card (Stripe)</span>
-                </button>
-                <button type="button" onclick="selectPaymentMethod('paypal')" id="btn-pay-paypal" class="py-2.5 rounded-lg text-xs font-bold transition duration-300 text-retroCream/70 hover:text-white flex items-center justify-center space-x-2">
-                  <span>🅿️</span> <span>PayPal</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Stripe Card Information Placeholder -->
-            <div id="stripe-container" class="space-y-4 p-5 rounded-2xl bg-retroNavy-dark/80 border border-white/5">
-              <div class="space-y-2">
-                <label class="block text-[10px] font-bold text-retroCream/50 uppercase tracking-wider">Card Number</label>
-                <div class="relative">
-                  <span class="absolute left-4 top-3.5 text-retroCream/40">💳</span>
-                  <input id="card-num" type="text" placeholder="4242 •••• •••• 4242" class="w-full bg-retroNavy-light border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-4">
-                <div class="space-y-2">
-                  <label class="block text-[10px] font-bold text-retroCream/50 uppercase tracking-wider">Expiration Date</label>
-                  <input id="card-exp" type="text" placeholder="MM / YY" class="w-full bg-retroNavy-light border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
-                </div>
-                <div class="space-y-2">
-                  <label class="block text-[10px] font-bold text-retroCream/50 uppercase tracking-wider">CVC</label>
-                  <input id="card-cvc" type="text" placeholder="•••" class="w-full bg-retroNavy-light border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
-                </div>
-              </div>
-            </div>
-
-            <!-- PayPal Placeholder (Hidden by default) -->
-            <div id="paypal-container" class="hidden p-6 rounded-2xl bg-retroNavy-dark/80 border border-white/5 text-center space-y-3">
-              <div class="text-3xl text-sky-400 font-bold font-sans italic">PayPal</div>
-              <p class="text-xs text-retroCream/60 font-light max-w-sm mx-auto leading-relaxed">
-                Clicking the button below will open a secure window to authorize payment through your PayPal account.
+            <div class="p-6 rounded-2xl bg-retroNavy-dark/80 border border-white/10 space-y-3">
+              <p class="text-sm text-retroCream/90 font-medium leading-relaxed">
+                Our 100% fee-free online membership &amp; auto-renewal checkout is being finalized with the Kenosha Streetcar Society Board so every dollar of your contribution goes directly to historic PCC streetcar preservation.
+              </p>
+              <p class="text-xs text-retroCream/65 font-light leading-relaxed">
+                Want to join or renew today? Click below to send a quick note to our membership team — we'll get you enrolled right away and notify you as soon as online card checkout goes live.
               </p>
             </div>
 
-            <!-- Submit Button -->
-            <button type="submit" class="w-full bg-[#D4AF37] hover:bg-[#D4AF37] text-retroNavy font-bold py-4 rounded-2xl text-sm uppercase tracking-wider shadow-lg shadow-[#D4AF37]/10 hover:shadow-xl hover:shadow-[#D4AF37]/30 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center space-x-2">
-              <span>Complete Purchase</span> <span class="font-mono" id="btn-total-label">($20.00)</span>
-            </button>
+            <a id="membership-email-btn" href="mailto:kenoshastreetcarsociety@gmail.com?subject=KSS%20Family%20Membership%20(%2420%2Fyr)" class="w-full bg-[#D4AF37] hover:bg-retroAmber text-retroNavy font-bold py-4 rounded-2xl text-sm uppercase tracking-wider shadow-lg shadow-[#D4AF37]/15 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center space-x-2">
+              <span>Request Enrollment</span> <span class="font-mono" id="btn-total-label">($20.00 / yr)</span>
+            </a>
 
-            <!-- SSL Trust Seals -->
-            <div class="flex justify-between items-center text-[10px] text-retroCream/30 pt-2 font-mono">
-              <span>🔒 256-bit SSL Connection</span>
-              <span>100% of proceeds go directly to PCC maintenance</span>
+            <div class="flex flex-wrap justify-between items-center gap-2 text-[10px] text-retroCream/40 pt-1 font-mono">
+              <span>✓ Registered 501(c)(3) Non-Profit</span>
+              <span>100% of proceeds support PCC streetcar preservation</span>
             </div>
 
-          </form>
+          </div>
         </div>
 
       </div>
@@ -626,7 +579,7 @@
                 <span class="text-[10px] tracking-wider uppercase font-bold text-retroOrange font-mono">Apparel & Gifts</span>
                 <h3 class="text-serif text-xl font-bold text-white">Mite Graphics Shop</h3>
                 <p class="text-xs text-retroCream/70 leading-relaxed font-light">
-                  Specializes in graphic designs representing the Kenosha Streetcar Line. Purchase customizable retro T-shirts, buttons, mugs, mugs, and pins online.
+                  Specializes in graphic designs representing the Kenosha Streetcar Line. Purchase customizable retro T-shirts, buttons, mugs, and pins online.
                 </p>
               </div>
               <div class="pt-4 border-t border-white/5 flex justify-between items-center">
@@ -649,27 +602,14 @@
         <h2 class="text-display text-4xl font-extrabold text-white">Fund a PCC Restoration</h2>
         <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-2"></div>
         <p class="text-sm text-retroCream/80 leading-relaxed font-light">
-          KSS is a registered non-profit organization. Every dollar contributed goes directly toward parts, mechanical restoration, paint conservation, and public slide show presentations. Choose a mock amount below to pledge your support.
+          KSS is a registered 501(c)(3) non-profit organization. Every dollar contributed goes directly toward parts, mechanical restoration, paint conservation, and free public history programs. Our 100% fee-free online donation portal is launching soon!
         </p>
       </div>
 
-      <!-- Mock Donation Choices -->
-      <div class="flex flex-wrap justify-center gap-4 max-w-lg mx-auto">
-        <button onclick="alert('Thank you for pledging $10 to the Kenosha Streetcar Society!')" class="px-6 py-3.5 bg-white/5 hover:bg-retroOrange hover:text-white border border-white/10 hover:border-retroOrange/50 text-retroCream font-bold rounded-xl shadow-sm text-sm transition duration-300">
-          $10
-        </button>
-        <button onclick="alert('Thank you for pledging $25 to the Kenosha Streetcar Society!')" class="px-6 py-3.5 bg-white/5 hover:bg-retroOrange hover:text-white border border-white/10 hover:border-retroOrange/50 text-retroCream font-bold rounded-xl shadow-sm text-sm transition duration-300">
-          $25
-        </button>
-        <button onclick="alert('Thank you for pledging $50 to the Kenosha Streetcar Society!')" class="px-6 py-3.5 bg-white/5 hover:bg-retroOrange hover:text-white border border-white/10 hover:border-retroOrange/50 text-retroCream font-bold rounded-xl shadow-sm text-sm transition duration-300">
-          $50
-        </button>
-        <button onclick="alert('Thank you for pledging $100 to the Kenosha Streetcar Society!')" class="px-6 py-3.5 bg-white/5 hover:bg-retroOrange hover:text-white border border-white/10 hover:border-retroOrange/50 text-retroCream font-bold rounded-xl shadow-sm text-sm transition duration-300">
-          $100
-        </button>
-        <button onclick="let amt=prompt('Enter custom donation amount ($):'); if(amt) alert('Thank you for pledging $'+amt+' to the Kenosha Streetcar Society!')" class="px-6 py-3.5 border-2 border-retroOrange text-retroOrange hover:bg-retroOrange-dark hover:text-white font-bold rounded-xl text-sm transition duration-300">
-          Custom Amount
-        </button>
+      <div class="flex justify-center">
+        <a href="mailto:kenoshastreetcarsociety@gmail.com?subject=PCC%20Restoration%20Donation%20Inquiry" class="inline-flex items-center space-x-2 px-7 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-retroNavy font-bold rounded-xl shadow-lg text-sm uppercase tracking-wider transition duration-300">
+          <span>Email KSS About a Tax-Deductible Donation</span>
+        </a>
       </div>
     </section>
 
@@ -774,7 +714,9 @@
         badgeSustaining.classList.remove('bg-[#D4AF37]', 'text-retroNavy');
         badgeSustaining.classList.add('text-transparent');
 
-        document.getElementById('checkout-tier-label').innerText = 'Family Membership ($20)';
+        document.getElementById('checkout-tier-label').innerText = 'Family Membership ($20 / year)';
+        const emailBtn = document.getElementById('membership-email-btn');
+        if (emailBtn) emailBtn.href = 'mailto:kenoshastreetcarsociety@gmail.com?subject=KSS%20Family%20Membership%20(%2420%2Fyr)';
       } else {
         cardSustaining.classList.add('border-[#D4AF37]', 'bg-retroNavy-light/80');
         cardSustaining.classList.remove('border-white/5', 'bg-retroNavy-light/30');
@@ -786,43 +728,12 @@
         badgeFamily.classList.remove('bg-[#D4AF37]', 'text-retroNavy');
         badgeFamily.classList.add('text-transparent');
 
-        document.getElementById('checkout-tier-label').innerText = 'Sustaining Membership ($50)';
+        document.getElementById('checkout-tier-label').innerText = 'Sustaining Membership ($50 / year)';
+        const emailBtn = document.getElementById('membership-email-btn');
+        if (emailBtn) emailBtn.href = 'mailto:kenoshastreetcarsociety@gmail.com?subject=KSS%20Sustaining%20Membership%20(%2450%2Fyr)';
       }
 
-      document.getElementById('btn-total-label').innerText = `($${price}.00)`;
-    }
-
-    // Selected Payment Method State
-    let selectedPayment = 'stripe';
-
-    function selectPaymentMethod(method) {
-      selectedPayment = method;
-      const btnStripe = document.getElementById('btn-pay-stripe');
-      const btnPaypal = document.getElementById('btn-pay-paypal');
-      const stripeContainer = document.getElementById('stripe-container');
-      const paypalContainer = document.getElementById('paypal-container');
-
-      if (method === 'stripe') {
-        btnStripe.classList.add('bg-white/5', 'text-white', 'border', 'border-white/10');
-        btnStripe.classList.remove('text-retroCream/70');
-        btnPaypal.classList.remove('bg-white/5', 'text-white', 'border', 'border-white/10');
-        btnPaypal.classList.add('text-retroCream/70');
-        stripeContainer.classList.remove('hidden');
-        paypalContainer.classList.add('hidden');
-      } else {
-        btnPaypal.classList.add('bg-white/5', 'text-white', 'border', 'border-white/10');
-        btnPaypal.classList.remove('text-retroCream/70');
-        btnStripe.classList.remove('bg-white/5', 'text-white', 'border', 'border-white/10');
-        btnStripe.classList.add('text-retroCream/70');
-        paypalContainer.classList.remove('hidden');
-        stripeContainer.classList.add('hidden');
-      }
-    }
-
-    // Process Checkout
-    function processDigitalCheckout(event) {
-      event.preventDefault();
-      alert(`Thank you for your support! Your digital payment of $${selectedPrice}.00 was processed successfully. Welcome to the Kenosha Streetcar Society!`);
+      document.getElementById('btn-total-label').innerText = `($${price}.00 / yr)`;
     }
   </script>
 
