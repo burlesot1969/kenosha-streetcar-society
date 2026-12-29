@@ -415,37 +415,39 @@
             
             <!-- QR Card & Interactive Triggers -->
             <div class="flex flex-col sm:flex-row items-stretch gap-6 pt-4">
-              <!-- QR Code Mockup Graphic -->
-              <div class="bg-white p-4 rounded-2xl flex flex-col items-center justify-center border border-retroAmber/30 shadow-2xl max-w-[160px] mx-auto sm:mx-0 group cursor-pointer" onclick="openPinModal()">
-                <div class="w-28 h-28 flex items-center justify-center relative">
-                  <svg class="w-full h-full text-retroNavy transition-transform duration-300 group-hover:scale-95" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <rect x="5" y="5" width="22" height="22" rx="2" stroke-width="4"/>
-                    <rect x="11" y="11" width="10" height="10" fill="currentColor"/>
-                    <rect x="73" y="5" width="22" height="22" rx="2" stroke-width="4"/>
-                    <rect x="79" y="11" width="10" height="10" fill="currentColor"/>
-                    <rect x="5" y="73" width="22" height="22" rx="2" stroke-width="4"/>
-                    <rect x="11" y="79" width="10" height="10" fill="currentColor"/>
-                    <path d="M38 10h10v5H38zm15 15h12v4H53zM10 38v10h5V38zm38 20h10v10H48zm12-10h8v8h-8zm18 10h12v5H78zm0 18v8h8v-8zm10 0h5v12h-5zm-30 0h12v4H58zm-15-5h8v8h-8zm15-18h4v12h-4zm20-15h4v12h-4z" fill="currentColor"/>
-                  </svg>
-                  <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-retroNavy/90 text-retroAmber font-bold text-xs rounded-lg text-center p-1">
-                    Scan / Click
+              <!-- Live Scannable QR Code -->
+              <div class="bg-white p-3.5 rounded-2xl flex flex-col items-center justify-center border border-retroAmber/30 shadow-2xl max-w-[164px] mx-auto sm:mx-0 group cursor-pointer" onclick="openPinModal()" title="Scan with your phone camera or click to check in">
+                <div class="w-32 h-32 flex items-center justify-center relative">
+                  <img src="Assets/qr-codes/guestbook-general.svg" alt="Scan QR Code to Drop a Pin on the Kenosha Streetcar Society Guestbook" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-95">
+                  <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-retroNavy/90 text-retroAmber font-bold text-xs rounded-lg text-center p-2">
+                    Scan on Phone<br>or Click Here
                   </div>
                 </div>
-                <div class="text-[9px] uppercase tracking-widest text-retroNavy/60 font-extrabold mt-3 text-center">
-                  Seat 14 Guestbook
+                <div class="text-[9px] uppercase tracking-widest text-retroNavy/70 font-extrabold mt-2 text-center">
+                  Scan to Check In
                 </div>
               </div>
               
-              <!-- Button Controls -->
+              <!-- Button Controls & Live Stats -->
               <div class="flex-1 flex flex-col justify-center space-y-3">
-                <button onclick="openPinModal()" class="w-full px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-white rounded-xl font-bold shadow-lg shadow-retroOrange/20 hover:shadow-xl hover:shadow-retroOrange/45 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center space-x-2">
+                <button onclick="openPinModal()" class="w-full px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-retroNavy rounded-xl font-bold shadow-lg shadow-retroOrange/20 hover:shadow-xl hover:shadow-retroOrange/45 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center space-x-2">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
                   </svg>
                   <span>Drop Your Pin Digitally</span>
                 </button>
-                <div class="text-[11px] text-retroCream/50 italic text-center sm:text-left">
+                <div class="grid grid-cols-2 gap-2.5 pt-1 font-sans">
+                  <div class="bg-retroNavy/60 border border-white/10 rounded-xl px-3 py-2 text-center">
+                    <div id="guestbook-rider-count" class="text-lg font-extrabold text-retroAmber leading-tight">--</div>
+                    <div class="text-[10px] uppercase tracking-widest text-retroCream/50">Riders Pinned</div>
+                  </div>
+                  <div class="bg-retroNavy/60 border border-white/10 rounded-xl px-3 py-2 text-center">
+                    <div id="guestbook-country-count" class="text-lg font-extrabold text-retroOrange leading-tight">--</div>
+                    <div class="text-[10px] uppercase tracking-widest text-retroCream/50">Countries</div>
+                  </div>
+                </div>
+                <div id="guestbook-sync-note" class="text-[11px] text-retroCream/50 italic text-center sm:text-left">
                   Pins added are rendered live in gold on the globe.
                 </div>
               </div>
@@ -991,56 +993,67 @@
     <div class="absolute inset-0 bg-retroNavy/85 backdrop-blur-md" onclick="closePinModal()"></div>
     
     <!-- Modal content container -->
-    <div class="glass-card text-retroCream rounded-3xl p-8 border border-retroOrange/30 shadow-2xl relative max-w-md w-full mx-6 z-10 animate-float neon-border" style="animation-duration: 10s">
-      <button onclick="closePinModal()" class="absolute right-6 top-6 text-retroCream/50 hover:text-white transition-colors">
+    <div class="glass-card text-retroCream rounded-3xl p-7 sm:p-8 border border-retroOrange/30 shadow-2xl relative max-w-md w-full mx-4 sm:mx-6 z-10 neon-border max-h-[90vh] overflow-y-auto">
+      <button onclick="closePinModal()" class="absolute right-6 top-6 text-retroCream/50 hover:text-white transition-colors" aria-label="Close check-in dialog">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
         </svg>
       </button>
       
       <div class="space-y-4">
-        <div class="w-12 h-12 rounded-full bg-retroOrange/10 flex items-center justify-center text-retroOrange">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
-          </svg>
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-full bg-retroOrange/10 flex items-center justify-center text-retroOrange flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+            </svg>
+          </div>
+          <div id="modal-car-badge" class="hidden inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-retroAmber/15 border border-retroAmber/35 text-retroAmber text-[11px] font-bold uppercase tracking-wider font-sans">
+            <span>🚃</span>
+            <span id="modal-car-badge-text">Aboard PCC Car</span>
+          </div>
         </div>
         
         <h3 class="text-display text-2xl font-bold text-white">
           Register Your <span class="text-retroAmber italic">Journey</span>
         </h3>
         
-        <p class="text-xs text-retroCream/60 leading-relaxed font-light font-sans">
-          Let us know where you are visiting from. Submitting the form will immediately drop a custom glowing gold pin at your location on the ridership globe.
+        <p class="text-xs text-retroCream/65 leading-relaxed font-light font-sans">
+          Tell us where you're visiting from! Start typing any city or town in the world and pick a match to drop your glowing gold pin on the live ridership globe.
         </p>
         
-        <form id="pin-form" onsubmit="submitPin(event)" class="space-y-4 pt-2 font-sans">
+        <form id="pin-form" onsubmit="submitPin(event)" class="space-y-4 pt-1 font-sans">
           <div>
-            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-name">Your Name</label>
-            <input required id="user-name" placeholder="e.g. Eleanor Vance" class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors" type="text">
+            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-name">Your Name (or First Name)</label>
+            <input required maxlength="60" id="user-name" placeholder="e.g. Eleanor V." class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors" type="text" autocomplete="given-name">
           </div>
           
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-location">Origin City & Country</label>
-            <input required id="user-location" placeholder="e.g. Melbourne, Australia" class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors" type="text" list="popular-cities">
-            <!-- Autocomplete datalist helper -->
-            <datalist id="popular-cities">
-              <option value="Melbourne, Australia"></option>
-              <option value="London, United Kingdom"></option>
-              <option value="Paris, France"></option>
-              <option value="Tokyo, Japan"></option>
-              <option value="San Francisco, USA"></option>
-              <option value="Cincinnati, USA"></option>
-              <option value="Chicago, USA"></option>
-              <option value="Munich, Germany"></option>
-              <option value="Toronto, Canada"></option>
-              <option value="Sydney, Australia"></option>
-            </datalist>
+          <div class="relative">
+            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-location">Hometown (City, State / Country)</label>
+            <input required maxlength="100" id="user-location" placeholder="Start typing any city (e.g. Racine, WI)" class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors" type="text" autocomplete="off" oninput="handleCityInput(this.value)">
+            <div id="city-suggestions" class="hidden absolute left-0 right-0 mt-1.5 bg-[#0a1d16] border border-retroOrange/30 rounded-xl shadow-2xl overflow-hidden z-30 max-h-52 overflow-y-auto divide-y divide-white/5"></div>
+            <p id="city-selected-hint" class="hidden text-[11px] text-retroOrange mt-1.5 font-medium"></p>
           </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-car">Streetcar You Rode <span class="text-retroCream/40 font-normal normal-case">(optional)</span></label>
+            <select id="user-car" class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors">
+              <option value="">Not sure / General visit</option>
+              <option value="2185">PCC 2185 — Philadelphia (SEPTA)</option>
+              <option value="4606">PCC 4606 — Chicago (Green Hornet)</option>
+              <option value="4609">PCC 4609 — Pittsburgh</option>
+              <option value="4610">PCC 4610 — Toronto (TTC)</option>
+              <option value="4615">PCC 4615 — Johnstown / Kenosha</option>
+              <option value="4616">PCC 4616 — Cincinnati (Ohio Queen)</option>
+              <option value="4617">PCC 4617 — San Francisco (Muni)</option>
+            </select>
+          </div>
+
+          <p id="pin-form-error" class="hidden text-xs text-red-400 bg-red-950/50 border border-red-400/30 rounded-xl px-3.5 py-2.5"></p>
           
-          <button type="submit" class="w-full mt-4 px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-white rounded-xl font-bold transition-all shadow-md hover:shadow-xl flex items-center justify-center space-x-2">
-            <span>Drop Pin & Navigate Globe</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button id="pin-submit-btn" type="submit" class="w-full mt-2 px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-retroNavy rounded-xl font-bold transition-all shadow-md hover:shadow-xl flex items-center justify-center space-x-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="pin-submit-label">Drop Pin &amp; Navigate Globe</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
             </svg>
           </button>
@@ -1384,65 +1397,253 @@
       audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
     }
 
-    // 4. Section A: Globe.gl 3D World Visualization
-    let globeInstance = null;
-    let visitorPins = [
-      { lat: 42.5847, lng: -87.8212, label: 'Eleanor V. - Kenosha, WI (Home Base)' },
-      { lat: 39.1031, lng: -84.5120, label: 'Thomas G. - Cincinnati, OH' },
-      { lat: 41.8781, lng: -87.6298, label: 'Sarah M. - Chicago, IL' },
-      { lat: 37.7749, lng: -122.4194, label: 'Marcus D. - San Francisco, CA' },
-      { lat: 51.5074, lng: -0.1278, label: 'Nico S. - London, United Kingdom' },
-      { lat: 35.6762, lng: 139.6503, label: 'Kenji Y. - Tokyo, Japan' },
-      { lat: -33.8688, lng: 151.2093, label: 'Olivia R. - Sydney, Australia' },
-      { lat: 48.1351, lng: 11.5820, label: 'Hans B. - Munich, Germany' },
-      { lat: 43.6532, lng: -79.3832, label: 'Aria P. - Toronto, Canada' }
+    // 4. Section A: Live Global Ridership Guestbook (Google Sheets + Open-Meteo Geocoding)
+    // Paste your deployed Google Apps Script Web App URL below (see docs/guestbook-apps-script.js)
+    const GUESTBOOK_API_URL = '';
+    const LOCAL_CACHE_KEY = 'kss_guestbook_pins_v1';
+
+    const FLEET_LABELS = {
+      '2185': 'PCC 2185 — Philadelphia',
+      '4606': 'PCC 4606 — Chicago',
+      '4609': 'PCC 4609 — Pittsburgh',
+      '4610': 'PCC 4610 — Toronto',
+      '4615': 'PCC 4615 — Johnstown / Kenosha',
+      '4616': 'PCC 4616 — Cincinnati',
+      '4617': 'PCC 4617 — San Francisco'
+    };
+
+    const US_STATES = {
+      al: 'alabama', ak: 'alaska', az: 'arizona', ar: 'arkansas', ca: 'california',
+      co: 'colorado', ct: 'connecticut', de: 'delaware', fl: 'florida', ga: 'georgia',
+      hi: 'hawaii', id: 'idaho', il: 'illinois', in: 'indiana', ia: 'iowa',
+      ks: 'kansas', ky: 'kentucky', la: 'louisiana', me: 'maine', md: 'maryland',
+      ma: 'massachusetts', mi: 'michigan', mn: 'minnesota', ms: 'mississippi', mo: 'missouri',
+      mt: 'montana', ne: 'nebraska', nv: 'nevada', nh: 'new hampshire', nj: 'new jersey',
+      nm: 'new mexico', ny: 'new york', nc: 'north carolina', nd: 'north dakota', oh: 'ohio',
+      ok: 'oklahoma', or: 'oregon', pa: 'pennsylvania', ri: 'rhode island', sc: 'south carolina',
+      sd: 'south dakota', tn: 'tennessee', tx: 'texas', ut: 'utah', vt: 'vermont',
+      va: 'virginia', wa: 'washington', wv: 'west virginia', wi: 'wisconsin', wy: 'wyoming',
+      dc: 'district of columbia'
+    };
+
+    const SEED_PINS = [
+      { lat: 42.5847, lng: -87.8212, name: 'Kenosha Streetcar Society', location: 'Kenosha, Wisconsin, United States', country: 'United States', car: '4615', label: 'Kenosha Streetcar Society — Kenosha, WI (Home Base)' },
+      { lat: 39.1031, lng: -84.5120, name: 'Thomas G.', location: 'Cincinnati, Ohio, United States', country: 'United States', car: '4616', label: 'Thomas G. — Cincinnati, OH' },
+      { lat: 41.8781, lng: -87.6298, name: 'Sarah M.', location: 'Chicago, Illinois, United States', country: 'United States', car: '4606', label: 'Sarah M. — Chicago, IL' },
+      { lat: 37.7749, lng: -122.4194, name: 'Marcus D.', location: 'San Francisco, California, United States', country: 'United States', car: '4617', label: 'Marcus D. — San Francisco, CA' },
+      { lat: 51.5074, lng: -0.1278, name: 'Nico S.', location: 'London, United Kingdom', country: 'United Kingdom', car: '', label: 'Nico S. — London, United Kingdom' },
+      { lat: 35.6762, lng: 139.6503, name: 'Kenji Y.', location: 'Tokyo, Japan', country: 'Japan', car: '', label: 'Kenji Y. — Tokyo, Japan' },
+      { lat: -33.8688, lng: 151.2093, name: 'Olivia R.', location: 'Sydney, Australia', country: 'Australia', car: '', label: 'Olivia R. — Sydney, Australia' },
+      { lat: 48.1351, lng: 11.5820, name: 'Hans B.', location: 'Munich, Germany', country: 'Germany', car: '', label: 'Hans B. — Munich, Germany' },
+      { lat: 43.6532, lng: -79.3832, name: 'Aria P.', location: 'Toronto, Canada', country: 'Canada', car: '4610', label: 'Aria P. — Toronto, Canada' }
     ];
 
-    // Popular cities coordinates dictionary for custom user entries
-    const citiesCoordinates = {
-      "melbourne": { lat: -37.8136, lng: 144.9631 },
-      "melbourne, australia": { lat: -37.8136, lng: 144.9631 },
-      "paris": { lat: 48.8566, lng: 2.3522 },
-      "paris, france": { lat: 48.8566, lng: 2.3522 },
-      "berlin": { lat: 52.5200, lng: 13.4050 },
-      "berlin, germany": { lat: 52.5200, lng: 13.4050 },
-      "rome": { lat: 41.9028, lng: 12.4964 },
-      "rome, italy": { lat: 41.9028, lng: 12.4964 },
-      "london": { lat: 51.5074, lng: -0.1278 },
-      "london, united kingdom": { lat: 51.5074, lng: -0.1278 },
-      "tokyo": { lat: 35.6762, lng: 139.6503 },
-      "tokyo, japan": { lat: 35.6762, lng: 139.6503 },
-      "seoul": { lat: 37.5665, lng: 126.9780 },
-      "seoul, south korea": { lat: 37.5665, lng: 126.9780 },
-      "singapore": { lat: 1.3521, lng: 103.8198 },
-      "toronto": { lat: 43.6532, lng: -79.3832 },
-      "toronto, canada": { lat: 43.6532, lng: -79.3832 },
-      "vancouver": { lat: 49.2827, lng: -123.1207 },
-      "vancouver, canada": { lat: 49.2827, lng: -123.1207 },
-      "new york": { lat: 40.7128, lng: -74.0060 },
-      "new york city": { lat: 40.7128, lng: -74.0060 },
-      "nyc": { lat: 40.7128, lng: -74.0060 },
-      "los angeles": { lat: 34.0522, lng: -118.2437 },
-      "los angeles, usa": { lat: 34.0522, lng: -118.2437 },
-      "la": { lat: 34.0522, lng: -118.2437 },
-      "miami": { lat: 25.7617, lng: -80.1918 },
-      "boston": { lat: 42.3601, lng: -71.0589 },
-      "seattle": { lat: 47.6062, lng: -122.3321 },
-      "chicago": { lat: 41.8781, lng: -87.6298 },
-      "cincinnati": { lat: 39.1031, lng: -84.5120 },
-      "kenosha": { lat: 42.5847, lng: -87.8212 },
-      "rio de janeiro": { lat: -22.9068, lng: -43.1729 },
-      "buenos aires": { lat: -34.6037, lng: -58.3816 },
-      "cape town": { lat: -33.9249, lng: 18.4241 },
-      "cairo": { lat: 30.0444, lng: 31.2357 },
-      "mumbai": { lat: 19.0760, lng: 72.8777 },
-      "delhi": { lat: 28.6139, lng: 77.2090 },
-      "shanghai": { lat: 31.2304, lng: 121.4737 },
-      "beijing": { lat: 39.9042, lng: 116.4074 },
-      "sydney": { lat: -33.8688, lng: 151.2093 },
-      "sydney, australia": { lat: -33.8688, lng: 151.2093 },
-      "auckland": { lat: -36.8485, lng: 174.7633 }
-    };
+    let globeInstance = null;
+    let visitorPins = [];
+    let selectedPlace = null;
+    let citySearchTimer = null;
+    let citySearchAbort = null;
+
+    function formatPinLabel(pin) {
+      const carSuffix = pin.car && FLEET_LABELS[pin.car] ? ` (PCC ${pin.car})` : '';
+      return pin.label || `${pin.name} — ${pin.location}${carSuffix}`;
+    }
+
+    function updateRidershipStats() {
+      const riderEl = document.getElementById('guestbook-rider-count');
+      const countryEl = document.getElementById('guestbook-country-count');
+      if (riderEl) riderEl.textContent = visitorPins.length.toLocaleString();
+      if (countryEl) {
+        const countries = new Set(
+          visitorPins
+            .map(p => (p.country || '').trim().toLowerCase())
+            .filter(Boolean)
+        );
+        countryEl.textContent = Math.max(1, countries.size).toLocaleString();
+      }
+    }
+
+    function loadLocalCachedPins() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalCachedPins(pins) {
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(pins.slice(-500)));
+      } catch (e) {}
+    }
+
+    function renderPinsOnGlobe() {
+      updateRidershipStats();
+      if (globeInstance) {
+        globeInstance.htmlElementsData(visitorPins);
+      }
+    }
+
+    async function loadLiveGuestbookPins() {
+      const noteEl = document.getElementById('guestbook-sync-note');
+      const cached = loadLocalCachedPins();
+
+      if (!GUESTBOOK_API_URL) {
+        visitorPins = [...SEED_PINS, ...cached];
+        renderPinsOnGlobe();
+        return;
+      }
+
+      // Show cached or seed pins immediately while live sheet loads
+      visitorPins = cached.length ? cached : [...SEED_PINS];
+      renderPinsOnGlobe();
+
+      try {
+        const resp = await fetch(GUESTBOOK_API_URL, { method: 'GET' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        const rows = Array.isArray(data.pins) ? data.pins : [];
+        const validRows = rows
+          .filter(r => Number.isFinite(Number(r.lat)) && Number.isFinite(Number(r.lng)))
+          .map(r => ({
+            lat: Number(r.lat),
+            lng: Number(r.lng),
+            name: String(r.name || 'Guest').slice(0, 60),
+            location: String(r.location || '').slice(0, 100),
+            country: String(r.country || '').slice(0, 60),
+            car: String(r.car || '').slice(0, 10),
+            label: formatPinLabel(r)
+          }));
+
+        visitorPins = validRows.length ? validRows : [...SEED_PINS];
+        saveLocalCachedPins(visitorPins);
+        renderPinsOnGlobe();
+        if (noteEl) noteEl.textContent = 'Synced live with the Kenosha Streetcar Society Guestbook.';
+      } catch (err) {
+        console.warn('Guestbook sync fallback:', err);
+      }
+    }
+
+    async function searchCities(rawQuery) {
+      const cleaned = rawQuery.trim();
+      if (cleaned.length < 2) return [];
+
+      // Split "City, State/Country" so Open-Meteo gets the city token while we rank by region/country
+      const parts = cleaned.split(',').map(s => s.trim()).filter(Boolean);
+      const cityQuery = parts[0];
+      const filterTerms = parts.slice(1).map(t => {
+        const low = t.toLowerCase();
+        return US_STATES[low] || low;
+      });
+
+      if (citySearchAbort) citySearchAbort.abort();
+      citySearchAbort = new AbortController();
+
+      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityQuery)}&count=10&language=en&format=json`;
+      const resp = await fetch(url, { signal: citySearchAbort.signal });
+      if (!resp.ok) return [];
+      const data = await resp.json();
+      let results = Array.isArray(data.results) ? data.results : [];
+
+      if (filterTerms.length && results.length) {
+        const filtered = results.filter(r => {
+          const hay = [r.admin1, r.admin2, r.country, r.country_code].filter(Boolean).join(' ').toLowerCase();
+          return filterTerms.every(term => hay.includes(term));
+        });
+        if (filtered.length) results = filtered;
+      }
+
+      return results.slice(0, 6).map(r => {
+        const labelParts = [r.name, r.admin1, r.country].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
+        return {
+          city: r.name,
+          region: r.admin1 || '',
+          country: r.country || '',
+          lat: Number(r.latitude),
+          lng: Number(r.longitude),
+          display: labelParts.join(', ')
+        };
+      });
+    }
+
+    function handleCityInput(value) {
+      selectedPlace = null;
+      const hint = document.getElementById('city-selected-hint');
+      const list = document.getElementById('city-suggestions');
+      const errBox = document.getElementById('pin-form-error');
+      if (hint) hint.classList.add('hidden');
+      if (errBox) errBox.classList.add('hidden');
+
+      clearTimeout(citySearchTimer);
+      if (value.trim().length < 2) {
+        if (list) {
+          list.innerHTML = '';
+          list.classList.add('hidden');
+        }
+        return;
+      }
+
+      citySearchTimer = setTimeout(async () => {
+        try {
+          const matches = await searchCities(value);
+          renderCitySuggestions(matches);
+        } catch (err) {
+          if (err && err.name !== 'AbortError') console.warn('City lookup error:', err);
+        }
+      }, 220);
+    }
+
+    function renderCitySuggestions(matches) {
+      const list = document.getElementById('city-suggestions');
+      if (!list) return;
+      list.innerHTML = '';
+
+      if (!matches.length) {
+        const empty = document.createElement('div');
+        empty.className = 'px-4 py-3 text-xs text-retroCream/50 italic';
+        empty.textContent = 'No matching cities found — try typing just your city name.';
+        list.appendChild(empty);
+        list.classList.remove('hidden');
+        return;
+      }
+
+      matches.forEach(place => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-2.5 hover:bg-retroOrange/15 transition-colors flex items-center justify-between gap-2';
+
+        const left = document.createElement('span');
+        left.className = 'text-xs text-retroCream font-medium truncate';
+        left.textContent = place.display;
+
+        const right = document.createElement('span');
+        right.className = 'text-[10px] font-mono text-retroAmber/80 flex-shrink-0';
+        right.textContent = `${place.lat.toFixed(1)}°, ${place.lng.toFixed(1)}°`;
+
+        btn.appendChild(left);
+        btn.appendChild(right);
+        btn.addEventListener('click', () => selectCity(place));
+        list.appendChild(btn);
+      });
+
+      list.classList.remove('hidden');
+    }
+
+    function selectCity(place) {
+      selectedPlace = place;
+      const input = document.getElementById('user-location');
+      const list = document.getElementById('city-suggestions');
+      const hint = document.getElementById('city-selected-hint');
+      if (input) input.value = place.display;
+      if (list) list.classList.add('hidden');
+      if (hint) {
+        hint.textContent = `✓ Pinned to ${place.display} (${place.lat.toFixed(2)}°, ${place.lng.toFixed(2)}°)`;
+        hint.classList.remove('hidden');
+      }
+    }
 
     function initGlobe() {
       const container = document.getElementById('globeViz');
@@ -1465,10 +1666,13 @@
         .htmlElement(d => {
           const el = document.createElement('div');
           el.className = 'pin-wrapper';
-          el.innerHTML = `
-            <div class="glowing-pin"></div>
-            <div class="pin-tooltip font-sans">${d.label}</div>
-          `;
+          const dot = document.createElement('div');
+          dot.className = 'glowing-pin';
+          const tip = document.createElement('div');
+          tip.className = 'pin-tooltip font-sans';
+          tip.textContent = formatPinLabel(d);
+          el.appendChild(dot);
+          el.appendChild(tip);
           return el;
         })
         .htmlElementVisibilityModifier((el, isVisible) => {
@@ -1479,7 +1683,7 @@
       globeInstance.controls().autoRotateSpeed = 0.6;
       globeInstance.controls().enableZoom = false; 
       
-      globeInstance.pointOfView({ altitude: 2.2 });
+      globeInstance.pointOfView({ lat: 42.58, lng: -87.82, altitude: 2.2 });
       
       setTimeout(() => {
         if (loader) {
@@ -1510,58 +1714,126 @@
     }
 
     // Modal Control Functions
-    function openPinModal() {
-      document.getElementById('pin-modal').classList.remove('hidden');
+    function openPinModal(preselectCar = '') {
+      const modal = document.getElementById('pin-modal');
+      const carSelect = document.getElementById('user-car');
+      const carBadge = document.getElementById('modal-car-badge');
+      const carBadgeText = document.getElementById('modal-car-badge-text');
+
+      if (preselectCar && FLEET_LABELS[preselectCar]) {
+        if (carSelect) carSelect.value = preselectCar;
+        if (carBadge && carBadgeText) {
+          carBadgeText.textContent = `Aboard ${FLEET_LABELS[preselectCar]}`;
+          carBadge.classList.remove('hidden');
+        }
+      }
+      modal.classList.remove('hidden');
     }
     
     function closePinModal() {
       document.getElementById('pin-modal').classList.add('hidden');
+      const list = document.getElementById('city-suggestions');
+      if (list) list.classList.add('hidden');
+    }
+
+    function handleCheckinUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const checkin = params.get('checkin');
+      const car = (params.get('car') || '').replace(/[^0-9]/g, '');
+      if (checkin === '1' || checkin === 'true' || car) {
+        setTimeout(() => openPinModal(car), 450);
+      }
     }
     
-    function submitPin(event) {
+    async function submitPin(event) {
       event.preventDefault();
       
       const nameInput = document.getElementById('user-name');
       const locationInput = document.getElementById('user-location');
-      
+      const carInput = document.getElementById('user-car');
+      const submitBtn = document.getElementById('pin-submit-btn');
+      const submitLabel = document.getElementById('pin-submit-label');
+      const errBox = document.getElementById('pin-form-error');
+
       const name = nameInput.value.trim();
       const locationText = locationInput.value.trim();
-      const searchKey = locationText.toLowerCase();
-      
-      let lat, lng;
-      
-      if (citiesCoordinates[searchKey]) {
-        lat = citiesCoordinates[searchKey].lat;
-        lng = citiesCoordinates[searchKey].lng;
-      } else {
-        lat = Math.random() * 100 - 50; 
-        lng = Math.random() * 260 - 130; 
-      }
-      
-      const newPin = {
-        lat,
-        lng,
-        label: `${name} - ${locationText}`
-      };
-      
-      visitorPins.push(newPin);
-      globeInstance.controls().autoRotate = false;
-      globeInstance.htmlElementsData(visitorPins);
-      
-      closePinModal();
-      globeInstance.pointOfView({ lat, lng, altitude: 1.8 }, 2000);
-      
-      showToast(`${name} registered from ${locationText}!`);
-      
-      nameInput.value = '';
-      locationInput.value = '';
-      
-      setTimeout(() => {
-        globeInstance.pointOfView({ altitude: 2.2 }, 2000);
+      const car = carInput ? carInput.value : '';
+
+      if (errBox) errBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Finding your city...';
+
+      try {
+        let place = selectedPlace;
+        if (!place) {
+          const matches = await searchCities(locationText);
+          if (!matches.length) {
+            throw new Error('Could not find that city. Please type a city name (for example, "Kenosha, WI" or "London") and choose from the dropdown.');
+          }
+          place = matches[0];
+        }
+
+        const newPin = {
+          name,
+          location: place.display,
+          city: place.city,
+          region: place.region,
+          country: place.country,
+          lat: place.lat,
+          lng: place.lng,
+          car,
+          label: formatPinLabel({ name, location: place.display, car })
+        };
+
+        if (GUESTBOOK_API_URL) {
+          submitLabel.textContent = 'Saving pin...';
+          // text/plain avoids CORS preflight on Google Apps Script Web Apps
+          await fetch(GUESTBOOK_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(newPin)
+          });
+        } else {
+          const existingLocal = loadLocalCachedPins();
+          existingLocal.push(newPin);
+          saveLocalCachedPins(existingLocal);
+        }
+
+        visitorPins.push(newPin);
+        if (GUESTBOOK_API_URL) saveLocalCachedPins(visitorPins);
+        renderPinsOnGlobe();
+
+        closePinModal();
+        if (globeInstance) {
+          globeInstance.controls().autoRotate = false;
+          globeInstance.pointOfView({ lat: newPin.lat, lng: newPin.lng, altitude: 1.75 }, 1800);
+        }
+
+        showToast(`${name} checked in from ${place.display}!`);
+
+        nameInput.value = '';
+        locationInput.value = '';
+        selectedPlace = null;
+        const hint = document.getElementById('city-selected-hint');
+        if (hint) hint.classList.add('hidden');
+
         setTimeout(() => {
-          globeInstance.controls().autoRotate = true;
-        }, 2000);
-      }, 6000);
+          if (globeInstance) {
+            globeInstance.pointOfView({ altitude: 2.2 }, 1800);
+            setTimeout(() => {
+              if (globeInstance) globeInstance.controls().autoRotate = true;
+            }, 1800);
+          }
+        }, 5500);
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err.message || 'Could not save your pin right now. Please try again.';
+          errBox.classList.remove('hidden');
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Drop Pin & Navigate Globe';
+      }
     }
     
     function showToast(text) {
@@ -1661,7 +1933,9 @@
     // On Load Initializations
     window.addEventListener('DOMContentLoaded', () => {
       initGlobe();
+      loadLiveGuestbookPins();
       setupPlayers();
+      handleCheckinUrlParams();
     });
   </script>
 

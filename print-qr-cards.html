@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printable Streetcar Seat QR Cards | Kenosha Streetcar Society</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #081711;
+      color: #FAF6EE;
+      font-family: 'Jost', sans-serif;
+    }
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      padding: 18px 22px;
+      background: #0E2C22;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar h1 {
+      margin: 0;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+    .toolbar p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: rgba(250, 246, 238, 0.72);
+    }
+    .print-btn {
+      background: #F39C12;
+      color: #081711;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: #081711;
+      color: #FAF6EE;
+      border: 3px solid #D4AF37;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .eyebrow {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #A3E4D7;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: #FFFFFF;
+    }
+    .subtitle {
+      font-size: 0.82rem;
+      color: rgba(250, 246, 238, 0.82);
+      margin: 0 0 14px;
+      line-height: 1.35;
+    }
+    .qr-box {
+      background: #FFFFFF;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #F39C12;
+      width: 176px;
+      height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .car-pill {
+      display: inline-block;
+      background: rgba(243, 156, 18, 0.16);
+      border: 1px solid rgba(243, 156, 18, 0.5);
+      color: #F9D178;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .url {
+      font-size: 0.7rem;
+      color: rgba(250, 246, 238, 0.65);
+      font-family: monospace;
+    }
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar { display: none; }
+      .grid {
+        max-width: 100%;
+        gap: 14px;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <h1>Kenosha Streetcar Society — Printable Seat QR Cards</h1>
+      <p>Print on cardstock &amp; laminate (4 cards per US Letter page). Each car's QR automatically tags that PCC car in the live guestbook.</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print QR Cards</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="eyebrow">Kenosha Streetcar Society</div>
+      <h2 class="title">Where Are You Visiting From?</h2>
+      <p class="subtitle">Scan to drop your glowing gold pin on our live global ridership globe!</p>
+      <div class="qr-box"><img src="Assets/qr-codes/car-2185.svg" alt="QR Code for PCC 2185"></div>
+      <div class="car-pill">PCC 2185 · Philadelphia</div>
+      <div class="url">kenoshastreetcarsociety.com</div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Kenosha Streetcar Society</div>
+      <h2 class="title">Where Are You Visiting From?</h2>
+      <p class="subtitle">Scan to drop your glowing gold pin on our live global ridership globe!</p>
+      <div class="qr-box"><img src="Assets/qr-codes/car-4606.svg" alt="QR Code for PCC 4606"></div>
+      <div class="car-pill">PCC 4606 · Chicago Green Hornet</div>
+      <div class="url">kenoshastreetcarsociety.com</div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Kenosha Streetcar Society</div>
+      <h2 class="title">Where Are You Visiting From?</h2>
+      <p class="subtitle">Scan to drop your glowing gold pin on our live global ridership globe!</p>
+      <div class="qr-box"><img src="Assets/qr-codes/car-4609.svg" alt="QR Code for PCC 4609"></div>
+      <div class="car-pill">PCC 4609 · Pittsburgh</div>
+      <div class="url">kenoshastreetcarsociety.com</div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Kenosha Streetcar Society</div>
+      <h2 class="title">Where Are You Visiting From?</h2>
+      <p class="subtitle">Scan to drop your glowing gold pin on our live global ridership globe!</p>
+      <div class="qr-box"><img src="Assets/qr-codes/car-4610.svg" alt="QR Code for PCC 4610"></div>
+      <div class="car-pill">PCC 4610 · Toronto TTC</div>
+      <div class="url">kenoshastreetcarsociety.com</div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Kenosha Streetcar Society</div>
+      <h2 class="title">Where Are You Visiting From?</h2>
+      <p class="subtitle">Scan to drop your glowing gold pin on our live global ridership globe!</p>
+      <div class="qr-box"><img src="Assets/qr-codes/car-4615.svg" alt="QR Code for PCC 4615"></div>
+      <div class="car-pill">PCC 4615 · Johnstown / Kenosha</div>
+      <div class="url">kenoshastreetcarsociety.com</div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Kenosha Streetcar Society</div>
+      <h2 class="title">Where Are You Visiting From?</h2>
+      <p class="subtitle">Scan to drop your glowing gold pin on our live global ridership globe!</p>
+      <div class="qr-box"><img src="Assets/qr-codes/car-4616.svg" alt="QR Code for PCC 4616"></div>
+      <div class="car-pill">PCC 4616 · Cincinnati Ohio Queen</div>
+      <div class="url">kenoshastreetcarsociety.com</div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Kenosha Streetcar Society</div>
+      <h2 class="title">Where Are You Visiting From?</h2>
+      <p class="subtitle">Scan to drop your glowing gold pin on our live global ridership globe!</p>
+      <div class="qr-box"><img src="Assets/qr-codes/car-4617.svg" alt="QR Code for PCC 4617"></div>
+      <div class="car-pill">PCC 4617 · San Francisco Muni</div>
+      <div class="url">kenoshastreetcarsociety.com</div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Kenosha Streetcar Society</div>
+      <h2 class="title">Where Are You Visiting From?</h2>
+      <p class="subtitle">Scan to drop your glowing gold pin on our live global ridership globe!</p>
+      <div class="qr-box"><img src="Assets/qr-codes/guestbook-general.svg" alt="General Guestbook QR Code"></div>
+      <div class="car-pill">General Station / Event Sign</div>
+      <div class="url">kenoshastreetcarsociety.com</div>
+    </div>
+  </div>
+</body>
+</html>
