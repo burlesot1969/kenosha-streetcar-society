@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    localStorage.removeItem('theme');
+    document.documentElement.classList.remove('light');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenosha Streetcar Society | Ride & Schedule</title>
+  <meta name="description" content="Timetables, fares, route maps, and accessibility details for riding Kenosha's historic PCC HarborPark loop.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Google Fonts: Josefin Sans, Jost, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Jost:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            retroOrange: { DEFAULT: '#A3E4D7', light: '#C8F2EA', dark: '#6AAB9E' },
+            retroAmber: { DEFAULT: '#F39C12', light: '#F9D178', dark: '#A76900' },
+            retroNavy: { DEFAULT: '#081711', light: '#12261E', dark: '#040A07' },
+            retroCream: '#FAF6EE',
+            retroTeal: '#0E2C22',
+            glassBg: 'rgba(8, 23, 17, 0.65)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Jost"', 'sans-serif'],
+            display: ['"Josefin Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/css">
+    body {
+      background-color: #081711;
+      color: #FAF6EE;
+      font-family: 'Jost', sans-serif;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(163, 228, 215, 0.035) 1.5px, transparent 0);
+      background-size: 32px 32px;
+    }
+    .text-display { font-family: 'Josefin Sans', sans-serif; }
+
+    /* 3D Tactile Card Tilt effect */
+    .tilt-card {
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .tilt-card:hover {
+      transform: translateY(-6px) scale(1.01) rotateX(1deg) rotateY(1deg);
+      border-color: rgba(255, 107, 53, 0.25) !important;
+    }
+
+    /* Rotating Trolley Wheel Micro-interaction */
+    .hover-spin-wheel {
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .group:hover .hover-spin-wheel, button:hover .hover-spin-wheel, a:hover .hover-spin-wheel {
+      transform: rotate(360deg);
+    }
+
+    /* Flowing SVG Rail Tracks */
+    .flowing-track {
+      stroke-dasharray: 8, 5;
+      animation: trackFlow 25s linear infinite;
+    }
+    @keyframes trackFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -1000; }
+    }
+    
+    .flowing-track-ccw {
+      stroke-dasharray: 8, 6;
+      animation: trackFlowCCW 20s linear infinite;
+    }
+    @keyframes trackFlowCCW {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 1000; }
+    }
+    
+    /* Film Grain Effect */
+    .film-grain {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Glow utilities */
+    .glow-orange {
+      box-shadow: 0 0 40px rgba(255, 107, 53, 0.15);
+    }
+    .glow-amber:hover {
+      box-shadow: 0 0 30px rgba(255, 182, 39, 0.3);
+    }
+
+    /* Neon border */
+    .neon-border {
+      position: relative;
+    }
+    .neon-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, #A3E4D7, #F39C12, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism styling */
+    .glass-card {
+      background: rgba(22, 54, 43, 0.65); /* Lighter deep forest green translucency */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(163, 228, 215, 0.2); /* Glowing mint border */
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #081711;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #16362b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A3E4D7;
+    }
+  
+    /* Light Mode Specific Overrides */
+    .light {
+      --bg-color: #FAF6EE;
+      --text-color: #1F2937;
+    }
+    
+    .light body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    /* Light mode glass cards override */
+    .light .glass-card {
+      background: rgba(255, 255, 255, 0.75) !important;
+      border: 1px solid rgba(14, 44, 34, 0.1) !important;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Light mode scrollbars */
+    .light ::-webkit-scrollbar-track {
+      background: #FAF6EE !important;
+    }
+    .light ::-webkit-scrollbar-thumb {
+      background: #D4CFC5 !important;
+    }
+    
+    /* Light mode titles and text readability */
+    .light .text-white {
+      color: #0E2C22 !important; /* Deep forest green */
+    }
+    .light .text-retroCream {
+      color: #1F2937 !important; /* Charcoal */
+    }
+    .light .text-retroCream\/80 {
+      color: rgba(31, 41, 55, 0.8) !important;
+    }
+    .light .text-retroCream\/60 {
+      color: rgba(31, 41, 55, 0.6) !important;
+    }
+    .light .text-retroCream\/50 {
+      color: rgba(31, 41, 55, 0.5) !important;
+    }
+    .light .text-retroCream\/40 {
+      color: rgba(31, 41, 55, 0.4) !important;
+    }
+    .light .border-white\/5 {
+      border-color: rgba(14, 44, 34, 0.08) !important;
+    }
+    .light .border-white\/10 {
+      border-color: rgba(14, 44, 34, 0.15) !important;
+    }
+    .light .bg-retroNavy\/30 {
+      background-color: rgba(250, 246, 238, 0.9) !important;
+    }
+    .light .bg-retroNavy\/20 {
+      background-color: rgba(250, 246, 238, 0.5) !important;
+    }
+    .light .bg-white\/5 {
+      background-color: rgba(14, 44, 34, 0.04) !important;
+    }
+  
+    /* Direct tag overrides for header navigation links in light mode */
+    .light header nav a {
+      color: #1F2937 !important;
+    }
+    .light header nav a:hover {
+      color: #F39C12 !important;
+    }
+    .light #mobile-menu a {
+      color: #1F2937 !important;
+    }
+    .light #mobile-menu a:hover {
+      color: #F39C12 !important;
+    }
+    .light #mobile-toggle {
+      color: #1F2937 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-retroOrange selection:text-white">
+  
+  <div class="film-grain"></div>
+
+  <!-- Colorful Heritage Header Stripe -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-yellow-500 via-green-600 to-blue-600 z-50"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full transition-all duration-300 glass-card border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a class='flex items-center space-x-3 group' href='index.html'>
+          <div class="w-11 h-11 bg-retroOrange rounded-xl flex items-center justify-center text-white shadow-lg shadow-retroOrange/20 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105">
+            <span class="text-display text-2xl font-bold tracking-tighter">K</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg leading-none font-bold tracking-tight text-white font-sans group-hover:text-retroOrange transition-colors">Kenosha Streetcar</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-retroAmber font-extrabold">Society</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a class='text-retroCream/80 hover:text-retroOrange transition-colors font-medium tracking-wide text-sm' href='index.html'>Home</a>
+          <a class='text-retroOrange font-semibold tracking-wide text-sm border-b-2 border-retroOrange pb-1' href='ride.html'>Ride & Schedule</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='fleet.html'>The Fleet</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='experience.html'>Experience</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='events.html'>Events & Charters</a>
+        </nav>
+
+        <!-- Right Side Desktop Actions (Support Button + Bell) -->
+        <div class="flex items-center space-x-4">
+          <a class='hidden md:inline-flex px-5 py-2 rounded-full bg-[#D4AF37] text-white hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-md shadow-[#D4AF37]/15 hover:shadow-lg hover:shadow-[#D4AF37]/30 border border-[#D4AF37]/30' href='support.html' style='font-family: \'Jost\', sans-serif;'>
+            Support & Shop
+          </a>
+          
+          
+          <button onclick="ringTrolleyBell()" id="bell-btn" class="p-2.5 rounded-xl bg-white/5 hover:bg-retroOrange/10 border border-white/10 hover:border-retroOrange/30 text-retroAmber hover:text-retroOrange transition-all duration-300" title="Ring the Trolley Bell!">
+            <svg class="w-5 h-5 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-toggle" class="md:hidden p-2 text-retroCream/80 hover:text-white" onclick="toggleMobileMenu()">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+    
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-card border-b border-white/10 px-6 py-4 space-y-3">
+      <a class='block text-retroCream/80 hover:text-white py-1' href='index.html'>Home</a>
+      <a class='block text-retroOrange font-bold py-1' href='ride.html'>Ride & Schedule</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='fleet.html'>The Fleet</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='experience.html'>Experience</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='support.html'>Support & Shop</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='events.html'>Events & Charters</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    
+    <!-- Section A: Editorial Page Header -->
+    <section class="py-16 bg-retroNavy-light/40 border-b border-white/5 relative overflow-hidden">
+      <!-- Glow ambient background -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-retroOrange/5 filter blur-[80px]"></div>
+
+      <div class="max-w-4xl mx-auto px-6 text-center space-y-4 relative z-10" data-aos="fade-up">
+        <span class="text-xs uppercase tracking-widest text-retroAmber font-extrabold">Visitor Guide</span>
+        <h1 class="text-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+          Plan Your <span class="bg-gradient-to-r from-retroOrange via-retroAmber to-retroOrange bg-clip-text text-transparent italic">Journey.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-retroCream/70 max-w-2xl mx-auto font-light leading-relaxed">
+          Experience the scenic 2-mile HarborPark loop along the Lake Michigan shoreline.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section B: Fares & Schedule Matrix -->
+    <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Fares Card -->
+        <div class="glass-card rounded-3xl p-8 border border-white/5 flex flex-col justify-between hover:border-retroOrange/30 transition-all duration-300 shadow-xl tilt-card glow-orange" data-aos="fade-up" data-aos-delay="100">
+          <div class="space-y-4">
+            <span class="text-[10px] tracking-widest font-extrabold uppercase text-retroOrange">PCC Transit</span>
+            <h3 class="text-display text-2xl font-bold text-white">Fares</h3>
+            <div class="w-8 h-[1.5px] bg-retroOrange/40"></div>
+            <p class="text-sm text-retroCream/70 font-light leading-relaxed">
+              KSS maintains historic affordability. Purchase stubs directly from the motorman upon boarding.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-white/5 mt-8 space-y-3 font-sans">
+            <div class="flex justify-between items-baseline text-sm">
+              <span class="text-retroCream/60">Standard (Ages 13+)</span>
+              <span class="font-bold text-retroOrange">$1.00</span>
+            </div>
+            <div class="flex justify-between items-baseline text-sm">
+              <span class="text-retroCream/60">All-Day Pass</span>
+              <span class="font-bold text-retroOrange">$3.50</span>
+            </div>
+            <div class="flex justify-between items-baseline text-sm">
+              <span class="text-retroCream/60">Children (12 & Under)</span>
+              <span class="font-bold text-retroAmber uppercase tracking-wider text-[10px]">Free</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operating Schedule Card -->
+        <div class="glass-card rounded-3xl p-8 border border-white/5 flex flex-col justify-between hover:border-retroAmber/30 transition-all duration-300 shadow-xl tilt-card glow-orange" data-aos="fade-up" data-aos-delay="200">
+          <div class="space-y-4">
+            <span class="text-[10px] tracking-widest font-extrabold uppercase text-retroAmber">Loop Operations</span>
+            <h3 class="text-display text-2xl font-bold text-white">Operating Schedule</h3>
+            <div class="w-8 h-[1.5px] bg-retroAmber/40"></div>
+            <p class="text-sm text-retroCream/70 font-light leading-relaxed">
+              Streetcars circle the lakefront track frequently, offering easy transfers from KT commuter buses.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-white/5 mt-8 space-y-3 font-sans text-sm">
+            <div class="flex justify-between">
+              <span class="font-medium text-retroCream/80">Mon – Fri Run</span>
+              <span class="font-mono text-retroAmber">10:05 AM – 2:15 PM</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="font-medium text-retroCream/80">Weekend Run</span>
+              <span class="font-mono text-retroAmber">10:05 AM – 6:15 PM</span>
+            </div>
+            <div class="text-[11px] text-retroCream/40 italic pt-1 border-t border-white/5">
+              * Note: Operations pause during January and February.
+            </div>
+          </div>
+        </div>
+
+        <!-- Accessibility Card -->
+        <div class="glass-card rounded-3xl p-8 border border-white/5 flex flex-col justify-between hover:border-retroOrange/30 transition-all duration-300 shadow-xl tilt-card glow-orange" data-aos="fade-up" data-aos-delay="300">
+          <div class="space-y-4">
+            <span class="text-[10px] tracking-widest font-extrabold uppercase text-retroOrange">Universal Access</span>
+            <h3 class="text-display text-2xl font-bold text-white">Accessibility</h3>
+            <div class="w-8 h-[1.5px] bg-retroOrange/40"></div>
+            <p class="text-sm text-retroCream/70 font-light leading-relaxed">
+              We welcome all passengers. Our retro fleet is modernized to provide inclusive mobility.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-white/5 mt-8 space-y-2.5 font-sans text-xs text-retroCream/85">
+            <div class="flex items-start space-x-2">
+              <span class="text-retroAmber font-bold">✔</span>
+              <span>All streetcars are wheelchair accessible.</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <span class="text-retroAmber font-bold">✔</span>
+              <span>On-board hydraulic lift platforms available.</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <span class="text-retroAmber font-bold">✔</span>
+              <span>Conductors trained in passenger boarding aid.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section C: The Route & Stops -->
+    <section class="py-24 bg-retroNavy-light/20 border-t border-b border-white/5">
+      <div class="max-w-4xl mx-auto px-6">
+        
+        <div class="text-center space-y-4 mb-20" data-aos="fade-up">
+          <span class="text-[10px] tracking-widest font-extrabold uppercase text-retroAmber">Scenic Waypoints</span>
+          <h2 class="text-display text-3xl sm:text-4xl font-bold text-white">The Route & Stops</h2>
+          <div class="w-12 h-1 bg-retroOrange mx-auto mt-2 rounded-full"></div>
+        </div>
+
+        <!-- Vertical stops timeline component -->
+        <div class="relative pl-8 border-l border-white/10 space-y-16 max-w-xl mx-auto font-sans" data-aos="fade-up">
+          
+          <!-- Stop 1 -->
+          <div class="relative group">
+            <!-- Timeline Node Point -->
+            <div class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-retroNavy border border-retroOrange flex items-center justify-center transition-all group-hover:scale-105 shadow-md">
+              <div class="w-2.5 h-2.5 rounded-full bg-retroAmber animate-pulse"></div>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-display text-xl font-bold text-white group-hover:text-retroOrange transition-colors">The Metro Station</h4>
+              <p class="text-[11px] uppercase tracking-wider text-retroCream/40 font-bold font-mono">Stop One • Commuter Transfer</p>
+              <p class="text-sm text-retroCream/70 font-light leading-relaxed pt-1">
+                Primary integration terminal with Kenosha Transit buses and the Metra Union Pacific North line commuting to Chicago.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stop 2 -->
+          <div class="relative group">
+            <div class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-retroNavy border border-retroOrange flex items-center justify-center transition-all group-hover:scale-105 shadow-md">
+              <div class="w-2.5 h-2.5 rounded-full bg-retroAmber animate-pulse"></div>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-display text-xl font-bold text-white group-hover:text-retroOrange transition-colors">The Courthouse</h4>
+              <p class="text-[11px] uppercase tracking-wider text-retroCream/40 font-bold font-mono">Stop Two • Civic Plaza</p>
+              <p class="text-sm text-retroCream/70 font-light leading-relaxed pt-1">
+                Centering Kenosha's classic municipal center, Library Park, and historic civic buildings dating back to the early 20th century.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stop 3 -->
+          <div class="relative group">
+            <div class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-retroNavy border border-retroOrange flex items-center justify-center transition-all group-hover:scale-105 shadow-md">
+              <div class="w-2.5 h-2.5 rounded-full bg-retroAmber animate-pulse"></div>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-display text-xl font-bold text-white group-hover:text-retroOrange transition-colors">Downtown Museums</h4>
+              <p class="text-[11px] uppercase tracking-wider text-retroCream/40 font-bold font-mono">Stop Three • Culture District</p>
+              <p class="text-sm text-retroCream/70 font-light leading-relaxed pt-1">
+                Steps away from the Kenosha Public Museum and Civil War Museum. Explore regional prehistory and transit exhibits.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stop 4 -->
+          <div class="relative group">
+            <div class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-retroNavy border border-retroOrange flex items-center justify-center transition-all group-hover:scale-105 shadow-md">
+              <div class="w-2.5 h-2.5 rounded-full bg-retroAmber animate-pulse"></div>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-display text-xl font-bold text-white group-hover:text-retroOrange transition-colors">The Lakefront</h4>
+              <p class="text-[11px] uppercase tracking-wider text-retroCream/40 font-bold font-mono">Stop Four • Scenic Shoreline</p>
+              <p class="text-sm text-retroCream/70 font-light leading-relaxed pt-1">
+                Scenic sweeps of HarborPark Marina and Lake Michigan. Enjoy walking routes, sculpture gardens, and fresh lakeshore air.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section D: Interactive Mapbox & Audio Tour Placeholder -->
+    <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="space-y-12">
+        
+        <div class="text-center space-y-4 mb-12" data-aos="fade-up">
+          <span class="text-[10px] tracking-widest font-extrabold uppercase text-retroAmber">Cartographic Route</span>
+          <h2 class="text-display text-3xl sm:text-4xl font-bold text-white">HarborPark Loop Map</h2>
+          <div class="w-12 h-1 bg-retroOrange mx-auto mt-2 rounded-full"></div>
+        </div>
+
+        <!-- Large Full-Width Container (Mapbox GL JS Interactive Loop Integration) -->
+        <div class="relative rounded-3xl p-1 bg-[#090F1C] border border-zinc-800 shadow-2xl overflow-hidden group font-sans" data-aos="zoom-in">
+          
+          <!-- Map Canvas Container -->
+          <div class="w-full aspect-[21/9] min-h-[400px] bg-[#0c0f1d] rounded-[22px] relative overflow-hidden flex flex-col justify-between p-6 select-none">
+            
+            <!-- Radar Grid Overlay -->
+            <div class="absolute inset-0 opacity-[0.04] pointer-events-none" 
+                 style="background-image: linear-gradient(#A3E4D7 1px, transparent 1px), linear-gradient(90deg, #A3E4D7 1px, transparent 1px); background-size: 24px 24px;">
+            </div>
+
+            <!-- Header Map Controls -->
+            <div class="flex justify-between items-center relative z-10">
+              <!-- Coordinate Readout -->
+              <div class="px-4 py-2 bg-retroNavy-light/95 border border-white/5 rounded-xl font-mono text-[10px] text-retroCream/70 flex items-center space-x-2 backdrop-blur-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-retroOrange animate-ping"></span>
+                <span>Mapbox GL JS Client • 42.5847° N, 87.8132° W</span>
+              </div>
+              
+              <!-- Layer Toggles -->
+              <div class="hidden sm:flex p-1 bg-retroNavy-light/90 border border-white/5 rounded-lg space-x-1 backdrop-blur-md text-[10px] font-bold text-retroCream/70">
+                <button type="button" class="px-2.5 py-1 bg-retroOrange text-white rounded">Transit Loop</button>
+                <button type="button" class="px-2.5 py-1 hover:text-white transition">Satellite</button>
+                <button type="button" class="px-2.5 py-1 hover:text-white transition">Archival Grid</button>
+              </div>
+            </div>
+
+            <!-- SVG 1.7-Mile Counterclockwise Loop & Stop Nodes -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-auto">
+              <div class="relative w-full max-w-xl aspect-[2/1] px-8">
+                <!-- SVG track loop -->
+                <svg class="w-full h-full" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Outer Glow Path -->
+                  <rect x="30" y="30" width="340" height="140" rx="40" fill="none" stroke="#A3E4D7" stroke-width="6" class="opacity-10" />
+                  <!-- Flowing Dashed Track Line (Counterclockwise direction) -->
+                  <rect x="30" y="30" width="340" height="140" rx="40" fill="none" stroke="#D4AF37" stroke-width="2" stroke-dasharray="8 6" class="flowing-track-ccw" />
+                </svg>
+
+                <!-- 17 Stop Node Dots positioned along the track -->
+                <!-- Top Row (7 stops) -->
+                <div onclick="selectStopNode(1, 'HarborPark Depot')" class="stop-node absolute w-3.5 h-3.5 rounded-full bg-[#A3E4D7] border-2 border-white cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md glow-orange" style="top: 15%; left: 15%;" title="Stop 1: HarborPark Depot"></div>
+                <div onclick="selectStopNode(2, 'Carthage College')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 26%;" title="Stop 2: Carthage College"></div>
+                <div onclick="selectStopNode(3, 'Reuther High')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 37%;" title="Stop 3: Reuther High School"></div>
+                <div onclick="selectStopNode(4, '56th St & 6th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 48%;" title="Stop 4: 56th St & 6th Ave"></div>
+                <div onclick="selectStopNode(5, '56th St & 7th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 59%;" title="Stop 5: 56th St & 7th Ave"></div>
+                <div onclick="selectStopNode(6, '56th St & 8th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 70%;" title="Stop 6: 56th St & 8th Ave"></div>
+                <div onclick="selectStopNode(7, 'Civic Center Park')" class="stop-node absolute w-3.5 h-3.5 rounded-full bg-[#A3E4D7] border-2 border-white cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 81%;" title="Stop 7: Civic Center Park"></div>
+
+                <!-- Right Curve (2 stops) -->
+                <div onclick="selectStopNode(8, 'Kenosha Public Museum')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 36%; left: 87%;" title="Stop 8: Kenosha Public Museum"></div>
+                <div onclick="selectStopNode(9, 'Civil War Museum')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 58%; left: 87%;" title="Stop 9: Civil War Museum"></div>
+
+                <!-- Bottom Row (6 stops) -->
+                <div onclick="selectStopNode(10, 'Southport Light')" class="stop-node absolute w-3.5 h-3.5 rounded-full bg-[#A3E4D7] border-2 border-white cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 81%;" title="Stop 10: Southport Light"></div>
+                <div onclick="selectStopNode(11, 'Eichelman Park')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 70%;" title="Stop 11: Eichelman Park"></div>
+                <div onclick="selectStopNode(12, '54th St & 8th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 59%;" title="Stop 12: 54th St & 8th Ave"></div>
+                <div onclick="selectStopNode(13, '54th St & 7th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 48%;" title="Stop 13: 54th St & 7th Ave"></div>
+                <div onclick="selectStopNode(14, '54th St & 6th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 37%;" title="Stop 14: 54th St & 6th Ave"></div>
+                <div onclick="selectStopNode(15, 'Sheridan Road')" class="stop-node absolute w-3.5 h-3.5 rounded-full bg-[#A3E4D7] border-2 border-white cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 15%;" title="Stop 15: Sheridan Road"></div>
+
+                <!-- Left Curve (2 stops) -->
+                <div onclick="selectStopNode(16, 'Downtown Transit')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 58%; left: 9%;" title="Stop 16: Downtown Transit Center"></div>
+                <div onclick="selectStopNode(17, 'HarborPark Condos')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 36%; left: 9%;" title="Stop 17: HarborPark Condos"></div>
+              </div>
+            </div>
+
+            <!-- Bottom Left Stop Status Panel -->
+            <div class="flex flex-col sm:flex-row justify-between items-end gap-4 mt-auto relative z-10 w-full">
+              <!-- Dynamic Stop Detail Card -->
+              <div id="stop-detail-panel" class="bg-retroNavy-light/95 border border-white/5 rounded-2xl p-4 w-full sm:max-w-xs backdrop-blur-md space-y-1 text-left">
+                <span class="text-[9px] uppercase tracking-wider text-retroOrange font-bold font-mono" id="stop-detail-number">Stop Node: 1 / 17</span>
+                <h4 class="text-sm font-bold text-white font-sans" id="stop-detail-title">HarborPark Depot</h4>
+                <p class="text-[10px] text-retroCream/70 font-light leading-relaxed" id="stop-detail-desc">
+                  Selected Stop: Central administrative depot and main starting platform on the Lakefront loop.
+                </p>
+              </div>
+
+              <!-- Cartographic Statistics Side-panel -->
+              <div class="bg-retroNavy-light/90 border border-white/5 rounded-2xl p-4 w-full sm:max-w-[200px] backdrop-blur-md text-[10px] space-y-2 text-left">
+                <h5 class="font-bold text-white uppercase tracking-wider border-b border-white/5 pb-1 font-sans">Loop Information</h5>
+                <div class="flex justify-between">
+                  <span class="text-retroCream/50">Loop Length:</span>
+                  <span class="text-white font-mono">1.7 Miles</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-retroCream/50">Direction:</span>
+                  <span class="text-retroOrange font-bold">Counterclockwise</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-retroCream/50">Map Canvas:</span>
+                  <span class="text-white font-mono">Vector Layers</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compass controls in bottom right -->
+            <div class="absolute right-6 top-20 flex flex-col space-y-2 bg-retroNavy-light/90 border border-white/5 p-1.5 rounded-xl text-xs backdrop-blur-md text-retroCream/60">
+              <button type="button" class="w-8 h-8 hover:text-white flex items-center justify-center hover:bg-white/5 rounded">+</button>
+              <button type="button" class="w-8 h-8 hover:text-white flex items-center justify-center hover:bg-white/5 rounded">-</button>
+              <button type="button" class="w-8 h-8 hover:text-white flex items-center justify-center hover:bg-white/5 rounded-full hover:rotate-45 transition duration-300">🧭</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Elegant Call-Out Box (Audio Tour Teaser) -->
+        <div class="relative bg-retroNavy-light rounded-3xl p-8 sm:p-12 border border-white/5 overflow-hidden shadow-2xl neon-border" data-aos="fade-up">
+          <!-- Glow -->
+          <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-retroOrange/10 filter blur-[60px]"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+            <div class="md:col-span-8 space-y-4 text-left">
+              <span class="text-[9px] uppercase tracking-widest font-extrabold text-retroAmber font-mono">Immersive Heritage</span>
+              <h3 class="text-display text-3xl font-extrabold text-white leading-tight">GPS-Triggered Audio Guide</h3>
+              <p class="text-sm text-retroCream/75 font-light leading-relaxed max-w-xl">
+                We are developing an elegant mobile app experience. As you ride our classic streetcars, the app will automatically trigger narrations and historic archival slide decks based on your GPS coordinates along the HarborPark Loop.
+              </p>
+            </div>
+            <div class="md:col-span-4 flex justify-start md:justify-end">
+              <div class="border border-retroOrange/30 text-retroOrange bg-retroOrange/5 px-6 py-4 rounded-xl font-mono text-xs uppercase tracking-widest text-center w-full md:w-auto font-bold group flex items-center justify-center space-x-2">
+                <svg class="w-4 h-4 hover-spin-wheel" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-12c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
+                <span>Launch Fall 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Neo-Retro Footer -->
+  <footer class="bg-retroNavy-dark border-t-2 border-retroOrange pt-16 pb-8 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-12">
+      
+      <!-- Footer Top Split -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-b border-white/5 pb-12">
+        <div class="text-center md:text-left space-y-3">
+          <div class="flex items-center justify-center md:justify-start space-x-3">
+            <div class="w-9 h-9 bg-retroOrange rounded-lg flex items-center justify-center text-white font-bold text-lg font-display">K</div>
+            <span class="text-md font-bold tracking-tight text-white font-sans">Kenosha Streetcar Society</span>
+          </div>
+          <p class="text-sm text-retroCream/50 font-light max-w-sm">Preserving America's rich transit history on the beautiful shores of Lake Michigan since 1999.</p>
+        </div>
+        
+        <!-- Social & Action links -->
+        <div class="flex justify-center md:justify-end space-x-6 text-sm text-retroCream/60">
+          <a class='hover:text-retroOrange transition-colors' href='ride.html'>Timetables</a>
+          <a class='hover:text-retroOrange transition-colors' href='fleet.html'>Fleet Guide</a>
+          <a class='hover:text-retroOrange transition-colors' href='experience.html'>Experience</a>
+          <a class='hover:text-retroOrange transition-colors' href='support.html'>Shop</a>
+          <a class='hover:text-retroOrange transition-colors' href='events.html'>Charters</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Copyright -->
+      <div class="flex flex-col sm:flex-row justify-between items-center text-xs text-retroCream/30">
+        <span>&copy; 2026 Kenosha Streetcar Society. All Rights Reserved.</span>
+        <span class="mt-2 sm:mt-0 font-mono tracking-widest uppercase">Built with Heritage</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- AOS Animation Script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <!-- Interactive Scripts -->
+  <script>
+    // Initialize Scroll Animations
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 100
+    });
+
+    // Create a lazy global Web Audio context
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Interactive Trolley Bell (Authentic Sound)
+    let trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+    function ringTrolleyBell() {
+      const btn = document.getElementById('bell-btn');
+      if (btn) {
+        btn.classList.add('scale-90', 'rotate-6');
+        setTimeout(() => btn.classList.remove('scale-90', 'rotate-6'), 150);
+      }
+
+      try {
+        if (!trolleyBellAudio) {
+          trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+        }
+        trolleyBellAudio.currentTime = 0;
+        trolleyBellAudio.play().catch(function() {
+          const fallback = new Audio('Assets/audio assets/Authentic Trolley Bell.mp3');
+          fallback.play().catch(function(err) { console.log('Audio playback error:', err); });
+        });
+      } catch (err) {
+        console.error('Error playing bell audio:', err);
+      }
+    }
+
+    // Stop Node Details Database
+    const stopDescriptions = {
+      1: "Central administrative depot, visitor information kiosk, and main platform on the HarborPark lakefront.",
+      2: "Connects the transit line to Carthage College urban extension facilities and shoreline dorms.",
+      3: "Serving Reuther Central High School and local municipal government offices on 57th St.",
+      4: "Connecting directly to 56th Street commercial blocks, restaurants, and shopping outlets.",
+      5: "Providing access to the main parking structures and central civic plaza blocks.",
+      6: "Located right next to Kenosha's central post office and municipal offices.",
+      7: "A beautiful green park hosting summer festivals, food trucks, and outdoor movie nights.",
+      8: "Explore Kenosha's natural history, mammoth excavation exhibits, and fine arts galleries.",
+      9: "Interactive exhibits detailing the Midwest's contribution to Civil War history.",
+      10: "Historical landmark Southport Light and the Kenosha History Center archives.",
+      11: "Offering public beach access, lakeside picnic areas, and views of Kenosha Harbor.",
+      12: "Serving the Southport residential communities and nearby local schools.",
+      13: "Connects to 54th Street historical homes and local residential architecture.",
+      14: "Access to the 54th Street shopping boutiques and harbor view parks.",
+      15: "Major transfer stop connecting Sheridan Road commercial transit buses.",
+      16: "Main Downtown Transit Center connecting Kenosha Metra commuter train platform.",
+      17: "Serving the HarborPark residential luxury condominiums and local boardwalks."
+    };
+
+    function selectStopNode(index, name) {
+      // Highlight the selected node, reset others
+      const nodes = document.querySelectorAll('.stop-node');
+      nodes.forEach(node => {
+        node.classList.remove('scale-125', 'bg-[#A3E4D7]', 'border-2', 'border-white', 'glow-orange');
+        node.classList.add('bg-[#D4AF37]', 'border', 'border-white/50');
+      });
+
+      // Highlight selected
+      const selected = event.currentTarget;
+      selected.classList.remove('bg-[#D4AF37]', 'border', 'border-white/50');
+      selected.classList.add('scale-125', 'bg-[#A3E4D7]', 'border-2', 'border-white', 'glow-orange');
+
+      // Update Panel Text
+      document.getElementById('stop-detail-number').innerText = `Stop Node: ${index} / 17`;
+      document.getElementById('stop-detail-title').innerText = name;
+      document.getElementById('stop-detail-desc').innerText = stopDescriptions[index] || "Selected Stop along the HarborPark Loop.";
+    }
+
+    // Toggle Mobile Menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+  </script>
+
+</body>
+</html>

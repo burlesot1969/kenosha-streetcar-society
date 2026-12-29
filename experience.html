@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    localStorage.removeItem('theme');
+    document.documentElement.classList.remove('light');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenosha Streetcar Society | Interactive Digital Experience</title>
+  <meta name="description" content="Immerse yourself in transit history. Interact with our global digital guestbook, preview our GPS-triggered audio tours, and listen to the onboard history of our heritage PCC fleet.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Google Fonts: Josefin Sans, Jost, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Jost:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Globe.gl via CDN (self-contained, bundles Three.js) -->
+  <script src="https://unpkg.com/globe.gl"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            retroOrange: { DEFAULT: '#A3E4D7', light: '#C8F2EA', dark: '#6AAB9E' },
+            retroAmber: { DEFAULT: '#F39C12', light: '#F9D178', dark: '#A76900' },
+            retroNavy: { DEFAULT: '#081711', light: '#12261E', dark: '#040A07' },
+            retroCream: '#FAF6EE',
+            retroTeal: '#0E2C22',
+            glassBg: 'rgba(8, 23, 17, 0.65)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Jost"', 'sans-serif'],
+            display: ['"Josefin Sans"', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 12s linear infinite',
+            'bounce-bar-1': 'bounce-bar 0.6s ease-in-out infinite alternate 0.1s',
+            'bounce-bar-2': 'bounce-bar 0.7s ease-in-out infinite alternate 0.3s',
+            'bounce-bar-3': 'bounce-bar 0.5s ease-in-out infinite alternate 0.2s',
+            'bounce-bar-4': 'bounce-bar 0.8s ease-in-out infinite alternate 0.4s',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            'bounce-bar': {
+              '0%': { height: '4px' },
+              '100%': { height: '24px' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/css">
+    body {
+      background-color: #081711;
+      color: #FAF6EE;
+      font-family: 'Jost', sans-serif;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(163, 228, 215, 0.035) 1.5px, transparent 0);
+      background-size: 32px 32px;
+    }
+    
+    .text-display { font-family: 'Josefin Sans', sans-serif; }
+    .text-serif { font-family: 'Cormorant Garamond', serif; }
+    
+    /* 3D Tactile Card Tilt effect */
+    .tilt-card {
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .tilt-card:hover {
+      transform: translateY(-6px) scale(1.01) rotateX(1deg) rotateY(1deg);
+      border-color: rgba(212, 175, 55, 0.25) !important;
+    }
+
+    /* Rotating Trolley Wheel Micro-interaction */
+    .hover-spin-wheel {
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .group:hover .hover-spin-wheel, button:hover .hover-spin-wheel, a:hover .hover-spin-wheel {
+      transform: rotate(360deg);
+    }
+    
+    /* Film Grain overlay to match index.html texture */
+    .film-grain {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    
+    /* Custom Scrollbar styled for Dark Heritage */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #081711;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1C2438;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E2A2B;
+    }
+    
+    /* Interactive Globe Pins CSS */
+    .glowing-pin {
+      width: 12px;
+      height: 12px;
+      background-color: #D4AF37;
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 0 10px #D4AF37, 0 0 20px #D4AF37;
+    }
+    .glowing-pin::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #D4AF37;
+      border-radius: 50%;
+      animation: pulse-ring 1.5s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+      opacity: 0;
+    }
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.3);
+        opacity: 0;
+      }
+      50% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+    
+    .pin-tooltip {
+      visibility: hidden;
+      background-color: rgba(9, 15, 28, 0.95);
+      border: 1px solid #D4AF37;
+      color: #FAF6EE;
+      text-align: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      position: absolute;
+      z-index: 1000;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 500;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+    .pin-wrapper {
+      position: relative;
+      cursor: pointer;
+    }
+    .pin-wrapper:hover .pin-tooltip {
+      visibility: visible;
+    }
+
+    /* Custom audio range slider styling */
+    input[type=range].audio-timeline {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type=range].audio-timeline:focus {
+      outline: none;
+    }
+    input[type=range].audio-timeline::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 4px;
+      cursor: pointer;
+      background: #2D3748;
+      border-radius: 2px;
+    }
+    input[type=range].audio-timeline::-webkit-slider-thumb {
+      height: 12px;
+      width: 12px;
+      border-radius: 50%;
+      background: #D4AF37;
+      cursor: pointer;
+      -webkit-appearance: none;
+      margin-top: -4px;
+      box-shadow: 0 0 8px #D4AF37;
+      transition: transform 0.15s ease;
+    }
+    input[type=range].audio-timeline:hover::-webkit-slider-thumb {
+      transform: scale(1.3);
+    }
+    
+    /* Rotating wheel / vinyl spin transition */
+    .vinyl-active {
+      animation: spin-slow 4s linear infinite;
+    }
+
+    /* Glassmorphism styling */
+    .glass-card {
+      background: rgba(22, 54, 43, 0.65); /* Lighter deep forest green translucency */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(163, 228, 215, 0.2); /* Glowing mint border */
+    }
+
+    /* Glow utilities */
+    .glow-orange {
+      box-shadow: 0 0 40px rgba(158, 42, 43, 0.15);
+    }
+    .glow-amber:hover {
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Neon border */
+    .neon-border {
+      position: relative;
+    }
+    .neon-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, #9E2A2B, #D4AF37, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  
+    /* Light Mode Specific Overrides */
+    .light {
+      --bg-color: #FAF6EE;
+      --text-color: #1F2937;
+    }
+    
+    .light body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    /* Light mode glass cards override */
+    .light .glass-card {
+      background: rgba(255, 255, 255, 0.75) !important;
+      border: 1px solid rgba(14, 44, 34, 0.1) !important;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Light mode scrollbars */
+    .light ::-webkit-scrollbar-track {
+      background: #FAF6EE !important;
+    }
+    .light ::-webkit-scrollbar-thumb {
+      background: #D4CFC5 !important;
+    }
+    
+    /* Light mode titles and text readability */
+    .light .text-white {
+      color: #0E2C22 !important; /* Deep forest green */
+    }
+    .light .text-retroCream {
+      color: #1F2937 !important; /* Charcoal */
+    }
+    .light .text-retroCream\/80 {
+      color: rgba(31, 41, 55, 0.8) !important;
+    }
+    .light .text-retroCream\/60 {
+      color: rgba(31, 41, 55, 0.6) !important;
+    }
+    .light .text-retroCream\/50 {
+      color: rgba(31, 41, 55, 0.5) !important;
+    }
+    .light .text-retroCream\/40 {
+      color: rgba(31, 41, 55, 0.4) !important;
+    }
+    .light .border-white\/5 {
+      border-color: rgba(14, 44, 34, 0.08) !important;
+    }
+    .light .border-white\/10 {
+      border-color: rgba(14, 44, 34, 0.15) !important;
+    }
+    .light .bg-retroNavy\/30 {
+      background-color: rgba(250, 246, 238, 0.9) !important;
+    }
+    .light .bg-retroNavy\/20 {
+      background-color: rgba(250, 246, 238, 0.5) !important;
+    }
+    .light .bg-white\/5 {
+      background-color: rgba(14, 44, 34, 0.04) !important;
+    }
+  
+    /* Direct tag overrides for header navigation links in light mode */
+    .light header nav a {
+      color: #1F2937 !important;
+    }
+    .light header nav a:hover {
+      color: #F39C12 !important;
+    }
+    .light #mobile-menu a {
+      color: #1F2937 !important;
+    }
+    .light #mobile-menu a:hover {
+      color: #F39C12 !important;
+    }
+    .light #mobile-toggle {
+      color: #1F2937 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-retroOrange selection:text-white">
+  
+  <div class="film-grain"></div>
+
+  <!-- Colorful Heritage Header Stripe -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-yellow-500 via-green-600 to-blue-600 z-50"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full transition-all duration-300 glass-card border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a class='flex items-center space-x-3 group' href='index.html'>
+          <div class="w-11 h-11 bg-retroOrange rounded-xl flex items-center justify-center text-white shadow-lg shadow-retroOrange/20 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105">
+            <span class="text-display text-2xl font-bold tracking-tighter">K</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg leading-none font-bold tracking-tight text-white font-sans group-hover:text-retroOrange transition-colors">Kenosha Streetcar</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-retroAmber font-extrabold">Society</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='index.html'>Home</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='ride.html'>Ride & Schedule</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='fleet.html'>The Fleet</a>
+          <a class='text-retroOrange font-semibold tracking-wide text-sm border-b-2 border-retroOrange pb-1' href='experience.html'>Experience</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='support.html'>Support & Shop</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='events.html'>Events & Charters</a>
+        </nav>
+
+        <!-- Interactive Header Bell -->
+          
+          <button onclick="ringTrolleyBell()" id="bell-btn" class="p-2.5 rounded-xl bg-white/5 hover:bg-retroOrange/10 border border-white/10 hover:border-retroOrange/30 text-retroAmber hover:text-retroOrange transition-all duration-300" title="Ring the Trolley Bell!">
+          <svg class="w-5 h-5 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-toggle" class="md:hidden p-2 text-retroCream/80 hover:text-white" onclick="toggleMobileMenu()">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-card border-b border-white/10 px-6 py-4 space-y-3">
+      <a class='block text-retroCream/80 hover:text-white py-1' href='index.html'>Home</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='ride.html'>Ride & Schedule</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='fleet.html'>The Fleet</a>
+      <a class='block text-retroOrange font-bold py-1' href='experience.html'>Experience</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='support.html'>Support & Shop</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='events.html'>Events & Charters</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    
+    <!-- Section A: The Global Digital Guestbook -->
+    <section class="py-16 bg-retroNavy-light/40 border-b border-white/5 relative overflow-hidden">
+      <!-- Glow ambient backlights -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-retroOrange/5 filter blur-[80px]"></div>
+      
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Text and QR Column -->
+          <div class="lg:col-span-5 space-y-6" data-aos="fade-right">
+            <div class="inline-flex items-center space-x-3 bg-retroOrange/10 border border-retroOrange/20 px-4 py-1.5 rounded-full text-retroOrange text-xs font-semibold uppercase tracking-[0.2em] backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-retroOrange animate-ping"></span>
+              <span>Digital Guestbook</span>
+            </div>
+            
+            <h1 class="text-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+              Global <br><span class="bg-gradient-to-r from-retroOrange via-retroAmber to-retroOrange bg-clip-text text-transparent italic">Ridership</span>
+            </h1>
+            
+            <p class="text-retroCream/80 text-base font-light leading-relaxed max-w-xl">
+              Scan the QR code on the back of your streetcar seat to drop a pin on our digital guestbook. See where riders from around the world have traveled from to experience Kenosha transit.
+            </p>
+            
+            <!-- QR Card & Interactive Triggers -->
+            <div class="flex flex-col sm:flex-row items-stretch gap-6 pt-4">
+              <!-- QR Code Mockup Graphic -->
+              <div class="bg-white p-4 rounded-2xl flex flex-col items-center justify-center border border-retroAmber/30 shadow-2xl max-w-[160px] mx-auto sm:mx-0 group cursor-pointer" onclick="openPinModal()">
+                <div class="w-28 h-28 flex items-center justify-center relative">
+                  <svg class="w-full h-full text-retroNavy transition-transform duration-300 group-hover:scale-95" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <rect x="5" y="5" width="22" height="22" rx="2" stroke-width="4"/>
+                    <rect x="11" y="11" width="10" height="10" fill="currentColor"/>
+                    <rect x="73" y="5" width="22" height="22" rx="2" stroke-width="4"/>
+                    <rect x="79" y="11" width="10" height="10" fill="currentColor"/>
+                    <rect x="5" y="73" width="22" height="22" rx="2" stroke-width="4"/>
+                    <rect x="11" y="79" width="10" height="10" fill="currentColor"/>
+                    <path d="M38 10h10v5H38zm15 15h12v4H53zM10 38v10h5V38zm38 20h10v10H48zm12-10h8v8h-8zm18 10h12v5H78zm0 18v8h8v-8zm10 0h5v12h-5zm-30 0h12v4H58zm-15-5h8v8h-8zm15-18h4v12h-4zm20-15h4v12h-4z" fill="currentColor"/>
+                  </svg>
+                  <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-retroNavy/90 text-retroAmber font-bold text-xs rounded-lg text-center p-1">
+                    Scan / Click
+                  </div>
+                </div>
+                <div class="text-[9px] uppercase tracking-widest text-retroNavy/60 font-extrabold mt-3 text-center">
+                  Seat 14 Guestbook
+                </div>
+              </div>
+              
+              <!-- Button Controls -->
+              <div class="flex-1 flex flex-col justify-center space-y-3">
+                <button onclick="openPinModal()" class="w-full px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-white rounded-xl font-bold shadow-lg shadow-retroOrange/20 hover:shadow-xl hover:shadow-retroOrange/45 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center space-x-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                  </svg>
+                  <span>Drop Your Pin Digitally</span>
+                </button>
+                <div class="text-[11px] text-retroCream/50 italic text-center sm:text-left">
+                  Pins added are rendered live in gold on the globe.
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Globe Column -->
+          <div class="lg:col-span-7 h-[350px] sm:h-[500px] w-full relative" data-aos="zoom-in" data-aos-delay="150">
+            <!-- Globe container styled as a card -->
+            <div class="absolute inset-0 w-full h-full glass-card rounded-3xl border border-white/5 shadow-2xl overflow-hidden neon-border">
+              <div id="globeViz" class="absolute inset-0 w-full h-full flex justify-center items-center"></div>
+              
+              <!-- Globe UI Control Overlay -->
+              <div class="absolute right-4 top-4 flex flex-col space-y-2 z-20">
+                <button onclick="zoomGlobe(0.7)" title="Zoom In" class="w-10 h-10 rounded-xl bg-retroNavy/80 border border-white/10 hover:border-retroOrange text-retroCream hover:text-retroAmber flex items-center justify-center font-bold text-lg backdrop-blur-md transition-all shadow-lg active:scale-95">
+                  <span>+</span>
+                </button>
+                <button onclick="zoomGlobe(1.4)" title="Zoom Out" class="w-10 h-10 rounded-xl bg-retroNavy/80 border border-white/10 hover:border-retroOrange text-retroCream hover:text-retroAmber flex items-center justify-center font-bold text-lg backdrop-blur-md transition-all shadow-lg active:scale-95">
+                  <span>−</span>
+                </button>
+                <button onclick="resetGlobeView()" title="Center on North America" class="w-10 h-10 rounded-xl bg-retroNavy/80 border border-white/10 hover:border-retroOrange text-retroCream hover:text-retroAmber flex items-center justify-center backdrop-blur-md transition-all shadow-lg active:scale-95">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Loading Indicator overlay -->
+              <div id="globe-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-retroNavy/20 backdrop-blur-sm transition-opacity duration-500 pointer-events-none z-30">
+                <div class="w-12 h-12 border-4 border-retroOrange/20 border-t-retroOrange rounded-full animate-spin"></div>
+                <span class="text-xs text-retroOrange tracking-widest uppercase mt-4 font-bold">Spinning up the world...</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Section B: GPS-Triggered Audio Tour -->
+    <section class="py-20 lg:py-24 relative overflow-hidden border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+          
+          <!-- Tour details column -->
+          <div class="lg:col-span-6 space-y-8" data-aos="fade-up">
+            <div class="inline-flex items-center space-x-3 bg-retroOrange/10 border border-retroOrange/20 px-4 py-1.5 rounded-full text-retroOrange text-xs font-semibold uppercase tracking-[0.2em]">
+              <span class="w-2 h-2 rounded-full bg-retroOrange animate-pulse"></span>
+              <span>GPS Locative Audio</span>
+            </div>
+            
+            <h2 class="text-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+              Immersive <span class="bg-gradient-to-r from-retroOrange via-retroAmber to-retroOrange bg-clip-text text-transparent italic">Route Tour.</span>
+            </h2>
+            
+            <p class="text-retroCream/80 text-base font-light leading-relaxed max-w-xl">
+              Discover Kenosha in motion. Our audio navigation matches your physical location: as you pass historic districts and scenic landmarks on the loop, the tour narratives activate automatically in real time. We sync history to your viewport.
+            </p>
+            
+            <!-- Platform integration boxes -->
+            <div class="space-y-4 pt-2 font-sans">
+              <h4 class="text-xs uppercase tracking-widest font-extrabold text-retroCream/40">Launch On Locative Platforms</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- VoiceMap Button -->
+                <a href="https://voicemap.me" target="_blank" class="glass-card rounded-2xl p-4 border border-white/5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex items-center space-x-4">
+                  <div class="w-12 h-12 rounded-xl bg-retroOrange/10 border border-retroOrange/20 text-retroOrange flex items-center justify-center font-bold text-lg font-serif group-hover:scale-105 transition-transform">
+                    <span class="font-bold text-lg font-serif">V</span>
+                  </div>
+                  <div>
+                    <h5 class="font-bold text-sm text-white">VoiceMap</h5>
+                    <p class="text-[10px] text-retroCream/50">GPS Auto-Playback</p>
+                  </div>
+                </a>
+                
+                <!-- Extranomical Button -->
+                <a href="https://extranomical.com" target="_blank" class="glass-card rounded-2xl p-4 border border-white/5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex items-center space-x-4">
+                  <div class="w-12 h-12 rounded-xl bg-retroAmber/10 border border-retroAmber/25 text-retroAmber flex items-center justify-center text-heritageEmerald group-hover:scale-105 transition-transform">
+                    <span class="font-bold text-lg font-serif">E</span>
+                  </div>
+                  <div>
+                    <h5 class="font-bold text-sm text-white">Extranomical</h5>
+                    <p class="text-[10px] text-retroCream/50">Guided Transit Map</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Route Visualizer Column -->
+          <div class="lg:col-span-6" data-aos="fade-left" data-aos-delay="150">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/5 shadow-xl space-y-6 relative overflow-hidden neon-border">
+              <div class="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-retroOrange/5 filter blur-3xl pointer-events-none"></div>
+              
+              <h3 class="text-display text-sm font-bold text-white mb-8 flex items-center space-x-2">
+                <span>📍 Loop Audio Triggers</span>
+                <span class="text-xs font-sans font-normal uppercase tracking-widest text-retroAmber bg-retroAmber/10 px-2.5 py-1 rounded-full border border-retroAmber/20 animate-pulse">Live Tracking</span>
+              </h3>
+              
+              <!-- Stops/Landmarks Timeline -->
+              <div class="space-y-6 relative font-sans">
+                <div class="absolute left-6 top-2 bottom-2 w-0.5 bg-gradient-to-b from-retroOrange via-retroNavy-light/45 to-retroAmber pointer-events-none"></div>
+                
+                <!-- Landmark 1 -->
+                <div class="flex items-start space-x-4 relative group cursor-pointer" onclick="toggleLandmark(1)">
+                  <div id="landmark-bullet-1" class="w-12 h-12 rounded-full border-2 border-retroOrange bg-retroNavy text-retroOrange font-bold text-sm flex items-center justify-center z-10 transition-colors duration-300 group-hover:bg-retroOrange group-hover:text-white">
+                    01
+                  </div>
+                  <div class="flex-1 bg-retroNavy-light/40 hover:bg-retroOrange/5 border border-white/5 rounded-2xl p-4 transition-all duration-300">
+                    <div class="flex items-center justify-between">
+                      <h4 class="font-bold text-white text-md">HarborPark Redevelopment</h4>
+                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroOrange">Zone A</span>
+                    </div>
+                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed">
+                      Hear how a historic industrial shipping dock transformed into a stunning modern lakeside park. Includes interview snippets with municipal preservation planners.
+                    </p>
+                    <!-- Audio Preview Player -->
+                    <div id="preview-1" class="hidden mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
+                      <div class="flex items-center space-x-2">
+                        <button onclick="playPreview(1, event)" class="p-2 rounded-lg bg-retroOrange text-white hover:bg-retroOrange-dark transition-colors">
+                          <svg id="preview-play-icon-1" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                          </svg>
+                        </button>
+                        <span class="text-[10px] font-mono text-retroCream/50 font-bold">Preview (1:12)</span>
+                      </div>
+                      <span id="preview-status-1" class="text-[10px] text-retroAmber italic font-medium">Ready</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Landmark 2 -->
+                <div class="flex items-start space-x-4 relative group cursor-pointer" onclick="toggleLandmark(2)">
+                  <div id="landmark-bullet-2" class="w-12 h-12 rounded-full border-2 border-white/10 bg-retroNavy text-retroCream/40 font-bold text-sm flex items-center justify-center z-10 transition-colors duration-300 group-hover:border-retroOrange group-hover:text-retroOrange">
+                    02
+                  </div>
+                  <div class="flex-1 bg-retroNavy-light/40 hover:bg-retroOrange/5 border border-white/5 rounded-2xl p-4 transition-all duration-300">
+                    <div class="flex items-center justify-between">
+                      <h4 class="font-bold text-white text-md">Lake Michigan Lighthouses</h4>
+                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroCream/40">Zone B</span>
+                    </div>
+                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed">
+                      Listen to seafaring tales from the 1866 Southport Light and the North Pierhead Light, accompanied by wind recording overlays.
+                    </p>
+                    <!-- Audio Preview Player -->
+                    <div id="preview-2" class="hidden mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
+                      <div class="flex items-center space-x-2">
+                        <button onclick="playPreview(2, event)" class="p-2 rounded-lg bg-retroOrange text-white hover:bg-retroOrange-dark transition-colors">
+                          <svg id="preview-play-icon-2" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                          </svg>
+                        </button>
+                        <span class="text-[10px] font-mono text-retroCream/50 font-bold">Preview (0:58)</span>
+                      </div>
+                      <span id="preview-status-2" class="text-[10px] text-retroAmber italic font-medium">Ready</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Landmark 3 -->
+                <div class="flex items-start space-x-4 relative group cursor-pointer" onclick="toggleLandmark(3)">
+                  <div id="landmark-bullet-3" class="w-12 h-12 rounded-full border-2 border-white/10 bg-retroNavy text-retroCream/40 font-bold text-sm flex items-center justify-center z-10 transition-colors duration-300 group-hover:border-retroOrange group-hover:text-retroOrange">
+                    03
+                  </div>
+                  <div class="flex-1 bg-retroNavy-light/40 hover:bg-retroOrange/5 border border-white/5 rounded-2xl p-4 transition-all duration-300">
+                    <div class="flex items-center justify-between">
+                      <h4 class="font-bold text-white text-md">Historic Downtown District</h4>
+                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroCream/40">Zone C</span>
+                    </div>
+                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed">
+                      Travel back to the peak of Midwest manufacturing, Kenosha's classic retail boom, and the return of trolley tracks to downtown avenues in 2000.
+                    </p>
+                    <!-- Audio Preview Player -->
+                    <div id="preview-3" class="hidden mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
+                      <div class="flex items-center space-x-2">
+                        <button onclick="playPreview(3, event)" class="p-2 rounded-lg bg-retroOrange text-white hover:bg-retroOrange-dark transition-colors">
+                          <svg id="preview-play-icon-3" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                          </svg>
+                        </button>
+                        <span class="text-[10px] font-mono text-retroCream/50 font-bold">Preview (1:35)</span>
+                      </div>
+                      <span id="preview-status-3" class="text-[10px] text-retroAmber italic font-medium">Ready</span>
+                    </div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Section C: Onboard Audio Profiles -->
+    <section class="py-20 lg:py-24 relative overflow-hidden border-b border-white/5 bg-retroNavy-light/20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        
+        <!-- Header tag and headlines -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4" data-aos="fade-up">
+          <div class="inline-flex items-center space-x-3 bg-retroOrange/10 border border-retroOrange/20 px-4 py-1.5 rounded-full text-retroOrange text-xs font-semibold uppercase tracking-[0.2em]">
+            <span class="w-2 h-2 rounded-full bg-retroOrange"></span>
+            <span>Vehicle Audio Library</span>
+          </div>
+          <h2 class="text-display text-4xl sm:text-5xl font-extrabold text-white">
+            Listen to the <span class="bg-gradient-to-r from-retroOrange via-retroAmber to-retroOrange bg-clip-text text-transparent italic">Fleet.</span>
+          </h2>
+          <p class="text-retroCream/70 font-light max-w-xl mx-auto leading-relaxed">
+            Because Kenosha's fleet is remarkably diverse, you can listen to audio highly personalized to the specific vehicle you are riding.
+          </p>
+          <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-4"></div>
+        </div>
+
+        <!-- Custom Audio Player Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          
+          <!-- Player Card 1: PCC Car 4606 -->
+          <div class="glass-card rounded-3xl p-8 border border-white/5 shadow-2xl flex flex-col justify-between relative group hover:border-retroOrange/30 transition-all duration-300 neon-border" data-aos="fade-right">
+            <div class="absolute right-6 top-6 w-20 h-20 bg-retroOrange/5 rounded-full filter blur-xl"></div>
+            
+            <div class="space-y-6">
+              <!-- Header info block -->
+              <div class="flex justify-between items-start">
+                <div>
+                  <div class="inline-block px-3 py-1 bg-retroOrange/10 border border-retroOrange/20 text-retroOrange text-[10px] uppercase tracking-widest font-bold rounded-full mb-2">
+                    Car 4606 Specifications
+                  </div>
+                  <h3 class="text-display text-2xl font-bold text-white leading-tight">
+                    Chicago Surface Lines
+                  </h3>
+                  <p class="text-retroAmber text-xs uppercase tracking-widest font-extrabold mt-1 font-sans">
+                    "The Green Hornet"
+                  </p>
+                </div>
+                <!-- Vinyl Disc graphic rotating on hover or playing -->
+                <div class="w-16 h-16 rounded-full bg-zinc-900 border-2 border-zinc-700 flex items-center justify-center relative shadow-inner overflow-hidden flex-shrink-0">
+                  <div id="vinyl-disc-1" class="absolute inset-1 rounded-full border border-zinc-800 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-700 via-zinc-900 to-black flex items-center justify-center">
+                    <!-- Retro Vinyl Grooves -->
+                    <div class="w-10 h-10 rounded-full border border-zinc-700/50 flex items-center justify-center">
+                      <div class="w-6 h-6 rounded-full bg-retroAmber text-retroNavy flex items-center justify-center font-bold text-[8px] tracking-tighter">
+                        4606
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-retroCream/80 text-sm font-light leading-relaxed">
+                Detailing the historic PCC manufacturing lines of Chicago Surface Lines. This audio track guides you through its design pedigree complete with mid-century jazz soundtracks and archival sound effects of 1950s Chicago transit routes.
+              </p>
+              
+              <!-- Custom Audio Controller -->
+              <div class="bg-black/40 border border-white/5 rounded-2xl p-5 space-y-4 font-sans">
+                
+                <!-- Time details & Track labels -->
+                <div class="flex justify-between items-center text-xs">
+                  <div>
+                    <h5 id="track-name-1" class="font-bold text-white">Chicago "Green Hornet" History Tour</h5>
+                    <p class="text-[10px] text-retroCream/50">Vintage Swing & Soundscapes</p>
+                  </div>
+                  <span id="time-display-1" class="font-mono text-retroAmber text-[11px]">0:00 / 0:00</span>
+                </div>
+                
+                <!-- Custom timeline slider range -->
+                <div class="flex items-center space-x-2">
+                  <input type="range" id="timeline-1" value="0" max="100" class="audio-timeline flex-grow" oninput="seekAudio(1)">
+                </div>
+
+                <!-- Custom Player Controls -->
+                <div class="flex items-center justify-between">
+                  <!-- Sound bars visualizer element -->
+                  <div id="visualizer-1" class="flex items-end space-x-1 w-16 h-6 opacity-40 transition-opacity">
+                    <div class="w-1 bg-retroOrange"></div>
+                    <div class="w-1 bg-retroOrange"></div>
+                    <div class="w-1 bg-retroOrange"></div>
+                    <div class="w-1 bg-retroOrange"></div>
+                  </div>
+                  
+                  <!-- Main Controls -->
+                  <div class="flex items-center space-x-6">
+                    <button onclick="rewindAudio(1)" class="text-retroCream/60 hover:text-retroAmber transition-colors" title="Rewind 10s">
+                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/>
+                      </svg>
+                    </button>
+                    <!-- Play button -->
+                    <button onclick="toggleAudio(1)" id="play-btn-1" class="w-12 h-12 rounded-full bg-retroOrange hover:bg-retroOrange-dark text-white flex items-center justify-center shadow-lg shadow-retroOrange/20 hover:shadow-retroOrange/45 hover:scale-105 active:scale-95 transition-all" title="Play Track">
+                      <svg id="play-icon-1" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </button>
+                    <button onclick="forwardAudio(1)" class="text-retroCream/60 hover:text-retroAmber transition-colors" title="Forward 10s">
+                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- Volume details -->
+                  <div class="flex items-center space-x-2 w-20">
+                    <svg class="w-4 h-4 text-retroCream/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <input type="range" id="volume-1" value="80" max="100" class="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-retroOrange" oninput="setVolume(1)">
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Hidden Audio Element -->
+            <audio id="audio-file-1" preload="metadata" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+          </div>
+
+          <!-- Player Card 2: PCC Car 4616 -->
+          <div class="glass-card rounded-3xl p-8 border border-white/5 shadow-2xl flex flex-col justify-between relative group hover:border-retroOrange/30 transition-all duration-300 neon-border" data-aos="fade-left" data-aos-delay="150">
+            <div class="absolute right-6 top-6 w-20 h-20 bg-retroAmber/5 rounded-full filter blur-xl"></div>
+            
+            <div class="space-y-6">
+              <!-- Header info block -->
+              <div class="flex justify-between items-start">
+                <div>
+                  <div class="inline-block px-3 py-1 bg-retroOrange/10 border border-retroOrange/20 text-retroOrange text-[10px] uppercase tracking-widest font-bold rounded-full mb-2">
+                    Car 4616 Specifications
+                  </div>
+                  <h3 class="text-display text-2xl font-bold text-white leading-tight">
+                    Cincinnati Street Railway
+                  </h3>
+                  <p class="text-retroAmber text-xs uppercase tracking-widest font-extrabold mt-1 font-sans">
+                    "Ohio Queen"
+                  </p>
+                </div>
+                <!-- Vinyl Disc graphic rotating on hover or playing -->
+                <div class="w-16 h-16 rounded-full bg-zinc-900 border-2 border-zinc-700 flex items-center justify-center relative shadow-inner overflow-hidden flex-shrink-0">
+                  <div id="vinyl-disc-2" class="absolute inset-1 rounded-full border border-zinc-800 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-700 via-zinc-900 to-black flex items-center justify-center">
+                    <!-- Retro Vinyl Grooves -->
+                    <div class="w-10 h-10 rounded-full border border-zinc-700/50 flex items-center justify-center">
+                      <div class="w-6 h-6 rounded-full bg-retroAmber text-retroNavy flex items-center justify-center font-bold text-[8px] tracking-tighter">
+                        4616
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-retroCream/80 text-sm font-light leading-relaxed">
+                Exploring the legendary Ohio transit system. Built in 1947 by the St. Louis Car Company, this PCC represents Cincinnati's golden streetcar era. Listen to organ jazz backgrounds, bell ding soundscapes, and engineering profiles.
+              </p>
+              
+              <!-- Custom Audio Controller -->
+              <div class="bg-black/40 border border-white/5 rounded-2xl p-5 space-y-4 font-sans">
+                
+                <!-- Time details & Track labels -->
+                <div class="flex justify-between items-center text-xs">
+                  <div>
+                    <h5 id="track-name-2" class="font-bold text-white">Cincinnati Streetway History Tour</h5>
+                    <p class="text-[10px] text-retroCream/50">Ohio Classic Organ Jazz & Engineering</p>
+                  </div>
+                  <span id="time-display-2" class="font-mono text-retroAmber text-[11px]">0:00 / 0:00</span>
+                </div>
+                
+                <!-- Custom timeline slider range -->
+                <div class="flex items-center space-x-2">
+                  <input type="range" id="timeline-2" value="0" max="100" class="audio-timeline flex-grow" oninput="seekAudio(2)">
+                </div>
+
+                <!-- Custom Player Controls -->
+                <div class="flex items-center justify-between">
+                  <!-- Sound bars visualizer element -->
+                  <div id="visualizer-2" class="flex items-end space-x-1 w-16 h-6 opacity-40 transition-opacity">
+                    <div class="w-1 bg-retroAmber"></div>
+                    <div class="w-1 bg-retroAmber"></div>
+                    <div class="w-1 bg-retroAmber"></div>
+                    <div class="w-1 bg-retroAmber"></div>
+                  </div>
+                  
+                  <!-- Main Controls -->
+                  <div class="flex items-center space-x-6">
+                    <button onclick="rewindAudio(2)" class="text-retroCream/60 hover:text-retroAmber transition-colors" title="Rewind 10s">
+                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/>
+                      </svg>
+                    </button>
+                    <!-- Play button -->
+                    <button onclick="toggleAudio(2)" id="play-btn-2" class="w-12 h-12 rounded-full bg-retroAmber hover:bg-retroAmber-dark text-retroNavy flex items-center justify-center shadow-lg shadow-retroAmber/20 hover:shadow-retroAmber/45 hover:scale-105 active:scale-95 transition-all" title="Play Track">
+                      <svg id="play-icon-2" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </button>
+                    <button onclick="forwardAudio(2)" class="text-retroCream/60 hover:text-retroAmber transition-colors" title="Forward 10s">
+                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- Volume details -->
+                  <div class="flex items-center space-x-2 w-20">
+                    <svg class="w-4 h-4 text-retroCream/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <input type="range" id="volume-2" value="80" max="100" class="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-retroAmber" oninput="setVolume(2)">
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Hidden Audio Element -->
+            <audio id="audio-file-2" preload="metadata" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section D: Southport Historical Gallery -->
+    <section class="py-20 lg:py-24 relative overflow-hidden border-b border-white/5 bg-retroNavy">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        
+        <!-- Header Tag and Headline -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4" data-aos="fade-up">
+          <div class="inline-flex items-center space-x-3 bg-retroOrange/10 border border-retroOrange/20 px-4 py-1.5 rounded-full text-retroOrange text-xs font-semibold uppercase tracking-[0.2em]">
+            <span class="w-2 h-2 rounded-full bg-retroOrange animate-pulse"></span>
+            <span>Historical Archives</span>
+          </div>
+          <h2 class="text-display text-4xl sm:text-5xl font-extrabold text-white">
+            Southport <span class="bg-gradient-to-r from-retroOrange via-retroAmber to-retroOrange bg-clip-text text-transparent italic">History Wall.</span>
+          </h2>
+          <p class="text-retroCream/70 font-light max-w-xl mx-auto leading-relaxed text-sm">
+            Explore authentic moments from the return of vintage streetcar services to Kenosha, captured by local preservationists and society volunteers.
+          </p>
+          <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-4"></div>
+        </div>
+
+        <!-- Asymmetric/Masonry Photo Gallery Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-sans" data-aos="fade-up" data-aos-delay="100">
+          
+          <!-- Photo 1 -->
+          <div onclick="openGalleryLightbox(0)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-square">
+            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 7.jpeg" alt="Southport Historic Streetcar in Town">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+              <div class="text-white text-xs">
+                <span class="font-bold block text-sm text-retroAmber font-display">Historic Southport Route</span>
+                <span class="font-light">Vintage PCC rolling through central downtown loops.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 2 -->
+          <div onclick="openGalleryLightbox(1)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-[4/3] md:col-span-2 lg:col-span-1">
+            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 12.jpeg" alt="PCC Streetcar at Lakefront">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+              <div class="text-white text-xs">
+                <span class="font-bold block text-sm text-retroAmber font-display">Lakeshore Scenic Run</span>
+                <span class="font-light">PCC streetcar on Southport lakefront curves, Southport Lighthouse in distance.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 3 -->
+          <div onclick="openGalleryLightbox(2)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-video lg:col-span-2">
+            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 13.jpeg" alt="Car 4615 catches the morning sun">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+              <div class="text-white text-xs">
+                <span class="font-bold block text-sm text-retroAmber font-display">Sunrise Loop</span>
+                <span class="font-light">Car 4615 catches the early morning rays crossing Southport loop stops.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 4 -->
+          <div onclick="openGalleryLightbox(3)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-square">
+            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 10.jpeg" alt="Streetcar Maintenance Work">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+              <div class="text-white text-xs">
+                <span class="font-bold block text-sm text-retroAmber font-display">Volunteers At Work</span>
+                <span class="font-light">Restoration of body mechanics and electrical assemblies in Southport barns.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 5 -->
+          <div onclick="openGalleryLightbox(4)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-[4/3]">
+            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 11.jpeg" alt="Historic Streetcar Operations">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+              <div class="text-white text-xs">
+                <span class="font-bold block text-sm text-retroAmber font-display">Lakeshore Operations</span>
+                <span class="font-light">Classic PCC operations along HarborPark shoreline loops.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 6 -->
+          <div onclick="openGalleryLightbox(5)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-video md:col-span-2 lg:col-span-1">
+            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 9.jpeg" alt="Panoramic Streetcar Crossing">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+              <div class="text-white text-xs">
+                <span class="font-bold block text-sm text-retroAmber font-display">Lakeside Crossing</span>
+                <span class="font-light">A sweeping panorama of a historic transit car passing Lake Michigan.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Fullscreen Gallery Lightbox Modal -->
+    <div id="gallery-lightbox" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+      <div class="absolute inset-0 bg-retroNavy/95 backdrop-blur-md" onclick="closeGalleryLightbox()"></div>
+      <div class="relative max-w-4xl max-h-[85vh] w-full mx-6 z-10 flex flex-col justify-between items-center text-center font-sans">
+        <!-- Close Button -->
+        <button onclick="closeGalleryLightbox()" class="absolute right-0 -top-12 text-white/70 hover:text-white transition-colors">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <!-- Main Photo Frame -->
+        <div class="relative bg-zinc-950 p-3 rounded-2xl border border-white/10 shadow-2xl flex items-center justify-center max-h-[70vh] overflow-hidden">
+          <img id="lightbox-gallery-img" class="max-h-[68vh] object-contain rounded-lg" src="" alt="">
+          
+          <!-- Prev/Next Controls inside Frame -->
+          <button onclick="navigateGallery(-1, event)" class="absolute left-6 w-12 h-12 rounded-full bg-black/60 hover:bg-black text-white hover:text-retroAmber transition flex items-center justify-center shadow-lg border border-white/5">
+            <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button onclick="navigateGallery(1, event)" class="absolute right-6 w-12 h-12 rounded-full bg-black/60 hover:bg-black text-white hover:text-retroAmber transition flex items-center justify-center shadow-lg border border-white/5">
+            <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Details -->
+        <div class="pt-4 max-w-lg space-y-1">
+          <h4 id="lightbox-gallery-title" class="text-display text-2xl font-bold text-white leading-tight"></h4>
+          <p id="lightbox-gallery-desc" class="text-xs text-white/60 font-light leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Guestbook Pin Drop Modal -->
+  <div id="pin-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-retroNavy/85 backdrop-blur-md" onclick="closePinModal()"></div>
+    
+    <!-- Modal content container -->
+    <div class="glass-card text-retroCream rounded-3xl p-8 border border-retroOrange/30 shadow-2xl relative max-w-md w-full mx-6 z-10 animate-float neon-border" style="animation-duration: 10s">
+      <button onclick="closePinModal()" class="absolute right-6 top-6 text-retroCream/50 hover:text-white transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      
+      <div class="space-y-4">
+        <div class="w-12 h-12 rounded-full bg-retroOrange/10 flex items-center justify-center text-retroOrange">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+          </svg>
+        </div>
+        
+        <h3 class="text-display text-2xl font-bold text-white">
+          Register Your <span class="text-retroAmber italic">Journey</span>
+        </h3>
+        
+        <p class="text-xs text-retroCream/60 leading-relaxed font-light font-sans">
+          Let us know where you are visiting from. Submitting the form will immediately drop a custom glowing gold pin at your location on the ridership globe.
+        </p>
+        
+        <form id="pin-form" onsubmit="submitPin(event)" class="space-y-4 pt-2 font-sans">
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-name">Your Name</label>
+            <input required id="user-name" placeholder="e.g. Eleanor Vance" class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors" type="text">
+          </div>
+          
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-location">Origin City & Country</label>
+            <input required id="user-location" placeholder="e.g. Melbourne, Australia" class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors" type="text" list="popular-cities">
+            <!-- Autocomplete datalist helper -->
+            <datalist id="popular-cities">
+              <option value="Melbourne, Australia"></option>
+              <option value="London, United Kingdom"></option>
+              <option value="Paris, France"></option>
+              <option value="Tokyo, Japan"></option>
+              <option value="San Francisco, USA"></option>
+              <option value="Cincinnati, USA"></option>
+              <option value="Chicago, USA"></option>
+              <option value="Munich, Germany"></option>
+              <option value="Toronto, Canada"></option>
+              <option value="Sydney, Australia"></option>
+            </datalist>
+          </div>
+          
+          <button type="submit" class="w-full mt-4 px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-white rounded-xl font-bold transition-all shadow-md hover:shadow-xl flex items-center justify-center space-x-2">
+            <span>Drop Pin & Navigate Globe</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Popup Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden glass-card text-retroCream border border-retroOrange/40 rounded-2xl p-4 shadow-2xl flex items-center space-x-4 max-w-sm transition-all duration-300 transform translate-y-24 opacity-0 font-sans">
+    <div class="w-8 h-8 rounded-full bg-retroOrange flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+      🔔
+    </div>
+    <div class="flex-grow">
+      <h6 id="toast-title" class="font-bold text-xs text-retroAmber uppercase">Pin Dropped!</h6>
+      <p id="toast-text" class="text-xs text-retroCream/70 font-light mt-0.5"></p>
+    </div>
+  </div>
+
+  <!-- Neo-Retro Footer -->
+  <footer class="bg-retroNavy-dark border-t-2 border-retroOrange pt-16 pb-8 relative overflow-hidden text-retroCream">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-12">
+      
+      <!-- Footer Top Split -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-b border-white/5 pb-12">
+        <div class="text-center md:text-left space-y-3">
+          <div class="flex items-center justify-center md:justify-start space-x-3">
+            <div class="w-9 h-9 bg-retroOrange rounded-lg flex items-center justify-center text-white font-bold text-lg font-display">K</div>
+            <span class="text-md font-bold tracking-tight text-white font-sans">Kenosha Streetcar Society</span>
+          </div>
+          <p class="text-sm text-retroCream/50 font-light max-w-sm">Preserving America's rich transit history on the beautiful shores of Lake Michigan since 1999.</p>
+        </div>
+        
+        <!-- Social & Action links -->
+        <div class="flex justify-center md:justify-end space-x-6 text-sm text-retroCream/60">
+          <a class='hover:text-retroOrange transition-colors' href='ride.html'>Timetables</a>
+          <a class='hover:text-retroOrange transition-colors' href='fleet.html'>Fleet Guide</a>
+          <a class='hover:text-retroOrange transition-colors' href='experience.html'>Experience</a>
+          <a class='hover:text-retroOrange transition-colors' href='support.html'>Shop</a>
+          <a class='hover:text-retroOrange transition-colors' href='events.html'>Charters</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Copyright -->
+      <div class="flex flex-col sm:flex-row justify-between items-center text-xs text-retroCream/30">
+        <span>&copy; 2026 Kenosha Streetcar Society. All Rights Reserved.</span>
+        <span class="mt-2 sm:mt-0 font-mono tracking-widest uppercase text-retroAmber">Built with Heritage</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- AOS Animation Script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <!-- Page Logic (3D Globe, Audio Player and Interface Effects) -->
+  <script>
+    // Initialize Scroll Animations
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 100
+    });
+
+    // 1. Web Audio API Bell Synthesizer (叮 叮)
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+    
+    // Interactive Trolley Bell (Authentic Sound)
+    let trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+    function ringTrolleyBell() {
+      const btn = document.getElementById('bell-btn');
+      if (btn) {
+        btn.classList.add('scale-90', 'rotate-6');
+        setTimeout(() => btn.classList.remove('scale-90', 'rotate-6'), 150);
+      }
+      
+      try {
+        if (!trolleyBellAudio) {
+          trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+        }
+        trolleyBellAudio.currentTime = 0;
+        trolleyBellAudio.play().catch(function() {
+          const fallback = new Audio('Assets/audio assets/Authentic Trolley Bell.mp3');
+          fallback.play().catch(function(err) { console.log('Audio playback error:', err); });
+        });
+      } catch (err) {
+        console.error('Error playing bell audio:', err);
+      }
+    }
+
+    // Toggle Mobile Navigation Menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // 2. Section B: GPS-Triggered Audio Tour Landmark Previews
+    // Simulated Narrations Audio elements
+    let activeOscillators = {};
+    
+    function toggleLandmark(id) {
+      // Toggle expansion drawer of stop detail previews
+      const drawer = document.getElementById(`preview-${id}`);
+      const bullet = document.getElementById(`landmark-bullet-${id}`);
+      
+      // Close all other drawers
+      for (let i = 1; i <= 3; i++) {
+        if (i !== id) {
+          document.getElementById(`preview-${i}`).classList.add('hidden');
+          document.getElementById(`landmark-bullet-${i}`).classList.remove('bg-retroOrange', 'text-white', 'border-retroOrange');
+          document.getElementById(`landmark-bullet-${i}`).classList.add('border-white/10', 'text-retroCream/40');
+          stopPreviewSound(i);
+        }
+      }
+      
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) {
+        bullet.classList.add('bg-retroOrange', 'text-white', 'border-retroOrange');
+        bullet.classList.remove('border-white/10', 'text-retroCream/40');
+      } else {
+        bullet.classList.remove('bg-retroOrange', 'text-white', 'border-retroOrange');
+        bullet.classList.add('border-white/10', 'text-retroCream/40');
+        stopPreviewSound(id);
+      }
+    }
+
+    function playPreview(id, event) {
+      event.stopPropagation(); // Avoid closing drawer
+      initAudio();
+      
+      const statusLabel = document.getElementById(`preview-status-${id}`);
+      const playIcon = document.getElementById(`preview-play-icon-${id}`);
+      
+      if (activeOscillators[id]) {
+        // Toggle Stop
+        stopPreviewSound(id);
+        statusLabel.innerText = "Paused";
+        playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+      } else {
+        // Toggle Play - Synthesize real retro narration simulation
+        statusLabel.innerText = "Playing narrative...";
+        playIcon.innerHTML = `<rect x="6" y="6" width="12" height="12" fill="currentColor" />`;
+        
+        const osc = audioCtx.createOscillator();
+        const rumbleOsc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gainNode = audioCtx.createGain();
+        
+        // Voice synthesizer shape
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140 + (id * 20), audioCtx.currentTime); // Pitch changes based on stop
+        
+        // Train track background rumble
+        rumbleOsc.type = 'sine';
+        rumbleOsc.frequency.setValueAtTime(65, audioCtx.currentTime); 
+
+        // Telephone/Megaphone Filter to simulate audio guides
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1000, audioCtx.currentTime);
+        filter.Q.setValueAtTime(1.5, audioCtx.currentTime);
+        
+        gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        
+        // Connect nodes
+        osc.connect(filter);
+        rumbleOsc.connect(gainNode);
+        filter.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        
+        osc.start();
+        rumbleOsc.start();
+        
+        activeOscillators[id] = { osc, rumbleOsc, gainNode };
+        
+        // Auto stop after 5s for preview limits
+        setTimeout(() => {
+          if (activeOscillators[id]) {
+            stopPreviewSound(id);
+            statusLabel.innerText = "Preview Completed";
+            playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+          }
+        }, 5000);
+      }
+    }
+    
+    function stopPreviewSound(id) {
+      if (activeOscillators[id]) {
+        try {
+          activeOscillators[id].osc.stop();
+          activeOscillators[id].rumbleOsc.stop();
+        } catch(e) {}
+        delete activeOscillators[id];
+      }
+    }
+
+    // 3. Section C: Onboard Custom Audio Players
+    const audioPlayers = {};
+
+    function setupPlayers() {
+      [1, 2].forEach(id => {
+        const audio = document.getElementById(`audio-file-${id}`);
+        const timeline = document.getElementById(`timeline-${id}`);
+        const timeDisplay = document.getElementById(`time-display-${id}`);
+        
+        audioPlayers[id] = {
+          audio,
+          timeline,
+          timeDisplay,
+          isPlaying: false
+        };
+
+        // Metadata load updates total time duration
+        audio.addEventListener('loadedmetadata', () => {
+          updateTimeLabel(id);
+        });
+
+        // Time updates as play moves forward
+        audio.addEventListener('timeupdate', () => {
+          if (!audioPlayers[id].isSeeking) {
+            const progress = (audio.currentTime / audio.duration) * 100;
+            timeline.value = progress || 0;
+            updateTimeLabel(id);
+          }
+        });
+
+        // Track ended resets player
+        audio.addEventListener('ended', () => {
+          resetPlayerUI(id);
+        });
+      });
+    }
+
+    function toggleAudio(id) {
+      const player = audioPlayers[id];
+      const otherId = id === 1 ? 2 : 1;
+      
+      // Stop the other player if it is currently playing (single track focus)
+      if (audioPlayers[otherId].isPlaying) {
+        toggleAudio(otherId);
+      }
+
+      const playIcon = document.getElementById(`play-icon-${id}`);
+      const vinylDisc = document.getElementById(`vinyl-disc-${id}`);
+      const visualizer = document.getElementById(`visualizer-${id}`);
+
+      if (player.isPlaying) {
+        // Pause track
+        player.audio.pause();
+        player.isPlaying = false;
+        playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+        vinylDisc.classList.remove('vinyl-active');
+        visualizer.classList.remove('opacity-100');
+        visualizer.classList.add('opacity-40');
+        // Toggle bouncing visualizer classes on bars
+        Array.from(visualizer.children).forEach(bar => {
+          bar.classList.remove('animate-bounce-bar-1', 'animate-bounce-bar-2', 'animate-bounce-bar-3', 'animate-bounce-bar-4');
+        });
+      } else {
+        // Play track
+        initAudio(); // Resume audio contexts if needed
+        player.audio.play();
+        player.isPlaying = true;
+        playIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
+        vinylDisc.classList.add('vinyl-active');
+        visualizer.classList.remove('opacity-40');
+        visualizer.classList.add('opacity-100');
+        // Add bouncing visualizer classes to children bars
+        const bars = Array.from(visualizer.children);
+        bars[0].classList.add('animate-bounce-bar-1');
+        bars[1].classList.add('animate-bounce-bar-2');
+        bars[2].classList.add('animate-bounce-bar-3');
+        bars[3].classList.add('animate-bounce-bar-4');
+      }
+    }
+
+    function resetPlayerUI(id) {
+      const player = audioPlayers[id];
+      player.isPlaying = false;
+      const playIcon = document.getElementById(`play-icon-${id}`);
+      const vinylDisc = document.getElementById(`vinyl-disc-${id}`);
+      const visualizer = document.getElementById(`visualizer-${id}`);
+      
+      playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+      vinylDisc.classList.remove('vinyl-active');
+      visualizer.classList.remove('opacity-100');
+      visualizer.classList.add('opacity-40');
+      Array.from(visualizer.children).forEach(bar => {
+        bar.classList.remove('animate-bounce-bar-1', 'animate-bounce-bar-2', 'animate-bounce-bar-3', 'animate-bounce-bar-4');
+      });
+      player.timeline.value = 0;
+      updateTimeLabel(id);
+    }
+
+    function updateTimeLabel(id) {
+      const player = audioPlayers[id];
+      const current = formatTime(player.audio.currentTime);
+      const total = formatTime(player.audio.duration || 0);
+      player.timeDisplay.innerText = `${current} / ${total}`;
+    }
+
+    function formatTime(secs) {
+      const mins = Math.floor(secs / 60);
+      const remainingSecs = Math.floor(secs % 60);
+      return `${mins}:${remainingSecs < 10 ? '0' : ''}${remainingSecs}`;
+    }
+
+    // Seek track timeline position
+    function seekAudio(id) {
+      const player = audioPlayers[id];
+      player.isSeeking = true;
+      const pct = player.timeline.value;
+      player.audio.currentTime = (pct / 100) * player.audio.duration;
+      updateTimeLabel(id);
+      player.isSeeking = false;
+    }
+
+    // Set volume level
+    function setVolume(id) {
+      const audio = audioPlayers[id].audio;
+      const volSlider = document.getElementById(`volume-${id}`);
+      audio.volume = volSlider.value / 100;
+    }
+
+    // Skip backward 10s
+    function rewindAudio(id) {
+      const audio = audioPlayers[id].audio;
+      audio.currentTime = Math.max(0, audio.currentTime - 10);
+    }
+
+    // Skip forward 10s
+    function forwardAudio(id) {
+      const audio = audioPlayers[id].audio;
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
+    }
+
+    // 4. Section A: Globe.gl 3D World Visualization
+    let globeInstance = null;
+    let visitorPins = [
+      { lat: 42.5847, lng: -87.8212, label: 'Eleanor V. - Kenosha, WI (Home Base)' },
+      { lat: 39.1031, lng: -84.5120, label: 'Thomas G. - Cincinnati, OH' },
+      { lat: 41.8781, lng: -87.6298, label: 'Sarah M. - Chicago, IL' },
+      { lat: 37.7749, lng: -122.4194, label: 'Marcus D. - San Francisco, CA' },
+      { lat: 51.5074, lng: -0.1278, label: 'Nico S. - London, United Kingdom' },
+      { lat: 35.6762, lng: 139.6503, label: 'Kenji Y. - Tokyo, Japan' },
+      { lat: -33.8688, lng: 151.2093, label: 'Olivia R. - Sydney, Australia' },
+      { lat: 48.1351, lng: 11.5820, label: 'Hans B. - Munich, Germany' },
+      { lat: 43.6532, lng: -79.3832, label: 'Aria P. - Toronto, Canada' }
+    ];
+
+    // Popular cities coordinates dictionary for custom user entries
+    const citiesCoordinates = {
+      "melbourne": { lat: -37.8136, lng: 144.9631 },
+      "melbourne, australia": { lat: -37.8136, lng: 144.9631 },
+      "paris": { lat: 48.8566, lng: 2.3522 },
+      "paris, france": { lat: 48.8566, lng: 2.3522 },
+      "berlin": { lat: 52.5200, lng: 13.4050 },
+      "berlin, germany": { lat: 52.5200, lng: 13.4050 },
+      "rome": { lat: 41.9028, lng: 12.4964 },
+      "rome, italy": { lat: 41.9028, lng: 12.4964 },
+      "london": { lat: 51.5074, lng: -0.1278 },
+      "london, united kingdom": { lat: 51.5074, lng: -0.1278 },
+      "tokyo": { lat: 35.6762, lng: 139.6503 },
+      "tokyo, japan": { lat: 35.6762, lng: 139.6503 },
+      "seoul": { lat: 37.5665, lng: 126.9780 },
+      "seoul, south korea": { lat: 37.5665, lng: 126.9780 },
+      "singapore": { lat: 1.3521, lng: 103.8198 },
+      "toronto": { lat: 43.6532, lng: -79.3832 },
+      "toronto, canada": { lat: 43.6532, lng: -79.3832 },
+      "vancouver": { lat: 49.2827, lng: -123.1207 },
+      "vancouver, canada": { lat: 49.2827, lng: -123.1207 },
+      "new york": { lat: 40.7128, lng: -74.0060 },
+      "new york city": { lat: 40.7128, lng: -74.0060 },
+      "nyc": { lat: 40.7128, lng: -74.0060 },
+      "los angeles": { lat: 34.0522, lng: -118.2437 },
+      "los angeles, usa": { lat: 34.0522, lng: -118.2437 },
+      "la": { lat: 34.0522, lng: -118.2437 },
+      "miami": { lat: 25.7617, lng: -80.1918 },
+      "boston": { lat: 42.3601, lng: -71.0589 },
+      "seattle": { lat: 47.6062, lng: -122.3321 },
+      "chicago": { lat: 41.8781, lng: -87.6298 },
+      "cincinnati": { lat: 39.1031, lng: -84.5120 },
+      "kenosha": { lat: 42.5847, lng: -87.8212 },
+      "rio de janeiro": { lat: -22.9068, lng: -43.1729 },
+      "buenos aires": { lat: -34.6037, lng: -58.3816 },
+      "cape town": { lat: -33.9249, lng: 18.4241 },
+      "cairo": { lat: 30.0444, lng: 31.2357 },
+      "mumbai": { lat: 19.0760, lng: 72.8777 },
+      "delhi": { lat: 28.6139, lng: 77.2090 },
+      "shanghai": { lat: 31.2304, lng: 121.4737 },
+      "beijing": { lat: 39.9042, lng: 116.4074 },
+      "sydney": { lat: -33.8688, lng: 151.2093 },
+      "sydney, australia": { lat: -33.8688, lng: 151.2093 },
+      "auckland": { lat: -36.8485, lng: 174.7633 }
+    };
+
+    function initGlobe() {
+      const container = document.getElementById('globeViz');
+      const loader = document.getElementById('globe-loader');
+      
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      
+      globeInstance = Globe()(container)
+        .width(width)
+        .height(height)
+        .backgroundColor('rgba(0,0,0,0)') 
+        .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-dark.jpg') 
+        .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
+        .showAtmosphere(true)
+        .atmosphereColor('#D4AF37') 
+        .atmosphereAltitude(0.15)
+        .htmlElementsData(visitorPins)
+        .htmlAltitude(0.015)
+        .htmlElement(d => {
+          const el = document.createElement('div');
+          el.className = 'pin-wrapper';
+          el.innerHTML = `
+            <div class="glowing-pin"></div>
+            <div class="pin-tooltip font-sans">${d.label}</div>
+          `;
+          return el;
+        })
+        .htmlElementVisibilityModifier((el, isVisible) => {
+          el.style.opacity = isVisible ? 1 : 0;
+        });
+
+      globeInstance.controls().autoRotate = true;
+      globeInstance.controls().autoRotateSpeed = 0.6;
+      globeInstance.controls().enableZoom = false; 
+      
+      globeInstance.pointOfView({ altitude: 2.2 });
+      
+      setTimeout(() => {
+        if (loader) {
+          loader.classList.add('opacity-0');
+          setTimeout(() => loader.remove(), 500);
+        }
+      }, 1000);
+
+      window.addEventListener('resize', () => {
+        if (globeInstance) {
+          const w = container.clientWidth;
+          const h = container.clientHeight;
+          globeInstance.width(w).height(h);
+        }
+      });
+    }
+
+    function zoomGlobe(factor) {
+      if (!globeInstance) return;
+      const pov = globeInstance.pointOfView();
+      const newAltitude = Math.max(0.4, Math.min(5.0, pov.altitude * factor));
+      globeInstance.pointOfView({ altitude: newAltitude }, 400);
+    }
+
+    function resetGlobeView() {
+      if (!globeInstance) return;
+      globeInstance.pointOfView({ lat: 39.8283, lng: -98.5795, altitude: 2.2 }, 600);
+    }
+
+    // Modal Control Functions
+    function openPinModal() {
+      document.getElementById('pin-modal').classList.remove('hidden');
+    }
+    
+    function closePinModal() {
+      document.getElementById('pin-modal').classList.add('hidden');
+    }
+    
+    function submitPin(event) {
+      event.preventDefault();
+      
+      const nameInput = document.getElementById('user-name');
+      const locationInput = document.getElementById('user-location');
+      
+      const name = nameInput.value.trim();
+      const locationText = locationInput.value.trim();
+      const searchKey = locationText.toLowerCase();
+      
+      let lat, lng;
+      
+      if (citiesCoordinates[searchKey]) {
+        lat = citiesCoordinates[searchKey].lat;
+        lng = citiesCoordinates[searchKey].lng;
+      } else {
+        lat = Math.random() * 100 - 50; 
+        lng = Math.random() * 260 - 130; 
+      }
+      
+      const newPin = {
+        lat,
+        lng,
+        label: `${name} - ${locationText}`
+      };
+      
+      visitorPins.push(newPin);
+      globeInstance.controls().autoRotate = false;
+      globeInstance.htmlElementsData(visitorPins);
+      
+      closePinModal();
+      globeInstance.pointOfView({ lat, lng, altitude: 1.8 }, 2000);
+      
+      showToast(`${name} registered from ${locationText}!`);
+      
+      nameInput.value = '';
+      locationInput.value = '';
+      
+      setTimeout(() => {
+        globeInstance.pointOfView({ altitude: 2.2 }, 2000);
+        setTimeout(() => {
+          globeInstance.controls().autoRotate = true;
+        }, 2000);
+      }, 6000);
+    }
+    
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      
+      toastText.innerText = text;
+      toast.classList.remove('hidden');
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+      }, 50);
+      
+      initAudio();
+      setTimeout(() => {
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+        gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.6);
+      }, 100);
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 300);
+      }, 4500);
+    }
+
+    // Southport Historical Gallery Lightbox
+    const galleryItems = [
+      {
+        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 7.jpeg",
+        title: "Historic Southport Route",
+        desc: "Vintage PCC rolling through central downtown loops, representing Wisconsin preservation."
+      },
+      {
+        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 12.jpeg",
+        title: "Lakeshore Scenic Run",
+        desc: "PCC streetcar on Southport lakefront curves, Southport Lighthouse in distance."
+      },
+      {
+        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 13.jpeg",
+        title: "Sunrise Loop",
+        desc: "Car 4615 catches the early morning rays crossing Southport loop stops."
+      },
+      {
+        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 10.jpeg",
+        title: "Volunteers At Work",
+        desc: "Restoration of body mechanics and electrical assemblies in Southport barns."
+      },
+      {
+        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 11.jpeg",
+        title: "Lakeshore Operations",
+        desc: "Classic PCC operations along HarborPark shoreline loops."
+      },
+      {
+        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 9.jpeg",
+        title: "Lakeside Crossing",
+        desc: "A sweeping panorama of a historic transit car passing Lake Michigan."
+      }
+    ];
+
+    let currentGalleryIdx = 0;
+
+    function openGalleryLightbox(idx) {
+      currentGalleryIdx = idx;
+      updateGalleryLightbox();
+      document.getElementById('gallery-lightbox').classList.remove('hidden');
+    }
+
+    function closeGalleryLightbox() {
+      document.getElementById('gallery-lightbox').classList.add('hidden');
+    }
+
+    function updateGalleryLightbox() {
+      const item = galleryItems[currentGalleryIdx];
+      document.getElementById('lightbox-gallery-img').src = item.src;
+      document.getElementById('lightbox-gallery-title').innerText = item.title;
+      document.getElementById('lightbox-gallery-desc').innerText = item.desc;
+    }
+
+    function navigateGallery(direction, event) {
+      if (event) event.stopPropagation();
+      currentGalleryIdx = (currentGalleryIdx + direction + galleryItems.length) % galleryItems.length;
+      updateGalleryLightbox();
+    }
+
+    // On Load Initializations
+    window.addEventListener('DOMContentLoaded', () => {
+      initGlobe();
+      setupPlayers();
+    });
+  </script>
+
+</body>
+</html>

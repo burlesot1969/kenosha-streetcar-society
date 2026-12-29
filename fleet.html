@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    localStorage.removeItem('theme');
+    document.documentElement.classList.remove('light');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenosha Streetcar Society | Explore the Fleet</title>
+  <meta name="description" content="Profiles of Kenosha's seven historic PCC streetcars, their colorful mid-century liveries, and St. Louis Car Company origins.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Josefin Sans, Jost, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Jost:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            retroOrange: { DEFAULT: '#A3E4D7', light: '#C8F2EA', dark: '#6AAB9E' },
+            retroAmber: { DEFAULT: '#F39C12', light: '#F9D178', dark: '#A76900' },
+            retroNavy: { DEFAULT: '#081711', light: '#12261E', dark: '#040A07' },
+            retroCream: '#FAF6EE',
+            retroTeal: '#0E2C22',
+            glassBg: 'rgba(8, 23, 17, 0.65)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Jost"', 'sans-serif'],
+            display: ['"Josefin Sans"', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/css">
+    body {
+      background-color: #081711;
+      color: #FAF6EE;
+      font-family: 'Jost', sans-serif;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(163, 228, 215, 0.035) 1.5px, transparent 0);
+      background-size: 32px 32px;
+    }
+    .text-display { font-family: 'Josefin Sans', sans-serif; }
+    .text-serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* 3D Tactile Card Tilt effect */
+    .tilt-card {
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .tilt-card:hover {
+      transform: translateY(-6px) scale(1.01) rotateX(1deg) rotateY(1deg);
+      border-color: rgba(255, 107, 53, 0.25) !important;
+    }
+
+    /* Rotating Trolley Wheel Micro-interaction */
+    .hover-spin-wheel {
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .group:hover .hover-spin-wheel, button:hover .hover-spin-wheel, a:hover .hover-spin-wheel {
+      transform: rotate(360deg);
+    }
+    
+    /* Film Grain Effect */
+    .film-grain {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Glow utilities */
+    .glow-orange {
+      box-shadow: 0 0 40px rgba(158, 42, 43, 0.2);
+    }
+    .glow-amber:hover {
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Neon border */
+    .neon-border {
+      position: relative;
+    }
+    .neon-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, #A3E4D7, #F39C12, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism styling */
+    .glass-card {
+      background: rgba(22, 54, 43, 0.65); /* Lighter deep forest green translucency */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(163, 228, 215, 0.2); /* Glowing mint border */
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #081711;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #16362b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A3E4D7;
+    }
+  
+    /* Light Mode Specific Overrides */
+    .light {
+      --bg-color: #FAF6EE;
+      --text-color: #1F2937;
+    }
+    
+    .light body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    /* Light mode glass cards override */
+    .light .glass-card {
+      background: rgba(255, 255, 255, 0.75) !important;
+      border: 1px solid rgba(14, 44, 34, 0.1) !important;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Light mode scrollbars */
+    .light ::-webkit-scrollbar-track {
+      background: #FAF6EE !important;
+    }
+    .light ::-webkit-scrollbar-thumb {
+      background: #D4CFC5 !important;
+    }
+    
+    /* Light mode titles and text readability */
+    .light .text-white {
+      color: #0E2C22 !important; /* Deep forest green */
+    }
+    .light .text-retroCream {
+      color: #1F2937 !important; /* Charcoal */
+    }
+    .light .text-retroCream\/80 {
+      color: rgba(31, 41, 55, 0.8) !important;
+    }
+    .light .text-retroCream\/60 {
+      color: rgba(31, 41, 55, 0.6) !important;
+    }
+    .light .text-retroCream\/50 {
+      color: rgba(31, 41, 55, 0.5) !important;
+    }
+    .light .text-retroCream\/40 {
+      color: rgba(31, 41, 55, 0.4) !important;
+    }
+    .light .border-white\/5 {
+      border-color: rgba(14, 44, 34, 0.08) !important;
+    }
+    .light .border-white\/10 {
+      border-color: rgba(14, 44, 34, 0.15) !important;
+    }
+    .light .bg-retroNavy\/30 {
+      background-color: rgba(250, 246, 238, 0.9) !important;
+    }
+    .light .bg-retroNavy\/20 {
+      background-color: rgba(250, 246, 238, 0.5) !important;
+    }
+    .light .bg-white\/5 {
+      background-color: rgba(14, 44, 34, 0.04) !important;
+    }
+  
+    /* Direct tag overrides for header navigation links in light mode */
+    .light header nav a {
+      color: #1F2937 !important;
+    }
+    .light header nav a:hover {
+      color: #F39C12 !important;
+    }
+    .light #mobile-menu a {
+      color: #1F2937 !important;
+    }
+    .light #mobile-menu a:hover {
+      color: #F39C12 !important;
+    }
+    .light #mobile-toggle {
+      color: #1F2937 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-retroOrange selection:text-white">
+  
+  <div class="film-grain"></div>
+
+  <!-- Colorful Heritage Header Stripe -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-yellow-500 via-green-600 to-blue-600 z-50"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full transition-all duration-300 glass-card border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a class='flex items-center space-x-3 group' href='index.html'>
+          <div class="w-11 h-11 bg-retroOrange rounded-xl flex items-center justify-center text-white shadow-lg shadow-retroOrange/20 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105">
+            <span class="text-display text-2xl font-bold tracking-tighter">K</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg leading-none font-bold tracking-tight text-white font-sans group-hover:text-retroOrange transition-colors">Kenosha Streetcar</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-retroAmber font-extrabold">Society</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a class='text-retroCream/80 hover:text-retroOrange transition-colors font-medium tracking-wide text-sm' href='index.html'>Home</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='ride.html'>Ride & Schedule</a>
+          <a class='text-retroOrange font-semibold tracking-wide text-sm border-b-2 border-retroOrange pb-1' href='fleet.html'>The Fleet</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='experience.html'>Experience</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='events.html'>Events & Charters</a>
+        </nav>
+
+        <!-- Right Side Desktop Actions (Support Button + Bell) -->
+        <div class="flex items-center space-x-4">
+          <a class='hidden md:inline-flex px-5 py-2 rounded-full bg-[#D4AF37] text-white hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-md shadow-[#D4AF37]/15 hover:shadow-lg hover:shadow-[#D4AF37]/30 border border-[#D4AF37]/30' href='support.html' style='font-family: \'Jost\', sans-serif;'>
+            Support & Shop
+          </a>
+          
+          
+          <button onclick="ringTrolleyBell()" id="bell-btn" class="p-2.5 rounded-xl bg-white/5 hover:bg-retroOrange/10 border border-white/10 hover:border-retroOrange/30 text-retroAmber hover:text-retroOrange transition-all duration-300" title="Ring the Trolley Bell!">
+            <svg class="w-5 h-5 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-toggle" class="md:hidden p-2 text-retroCream/80 hover:text-white" onclick="toggleMobileMenu()">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+    
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-card border-b border-white/10 px-6 py-4 space-y-3">
+      <a class='block text-retroCream/80 hover:text-white py-1' href='index.html'>Home</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='ride.html'>Ride & Schedule</a>
+      <a class='block text-retroOrange font-bold py-1' href='fleet.html'>The Fleet</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='experience.html'>Experience</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='support.html'>Support & Shop</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='events.html'>Events & Charters</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Header banner -->
+    <section class="relative bg-retroNavy-light/40 border-b border-white/5 py-16">
+      <div class="absolute inset-0 bg-gradient-to-b from-retroOrange/5 to-transparent pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center space-y-4">
+        <span class="text-xs uppercase tracking-[0.25em] text-retroAmber font-extrabold">Historic Fleet</span>
+        <h1 class="text-display text-4xl sm:text-5xl font-extrabold text-white">Explore the Fleet</h1>
+        <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-2"></div>
+        <p class="text-retroCream/75 max-w-2xl mx-auto text-sm sm:text-base font-light">
+          Kenosha's fleet features seven fully operational, vintage Presidents' Conference Committee (PCC) streetcars, each preserving a unique municipal transit livery.
+        </p>
+      </div>
+    </section>
+
+    <!-- Historic Overview & Editorial -->
+    <section class="py-20 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Text content -->
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-xs uppercase tracking-widest text-retroOrange font-bold">The PCC Story</span>
+          <h2 class="text-serif text-3xl text-white">Presidents' Conference Committee History</h2>
+          <p class="text-sm text-retroCream/70 leading-relaxed font-light">
+            The name <strong>P.C.C.</strong> is derived from the Electric Railway Presidents' Conference Committee, formed in 1930 to create superior, modern electric rail transit. CCF (Canadian Car and Foundry Company) assembled six of Kenosha's streetcars using body shells and mechanical parts supplied by the historic <strong>St. Louis Car Company</strong> in early 1951.
+          </p>
+          <p class="text-sm text-retroCream/70 leading-relaxed font-light">
+            Originally ordered by the Toronto Transit Commission (TTC) as Class A-8, these streetcars served Toronto for decades. Between 1987 and 1991, they were fully rebuilt for the Harbourfront Spadina line. When they became surplus in 1995, the City of Kenosha acquired five of them to establish our waterfront streetcar line.
+          </p>
+          <p class="text-sm text-retroCream/70 leading-relaxed font-light">
+            In 2011, two additional streetcars (4617 and 2185) from the East Troy Electric Railroad Museum joined the fleet, donated by society member John DeLamater. Thanks to the vision of Joseph McCarthy, former Director of Kenosha Transit, these PCC streetcars returned rail transit to our region after a 42-year absence.
+          </p>
+        </div>
+
+        <!-- Technical specifications sidebar -->
+        <div class="lg:col-span-5 glass-card p-8 rounded-3xl space-y-6 relative overflow-hidden neon-border">
+          <h3 class="text-display text-lg font-bold text-white">Technical Specifications</h3>
+          <div class="w-10 h-0.5 bg-retroOrange rounded-full"></div>
+          
+          <table class="w-full text-xs text-retroCream/80 border-collapse font-light">
+            <tbody>
+              <tr class="border-b border-white/5 py-2.5 block flex justify-between">
+                <td class="font-bold text-retroOrange">Builder</td>
+                <td>St. Louis Car Company / CCF</td>
+              </tr>
+              <tr class="border-b border-white/5 py-2.5 block flex justify-between">
+                <td class="font-bold text-retroOrange">Model Type</td>
+                <td>Presidents' Conference Committee (PCC)</td>
+              </tr>
+              <tr class="border-b border-white/5 py-2.5 block flex justify-between">
+                <td class="font-bold text-retroOrange">Year Built</td>
+                <td>1948 (2185) / 1951 (4600 series)</td>
+              </tr>
+              <tr class="border-b border-white/5 py-2.5 block flex justify-between">
+                <td class="font-bold text-retroOrange">Length / Width</td>
+                <td>46 ft 5 in / 8 ft 4 in</td>
+              </tr>
+              <tr class="border-b border-white/5 py-2.5 block flex justify-between">
+                <td class="font-bold text-retroOrange">Passenger Capacity</td>
+                <td>52 seated, up to 120 total</td>
+              </tr>
+              <tr class="border-b border-white/5 py-2.5 block flex justify-between">
+                <td class="font-bold text-retroOrange">Traction Motors</td>
+                <td>4 x Westinghouse / GE (55 HP each)</td>
+              </tr>
+              <tr class="py-2.5 block flex justify-between">
+                <td class="font-bold text-retroOrange">Braking System</td>
+                <td>All-electric (Dynamic, Drum, & Track magnetic)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Graphic film scan -->
+          <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet Cards Gallery -->
+    <section class="bg-retroNavy-light/40 border-t border-white/5 py-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <h2 class="text-display text-4xl font-extrabold text-white">The Seven Restored Streetcars</h2>
+          <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-2"></div>
+          <p class="text-retroCream/60 text-sm font-light">
+            Hover over each vintage card to explore their background, build records, and active municipal liveries.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- Car 1: 2185 Philadelphia (SEPTA) -->
+          <div class="group glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-500/40 transition duration-300 glow-amber neon-border" style="border-top: 8px solid #1D70B8;">
+            <div class="space-y-4">
+              <div class="rounded-2xl aspect-[16/9] bg-white relative shadow-inner overflow-hidden">
+                <!-- Flat illustration as default -->
+                <img class="absolute inset-0 w-full h-full object-contain pointer-events-none transition duration-500 group-hover:scale-102" 
+                     src="Assets/Streetcar Flat Designs/2.svg" 
+                     alt="PCC 2185 Philadelphia Livery Illustration">
+                <!-- Real life photo shown on hover -->
+                <img class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
+                     src="Assets/Streetcar Details/Car_2185.png" 
+                     alt="PCC 2185 Philadelphia Livery Photo">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+              </div>
+              <div class="flex justify-between items-center">
+                <h3 class="text-display text-lg font-bold text-white">PCC 2185</h3>
+                <span class="px-2.5 py-0.5 bg-blue-500/10 text-blue-400 text-[10px] rounded-full font-bold uppercase tracking-wider">Philadelphia</span>
+              </div>
+              <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                A former Southeastern Pennsylvania Transportation Authority car built in 1948. Wears the iconic white livery with red and blue trim, representing Philadelphia's final streetcar livery.
+              </p>
+            </div>
+            <div class="border-t border-white/5 pt-4 mt-6 flex justify-between items-center text-[10px] text-retroCream/40 font-mono">
+              <span>Builder: St. Louis Car Co.</span>
+              <span>Acquired: 2011</span>
+            </div>
+          </div>
+
+          <!-- Car 2: 4606 Chicago (CSL) -->
+          <div class="group glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-green-600/40 transition duration-300 glow-amber neon-border" style="border-top: 8px solid #0F5237;">
+            <div class="space-y-4">
+              <div class="rounded-2xl aspect-[16/9] bg-white relative shadow-inner overflow-hidden">
+                <!-- Flat illustration as default -->
+                <img class="absolute inset-0 w-full h-full object-contain pointer-events-none transition duration-500 group-hover:scale-102" 
+                     src="Assets/Streetcar Flat Designs/5.svg" 
+                     alt="PCC 4606 Chicago Livery Illustration">
+                <!-- Real life photo shown on hover -->
+                <img class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
+                     src="Assets/Streetcar Details/Car_4606.png" 
+                     alt="PCC 4606 Chicago Livery Photo">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+              </div>
+              <div class="flex justify-between items-center">
+                <h3 class="text-display text-lg font-bold text-white">PCC 4606</h3>
+                <span class="px-2.5 py-0.5 bg-green-500/10 text-green-400 text-[10px] rounded-full font-bold uppercase tracking-wider">Chicago CSL</span>
+              </div>
+              <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                A former Toronto Transit Commission (TTC) car assembled in 1951. Painted in the gorgeous green and cream livery with a red stripe to honor the Chicago Surface Lines "Green Hornet" streetcars.
+              </p>
+            </div>
+            <div class="border-t border-white/5 pt-4 mt-6 flex justify-between items-center text-[10px] text-retroCream/40 font-mono">
+              <span>Builder: CCF / St. Louis Car Co.</span>
+              <span>Acquired: 1995</span>
+            </div>
+          </div>
+
+          <!-- Car 3: 4609 Pittsburgh -->
+          <div class="group glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-yellow-500/40 transition duration-300 glow-amber neon-border" style="border-top: 8px solid #D4AF37;">
+            <div class="space-y-4">
+              <div class="rounded-2xl aspect-[16/9] bg-white relative shadow-inner overflow-hidden">
+                <!-- Flat illustration as default -->
+                <img class="absolute inset-0 w-full h-full object-contain pointer-events-none transition duration-500 group-hover:scale-102" 
+                     src="Assets/Streetcar Flat Designs/1.svg" 
+                     alt="PCC 4609 Pittsburgh Livery Illustration">
+                <!-- Real life photo shown on hover -->
+                <img class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
+                     src="Assets/Streetcar Details/Car_4609.png" 
+                     alt="PCC 4609 Pittsburgh Livery Photo">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+              </div>
+              <div class="flex justify-between items-center">
+                <h3 class="text-display text-lg font-bold text-white">PCC 4609</h3>
+                <span class="px-2.5 py-0.5 bg-yellow-500/10 text-retroAmber text-[10px] rounded-full font-bold uppercase tracking-wider">Pittsburgh</span>
+              </div>
+              <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                Assembled by CCF in 1951, former TTC A-8 class. Repainted to showcase the striking red and white livery of the Pittsburgh Railways Company.
+              </p>
+            </div>
+            <div class="border-t border-white/5 pt-4 mt-6 flex justify-between items-center text-[10px] text-retroCream/40 font-mono">
+              <span>Builder: CCF / St. Louis Car Co.</span>
+              <span>Acquired: 1995</span>
+            </div>
+          </div>
+
+          <!-- Car 4: 4610 Toronto (TTC) -->
+          <div class="group glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-red-600/40 transition duration-300 glow-amber neon-border" style="border-top: 8px solid #9E1B32;">
+            <div class="space-y-4">
+              <div class="rounded-2xl aspect-[16/9] bg-white relative shadow-inner overflow-hidden">
+                <!-- Flat illustration as default -->
+                <img class="absolute inset-0 w-full h-full object-contain pointer-events-none transition duration-500 group-hover:scale-102" 
+                     src="Assets/Streetcar Flat Designs/6.svg" 
+                     alt="PCC 4610 Toronto Livery Illustration">
+                <!-- Real life photo shown on hover -->
+                <img class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
+                     src="Assets/Streetcar Details/Car_4610.png" 
+                     alt="PCC 4610 Toronto Livery Photo">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+              </div>
+              <div class="flex justify-between items-center">
+                <h3 class="text-display text-lg font-bold text-white">PCC 4610</h3>
+                <span class="px-2.5 py-0.5 bg-red-500/10 text-red-400 text-[10px] rounded-full font-bold uppercase tracking-wider">Toronto TTC</span>
+              </div>
+              <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                Assembled by CCF in 1951, former TTC A-8 class. Preserved in its original maroon and cream Toronto Transit Commission livery, historically referred to as the "Red Rocket".
+              </p>
+            </div>
+            <div class="border-t border-white/5 pt-4 mt-6 flex justify-between items-center text-[10px] text-retroCream/40 font-mono">
+              <span>Builder: CCF / St. Louis Car Co.</span>
+              <span>Acquired: 1995</span>
+            </div>
+          </div>
+
+          <!-- Car 5: 4615 Johnstown / Kenosha -->
+          <div class="group glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-orange-500/40 transition duration-300 glow-amber neon-border" style="border-top: 8px solid #E67E22;">
+            <div class="space-y-4">
+              <div class="rounded-2xl aspect-[16/9] bg-white relative shadow-inner overflow-hidden">
+                <!-- Flat illustration as default -->
+                <img class="absolute inset-0 w-full h-full object-contain pointer-events-none transition duration-500 group-hover:scale-102" 
+                     src="Assets/Streetcar Flat Designs/7.svg" 
+                     alt="PCC 4615 Johnstown Livery Illustration">
+                <!-- Real life photo shown on hover -->
+                <img class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
+                     src="Assets/Streetcar Details/Car_4615.png" 
+                     alt="PCC 4615 Johnstown Livery Photo">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+              </div>
+              <div class="flex justify-between items-center">
+                <h3 class="text-display text-lg font-bold text-white">PCC 4615</h3>
+                <span class="px-2.5 py-0.5 bg-orange-500/10 text-orange-400 text-[10px] rounded-full font-bold uppercase tracking-wider">Johnstown</span>
+              </div>
+              <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                Assembled by CCF in 1951, former TTC A-8 class. Re-imagined in the orange and cream colors of Pennsylvania's Johnstown Traction Company, representing one of the smallest cities to run PCCs.
+              </p>
+            </div>
+            <div class="border-t border-white/5 pt-4 mt-6 flex justify-between items-center text-[10px] text-retroCream/40 font-mono">
+              <span>Builder: CCF / St. Louis Car Co.</span>
+              <span>Acquired: 1995</span>
+            </div>
+          </div>
+
+          <!-- Car 6: 4616 Cincinnati -->
+          <div class="group glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-yellow-600/40 transition duration-300 glow-amber neon-border" style="border-top: 8px solid #D9921C;">
+            <div class="space-y-4">
+              <div class="rounded-2xl aspect-[16/9] bg-white relative shadow-inner overflow-hidden">
+                <!-- Flat illustration as default -->
+                <img class="absolute inset-0 w-full h-full object-contain pointer-events-none transition duration-500 group-hover:scale-102" 
+                     src="Assets/Streetcar Flat Designs/4.svg" 
+                     alt="PCC 4616 Cincinnati Livery Illustration">
+                <!-- Real life photo shown on hover -->
+                <img class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
+                     src="Assets/Streetcar Details/Car_4616.png" 
+                     alt="PCC 4616 Cincinnati Livery Photo">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+              </div>
+              <div class="flex justify-between items-center">
+                <h3 class="text-display text-lg font-bold text-white">PCC 4616</h3>
+                <span class="px-2.5 py-0.5 bg-yellow-600/10 text-retroAmber text-[10px] rounded-full font-bold uppercase tracking-wider">Cincinnati</span>
+              </div>
+              <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                Assembled by CCF in 1951, former TTC A-8 class. Painted in a yellow livery with a green stripe, celebrating the historic color scheme of the Cincinnati Street Railway system.
+              </p>
+            </div>
+            <div class="border-t border-white/5 pt-4 mt-6 flex justify-between items-center text-[10px] text-retroCream/40 font-mono">
+              <span>Builder: CCF / St. Louis Car Co.</span>
+              <span>Acquired: 1995</span>
+            </div>
+          </div>
+
+          <!-- Car 7: 4617 San Francisco (Muni Wings) -->
+          <div class="group glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-retroOrange/40 transition duration-300 glow-amber neon-border md:col-span-2 lg:col-span-1 mx-auto w-full" style="border-top: 8px solid #9E2A2B;">
+            <div class="space-y-4">
+              <div class="rounded-2xl aspect-[16/9] bg-white relative shadow-inner overflow-hidden">
+                <!-- Flat illustration as default -->
+                <img class="absolute inset-0 w-full h-full object-contain pointer-events-none transition duration-500 group-hover:scale-102" 
+                     src="Assets/Streetcar Flat Designs/3.svg" 
+                     alt="PCC 4617 San Francisco Livery Illustration">
+                <!-- Real life photo shown on hover -->
+                <img class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
+                     src="Assets/Streetcar Details/Car_4617.png" 
+                     alt="PCC 4617 San Francisco Livery Photo">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+              </div>
+              <div class="flex justify-between items-center">
+                <h3 class="text-display text-lg font-bold text-white">PCC 4617</h3>
+                <span class="px-2.5 py-0.5 bg-retroOrange/10 text-retroOrange text-[10px] rounded-full font-bold uppercase tracking-wider">San Francisco</span>
+              </div>
+              <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                A twin A-8 class car acquired in 2011 from East Troy. In 2015, it received extensive bodywork and was painted in the green livery with white stripes, representing the San Francisco Municipal Railway (MUNI).
+              </p>
+            </div>
+            <div class="border-t border-white/5 pt-4 mt-6 flex justify-between items-center text-[10px] text-retroCream/40 font-mono">
+              <span>Builder: CCF / St. Louis Car Co.</span>
+              <span>Acquired: 2011</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Neo-Retro Footer -->
+  <footer class="bg-retroNavy-dark border-t-2 border-retroOrange pt-16 pb-8 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-12">
+      
+      <!-- Footer Top Split -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-b border-white/5 pb-12">
+        <div class="text-center md:text-left space-y-3">
+          <div class="flex items-center justify-center md:justify-start space-x-3">
+            <div class="w-9 h-9 bg-retroOrange rounded-lg flex items-center justify-center text-white font-bold text-lg font-display">K</div>
+            <span class="text-md font-bold tracking-tight text-white font-sans">Kenosha Streetcar Society</span>
+          </div>
+          <p class="text-sm text-retroCream/50 font-light max-w-sm">Preserving America's rich transit history on the beautiful shores of Lake Michigan since 1999.</p>
+        </div>
+        
+        <!-- Social & Action links -->
+        <div class="flex justify-center md:justify-end space-x-6 text-sm text-retroCream/60">
+          <a class='hover:text-retroOrange transition-colors' href='ride.html'>Timetables</a>
+          <a class='hover:text-retroOrange transition-colors' href='fleet.html'>Fleet Guide</a>
+          <a class='hover:text-retroOrange transition-colors' href='experience.html'>Experience</a>
+          <a class='hover:text-retroOrange transition-colors' href='support.html'>Shop</a>
+          <a class='hover:text-retroOrange transition-colors' href='events.html'>Charters</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Copyright -->
+      <div class="flex flex-col sm:flex-row justify-between items-center text-xs text-retroCream/30">
+        <span>&copy; 2026 Kenosha Streetcar Society. All Rights Reserved.</span>
+        <span class="mt-2 sm:mt-0 font-mono tracking-widest uppercase">Built with Heritage</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toggle Menu & Sound Script -->
+  <script>
+    // Toggle Mobile Menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Audio Context Setup
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Interactive Trolley Bell (Authentic Sound)
+    let trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+    function ringTrolleyBell() {
+      const btn = document.getElementById('bell-btn');
+      if (btn) {
+        btn.classList.add('scale-90', 'rotate-6');
+        setTimeout(() => btn.classList.remove('scale-90', 'rotate-6'), 150);
+      }
+
+      try {
+        if (!trolleyBellAudio) {
+          trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+        }
+        trolleyBellAudio.currentTime = 0;
+        trolleyBellAudio.play().catch(function() {
+          const fallback = new Audio('Assets/audio assets/Authentic Trolley Bell.mp3');
+          fallback.play().catch(function(err) { console.log('Audio playback error:', err); });
+        });
+      } catch (err) {
+        console.error('Error playing bell audio:', err);
+      }
+    }
+  </script>
+
+</body>
+</html>

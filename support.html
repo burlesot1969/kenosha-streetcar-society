@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    localStorage.removeItem('theme');
+    document.documentElement.classList.remove('light');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenosha Streetcar Society | Support & Shop</title>
+  <meta name="description" content="Support the society. Join as a member, purchase local transit history merchandise, or donate to support PCC restoration.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Josefin Sans, Jost, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Jost:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            retroOrange: { DEFAULT: '#A3E4D7', light: '#C8F2EA', dark: '#6AAB9E' },
+            retroAmber: { DEFAULT: '#F39C12', light: '#F9D178', dark: '#A76900' },
+            retroNavy: { DEFAULT: '#081711', light: '#12261E', dark: '#040A07' },
+            retroCream: '#FAF6EE',
+            retroTeal: '#0E2C22',
+            glassBg: 'rgba(8, 23, 17, 0.65)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Jost"', 'sans-serif'],
+            display: ['"Josefin Sans"', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/css">
+    body {
+      background-color: #081711;
+      color: #FAF6EE;
+      font-family: 'Jost', sans-serif;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(163, 228, 215, 0.035) 1.5px, transparent 0);
+      background-size: 32px 32px;
+    }
+    .text-display { font-family: 'Josefin Sans', sans-serif; }
+    .text-serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* 3D Tactile Card Tilt effect */
+    .tilt-card {
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .tilt-card:hover {
+      transform: translateY(-6px) scale(1.01) rotateX(1deg) rotateY(1deg);
+      border-color: rgba(255, 107, 53, 0.25) !important;
+    }
+
+    /* Rotating Trolley Wheel Micro-interaction */
+    .hover-spin-wheel {
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .group:hover .hover-spin-wheel, button:hover .hover-spin-wheel, a:hover .hover-spin-wheel {
+      transform: rotate(360deg);
+    }
+    
+    /* Film Grain Effect */
+    .film-grain {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Glow utilities */
+    .glow-orange {
+      box-shadow: 0 0 40px rgba(158, 42, 43, 0.2);
+    }
+    .glow-amber:hover {
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Neon border */
+    .neon-border {
+      position: relative;
+    }
+    .neon-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, #A3E4D7, #F39C12, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism styling */
+    .glass-card {
+      background: rgba(22, 54, 43, 0.65); /* Lighter deep forest green translucency */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(163, 228, 215, 0.2); /* Glowing mint border */
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #081711;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #16362b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A3E4D7;
+    }
+  
+    /* Light Mode Specific Overrides */
+    .light {
+      --bg-color: #FAF6EE;
+      --text-color: #1F2937;
+    }
+    
+    .light body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    /* Light mode glass cards override */
+    .light .glass-card {
+      background: rgba(255, 255, 255, 0.75) !important;
+      border: 1px solid rgba(14, 44, 34, 0.1) !important;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Light mode scrollbars */
+    .light ::-webkit-scrollbar-track {
+      background: #FAF6EE !important;
+    }
+    .light ::-webkit-scrollbar-thumb {
+      background: #D4CFC5 !important;
+    }
+    
+    /* Light mode titles and text readability */
+    .light .text-white {
+      color: #0E2C22 !important; /* Deep forest green */
+    }
+    .light .text-retroCream {
+      color: #1F2937 !important; /* Charcoal */
+    }
+    .light .text-retroCream\/80 {
+      color: rgba(31, 41, 55, 0.8) !important;
+    }
+    .light .text-retroCream\/60 {
+      color: rgba(31, 41, 55, 0.6) !important;
+    }
+    .light .text-retroCream\/50 {
+      color: rgba(31, 41, 55, 0.5) !important;
+    }
+    .light .text-retroCream\/40 {
+      color: rgba(31, 41, 55, 0.4) !important;
+    }
+    .light .border-white\/5 {
+      border-color: rgba(14, 44, 34, 0.08) !important;
+    }
+    .light .border-white\/10 {
+      border-color: rgba(14, 44, 34, 0.15) !important;
+    }
+    .light .bg-retroNavy\/30 {
+      background-color: rgba(250, 246, 238, 0.9) !important;
+    }
+    .light .bg-retroNavy\/20 {
+      background-color: rgba(250, 246, 238, 0.5) !important;
+    }
+    .light .bg-white\/5 {
+      background-color: rgba(14, 44, 34, 0.04) !important;
+    }
+  
+    /* Direct tag overrides for header navigation links in light mode */
+    .light header nav a {
+      color: #1F2937 !important;
+    }
+    .light header nav a:hover {
+      color: #F39C12 !important;
+    }
+    .light #mobile-menu a {
+      color: #1F2937 !important;
+    }
+    .light #mobile-menu a:hover {
+      color: #F39C12 !important;
+    }
+    .light #mobile-toggle {
+      color: #1F2937 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-retroOrange selection:text-white">
+  
+  <div class="film-grain"></div>
+
+  <!-- Colorful Heritage Header Stripe -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-yellow-500 via-green-600 to-blue-600 z-50"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full transition-all duration-300 glass-card border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a class='flex items-center space-x-3 group' href='index.html'>
+          <div class="w-11 h-11 bg-retroOrange rounded-xl flex items-center justify-center text-white shadow-lg shadow-retroOrange/20 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105">
+            <span class="text-display text-2xl font-bold tracking-tighter">K</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg leading-none font-bold tracking-tight text-white font-sans group-hover:text-retroOrange transition-colors">Kenosha Streetcar</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-retroAmber font-extrabold">Society</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a class='text-retroCream/80 hover:text-retroOrange transition-colors font-medium tracking-wide text-sm' href='index.html'>Home</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='ride.html'>Ride & Schedule</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='fleet.html'>The Fleet</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='experience.html'>Experience</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='events.html'>Events & Charters</a>
+        </nav>
+
+        <!-- Right Side Desktop Actions (Support Button + Bell) -->
+        <div class="flex items-center space-x-4">
+          <a class='hidden md:inline-flex px-5 py-2 rounded-full bg-[#D4AF37] text-white hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-md shadow-[#D4AF37]/15 hover:shadow-lg hover:shadow-[#D4AF37]/30 border border-[#D4AF37]/30' href='support.html' style='font-family: \'Jost\', sans-serif;'>
+            Support & Shop
+          </a>
+          
+          
+          <button onclick="ringTrolleyBell()" id="bell-btn" class="p-2.5 rounded-xl bg-white/5 hover:bg-retroOrange/10 border border-white/10 hover:border-retroOrange/30 text-retroAmber hover:text-retroOrange transition-all duration-300" title="Ring the Trolley Bell!">
+            <svg class="w-5 h-5 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-toggle" class="md:hidden p-2 text-retroCream/80 hover:text-white" onclick="toggleMobileMenu()">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+    
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-card border-b border-white/10 px-6 py-4 space-y-3">
+      <a class='block text-retroCream/80 hover:text-white py-1' href='index.html'>Home</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='ride.html'>Ride & Schedule</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='fleet.html'>The Fleet</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='experience.html'>Experience</a>
+      <a class='block text-retroOrange font-bold py-1' href='support.html'>Support & Shop</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='events.html'>Events & Charters</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Header banner -->
+    <section class="relative bg-retroNavy-light/40 border-b border-white/5 py-16">
+      <div class="absolute inset-0 bg-gradient-to-b from-retroOrange/5 to-transparent pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center space-y-4">
+        <span class="text-xs uppercase tracking-[0.25em] text-retroAmber font-extrabold">Community Support</span>
+        <h1 class="text-display text-4xl sm:text-5xl font-extrabold text-white">Support & Shop</h1>
+        <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-2"></div>
+        <p class="text-retroCream/75 max-w-2xl mx-auto text-sm sm:text-base font-light">
+          Help fund our historical trolley preservation efforts. Join as an annual member, buy historic chronicles, or pledge direct contributions.
+        </p>
+      </div>
+    </section>
+
+    <!-- About Section & Mission -->
+    <section class="py-20 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Text content -->
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-xs uppercase tracking-widest text-retroOrange font-bold">About the KSS</span>
+          <h2 class="text-serif text-3xl text-white">Our Story & Mission</h2>
+          <p class="text-sm text-retroCream/70 leading-relaxed font-light">
+            The Kenosha Streetcar Society was co-founded by Jack Doyle and Louis Rugani in 2002. Chartered by the City of Kenosha, Wisconsin, the society is a non-profit organization working to preserve, promote, and document Kenosha's streetcar line and general rail history. Jack Doyle and the late Edward Rosengren previously served as Chairmen.
+          </p>
+          <p class="text-sm text-retroCream/70 leading-relaxed font-light">
+            Each year, KSS hosts slide shows, transportation history movies, and special events. All presentations are free and open to the public. We also coordinate the annual Member Appreciation Dinner each spring, which celebrates the volunteers and donors who make streetcar preservation possible.
+          </p>
+          <p class="text-sm text-retroCream/70 leading-relaxed font-light">
+            Preserving transit history requires community participation. Read below to join as an official member, buy retro apparel, or send donations.
+          </p>
+        </div>
+
+        <!-- Polaroid photo -->
+        <div class="lg:col-span-5" data-aos="fade-left">
+          <div class="relative max-w-sm mx-auto group">
+            <div class="absolute -inset-2 bg-gradient-to-tr from-retroOrange to-retroAmber rounded-3xl opacity-10 blur-xl"></div>
+            
+            <div class="relative bg-retroNavy-light p-4 rounded-3xl border border-white/10 shadow-2xl neon-border">
+              <div class="relative rounded-2xl aspect-[4/3] bg-retroNavy overflow-hidden shadow-inner">
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-4 bg-gradient-to-br from-retroOrange/10 to-transparent">
+                  <span class="text-5xl mb-2">🤝</span>
+                  <span class="text-sm font-serif font-bold text-white">Preserving History Together</span>
+                  <span class="text-xs text-retroCream/50 mt-1">Society Members, Spring 2004</span>
+                </div>
+                <img class="absolute inset-0 w-full h-full object-cover opacity-0 hover:opacity-100 transition-opacity duration-300" 
+                     src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 8.jpeg" 
+                     alt="KSS Board Members"
+                     onload="this.classList.remove('opacity-0');">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+              </div>
+              <div class="pt-4 text-center">
+                <span class="font-serif italic text-retroCream/70 text-sm">"Community outreach slide shows hosted seasonally."</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Membership Tiers -->
+    <section class="bg-retroNavy-light/40 border-t border-white/5 py-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs uppercase tracking-widest text-retroOrange font-bold">Annual Memberships</span>
+          <h2 class="text-display text-4xl font-extrabold text-white">Choose Your Membership Tier</h2>
+          <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-2"></div>
+          <p class="text-retroCream/60 text-sm font-light">
+            All memberships include invites to slide shows, movie nights, annual dinner invitations, and our printed newsletter <strong>"The Right Track"</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          
+          <!-- Family Membership -->
+          <div class="glass-card rounded-3xl p-8 flex flex-col justify-between group hover:border-retroOrange/40 transition duration-300 neon-border">
+            <div class="space-y-6">
+              <div class="flex justify-between items-center">
+                <span class="text-xs uppercase tracking-wider font-bold text-retroOrange font-mono">Standard Support</span>
+                <span class="px-3 py-1 bg-retroOrange/15 text-retroOrange rounded-full text-xs font-bold font-serif">Family</span>
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-serif text-2xl text-white">Annual Family Membership</h3>
+                <p class="text-xs text-retroCream/50 font-light">Includes primary member, spouse, and children.</p>
+              </div>
+              <div class="text-4xl font-serif font-bold text-retroOrange">$20.00 <span class="text-xs text-retroCream/40 font-sans font-normal">/ year</span></div>
+              
+              <ul class="space-y-3.5 text-xs text-retroCream/80 border-t border-white/5 pt-6 font-light">
+                <li class="flex items-center space-x-2.5">
+                  <span class="text-retroOrange">✔</span>
+                  <span>"The Right Track" printed newsletter</span>
+                </li>
+                <li class="flex items-center space-x-2.5">
+                  <span class="text-retroOrange">✔</span>
+                  <span>Free entry to all slide shows & movie nights</span>
+                </li>
+                <li class="flex items-center space-x-2.5">
+                  <span class="text-retroOrange">✔</span>
+                  <span>Invitation to Annual Appreciation Dinner</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#form-section" class="mt-8 block text-center w-full bg-retroOrange hover:bg-retroOrange-dark text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider shadow hover:shadow-lg transition duration-300">
+              Get Started
+            </a>
+          </div>
+
+          <!-- Sustaining Membership -->
+          <div class="glass-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group hover:border-retroAmber/40 transition duration-300 neon-border border-2 border-retroAmber/40">
+            <div class="absolute top-0 right-0 bg-retroAmber text-retroNavy text-[9px] uppercase tracking-widest font-extrabold py-1.5 px-6 rotate-45 translate-x-6 translate-y-3">
+              Appreciated
+            </div>
+            
+            <div class="space-y-6">
+              <div class="flex justify-between items-center">
+                <span class="text-xs uppercase tracking-wider font-bold text-retroAmber font-mono">Premium Support</span>
+                <span class="px-3 py-1 bg-retroAmber/25 text-retroAmber rounded-full text-xs font-bold font-serif">Sustaining</span>
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-serif text-2xl text-white">Annual Sustaining Membership</h3>
+                <p class="text-xs text-retroCream/50 font-light">Includes family benefits plus restoration support.</p>
+              </div>
+              <div class="text-4xl font-serif font-bold text-retroOrange">$50.00 <span class="text-xs text-retroCream/40 font-sans font-normal">/ year</span></div>
+              
+              <ul class="space-y-3.5 text-xs text-retroCream/80 border-t border-white/5 pt-6 font-light">
+                <li class="flex items-center space-x-2.5">
+                  <span class="text-retroAmber">✔</span>
+                  <span>"The Right Track" printed newsletter</span>
+                </li>
+                <li class="flex items-center space-x-2.5">
+                  <span class="text-retroAmber">✔</span>
+                  <span>Free entry to all slide shows & movie nights</span>
+                </li>
+                <li class="flex items-center space-x-2.5">
+                  <span class="text-retroAmber">✔</span>
+                  <span>Invitation to Annual Appreciation Dinner</span>
+                </li>
+                <li class="flex items-center space-x-2.5 font-bold text-retroOrange">
+                  <span class="text-retroAmber">★</span>
+                  <span>Free member appreciation gift (T-shirt/mug)</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#form-section" class="mt-8 block text-center w-full bg-retroAmber hover:bg-retroAmber-dark text-retroNavy font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider shadow hover:shadow-lg transition duration-300">
+              Join Sustaining
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Checkout Section -->
+    <section id="form-section" class="py-20 max-w-7xl mx-auto px-6 lg:px-8 border-t border-white/5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Tier Selection (Left Column) -->
+        <div class="lg:col-span-5 space-y-6" data-aos="fade-right">
+          <div class="space-y-2">
+            <span class="text-xs uppercase tracking-widest text-retroOrange font-bold">Select Membership</span>
+            <h2 class="text-serif text-3xl text-white font-serif">Choose Your Tier</h2>
+            <p class="text-sm text-retroCream/70 font-light leading-relaxed">
+              Support streetcar operations by selecting a membership level. Click a card below to select it for your digital checkout.
+            </p>
+          </div>
+
+          <!-- Family Membership Card -->
+          <div id="card-family" onclick="selectMembershipTier('family', 20)" 
+               class="relative p-6 rounded-3xl cursor-pointer transition-all duration-300 border-2 border-[#D4AF37] bg-retroNavy-light/80 shadow-lg hover:-translate-y-0.5 group">
+            <div class="absolute top-4 right-4 w-6 h-6 rounded-full border border-[#D4AF37] flex items-center justify-center bg-[#D4AF37] text-retroNavy" id="badge-family">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>
+            </div>
+            <div class="space-y-3">
+              <span class="text-[10px] tracking-wider uppercase font-bold text-retroAmber font-mono">Tier A</span>
+              <h3 class="text-xl font-bold text-white font-sans">Family Membership</h3>
+              <div class="text-3xl font-extrabold text-[#D4AF37] font-sans">$20 <span class="text-xs font-light text-retroCream/50">/ Year</span></div>
+              <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                Perfect for households. Includes full voting rights, quarterly newsletters, and a historical loop guidebook.
+              </p>
+            </div>
+          </div>
+
+          <!-- Sustaining Membership Card -->
+          <div id="card-sustaining" onclick="selectMembershipTier('sustaining', 50)" 
+               class="relative p-6 rounded-3xl cursor-pointer transition-all duration-300 border-2 border-white/5 bg-retroNavy-light/30 shadow-lg hover:-translate-y-0.5 hover:border-white/10 group">
+            <div class="absolute top-4 right-4 w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-transparent" id="badge-sustaining">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>
+            </div>
+            <div class="space-y-3">
+              <span class="text-[10px] tracking-wider uppercase font-bold text-retroAmber font-mono">Tier B</span>
+              <h3 class="text-xl font-bold text-white font-sans">Sustaining Membership</h3>
+              <div class="text-3xl font-extrabold text-[#D4AF37] font-sans">$50 <span class="text-xs font-light text-retroCream/50">/ Year</span></div>
+              <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                For dedicated supporters. Includes all family tier benefits, plus a limited edition KSS conductor cap and a charter run invitation.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secure Checkout Form (Right Column) -->
+        <div class="lg:col-span-7" data-aos="fade-left">
+          <form onsubmit="processDigitalCheckout(event)" class="relative p-8 rounded-3xl bg-retroNavy-light/40 border-2 shadow-2xl space-y-6" style="border-color: #0A1C15;">
+            
+            <div class="flex justify-between items-center border-b border-white/5 pb-4">
+              <div>
+                <h3 class="text-lg font-bold text-white font-sans">Secure Payment Portal</h3>
+                <p class="text-[10px] text-retroCream/50 font-mono">Selected: <span id="checkout-tier-label" class="text-retroAmber font-bold">Family Membership ($20)</span></p>
+              </div>
+              <span class="text-[10px] uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 px-2.5 py-0.5 rounded-full font-mono">SSL Encrypted</span>
+            </div>
+
+            <!-- Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-retroCream/70 uppercase tracking-wider">Full Name</label>
+                <input required type="text" placeholder="John Doe" class="w-full bg-retroNavy-dark border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
+              </div>
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-retroCream/70 uppercase tracking-wider">Email Address</label>
+                <input required type="email" placeholder="john@example.com" class="w-full bg-retroNavy-dark border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
+              </div>
+            </div>
+
+            <!-- Payment Method Tabs -->
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-retroCream/70 uppercase tracking-wider">Payment Method</label>
+              <div class="grid grid-cols-2 gap-3 p-1 rounded-xl bg-retroNavy-dark border border-white/5">
+                <button type="button" onclick="selectPaymentMethod('stripe')" id="btn-pay-stripe" class="py-2.5 rounded-lg text-xs font-bold transition duration-300 bg-white/5 text-white flex items-center justify-center space-x-2 border border-white/10">
+                  <span>💳</span> <span>Credit Card (Stripe)</span>
+                </button>
+                <button type="button" onclick="selectPaymentMethod('paypal')" id="btn-pay-paypal" class="py-2.5 rounded-lg text-xs font-bold transition duration-300 text-retroCream/70 hover:text-white flex items-center justify-center space-x-2">
+                  <span>🅿️</span> <span>PayPal</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Stripe Card Information Placeholder -->
+            <div id="stripe-container" class="space-y-4 p-5 rounded-2xl bg-retroNavy-dark/80 border border-white/5">
+              <div class="space-y-2">
+                <label class="block text-[10px] font-bold text-retroCream/50 uppercase tracking-wider">Card Number</label>
+                <div class="relative">
+                  <span class="absolute left-4 top-3.5 text-retroCream/40">💳</span>
+                  <input id="card-num" type="text" placeholder="4242 •••• •••• 4242" class="w-full bg-retroNavy-light border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                  <label class="block text-[10px] font-bold text-retroCream/50 uppercase tracking-wider">Expiration Date</label>
+                  <input id="card-exp" type="text" placeholder="MM / YY" class="w-full bg-retroNavy-light border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
+                </div>
+                <div class="space-y-2">
+                  <label class="block text-[10px] font-bold text-retroCream/50 uppercase tracking-wider">CVC</label>
+                  <input id="card-cvc" type="text" placeholder="•••" class="w-full bg-retroNavy-light border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]">
+                </div>
+              </div>
+            </div>
+
+            <!-- PayPal Placeholder (Hidden by default) -->
+            <div id="paypal-container" class="hidden p-6 rounded-2xl bg-retroNavy-dark/80 border border-white/5 text-center space-y-3">
+              <div class="text-3xl text-sky-400 font-bold font-sans italic">PayPal</div>
+              <p class="text-xs text-retroCream/60 font-light max-w-sm mx-auto leading-relaxed">
+                Clicking the button below will open a secure window to authorize payment through your PayPal account.
+              </p>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-[#D4AF37] hover:bg-[#D4AF37] text-retroNavy font-bold py-4 rounded-2xl text-sm uppercase tracking-wider shadow-lg shadow-[#D4AF37]/10 hover:shadow-xl hover:shadow-[#D4AF37]/30 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center space-x-2">
+              <span>Complete Purchase</span> <span class="font-mono" id="btn-total-label">($20.00)</span>
+            </button>
+
+            <!-- SSL Trust Seals -->
+            <div class="flex justify-between items-center text-[10px] text-retroCream/30 pt-2 font-mono">
+              <span>🔒 256-bit SSL Connection</span>
+              <span>100% of proceeds go directly to PCC maintenance</span>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Digital Storefront / Shop -->
+    <section class="bg-retroNavy-light/40 border-t border-white/5 py-20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs uppercase tracking-widest text-retroOrange font-bold">Society Merchandise</span>
+          <h2 class="text-display text-4xl font-extrabold text-white">The KSS Bookstore & Gift Shop</h2>
+          <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-2"></div>
+          <p class="text-retroCream/60 text-sm font-light">
+            Discover historic chronicles and retro clothing, mugs, and buttons featuring our restored PCC fleet.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          
+          <!-- Product 1: Kenosha on the Go -->
+          <div class="glass-card rounded-2xl p-6 shadow-md hover:shadow-xl transition-shadow flex flex-col sm:flex-row gap-6 hover:border-retroOrange/30 neon-border">
+            <div class="w-full sm:w-1/3">
+              <div class="rounded-xl aspect-[3/4] bg-retroNavy relative shadow-inner overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-4 bg-gradient-to-br from-retroOrange/20 to-transparent">
+                  <span class="text-3xl mb-1">📖</span>
+                  <span class="text-[10px] text-center font-bold text-retroCream font-serif leading-tight">Kenosha On The Go</span>
+                </div>
+                <img class="absolute inset-0 w-full h-full object-cover opacity-0 hover:opacity-100 transition-opacity duration-300" 
+                     src="Assets/kenosha_streetcar_data/images/AG8ngQWBpDmrz8ER0J3D4YfG4XhLw4nbAFbaLcLsGltNDeLeVqC-UsOXcp34kpxLSOOIh3BpZtnz0LQDfEnFauZPJuRbo8_vS95kop5_mvxCfM9tBV_QbsiUdrPgJvp3SrU1qT0_kkVMF4pK168ssjWIdZ_nogFvL2EZ5J8lKNs=w1280.png" 
+                     alt="Kenosha on the Go Book Cover"
+                     onload="this.classList.remove('opacity-0');">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+              </div>
+            </div>
+            <div class="w-full sm:w-2/3 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="text-[10px] tracking-wider uppercase font-bold text-retroAmber font-mono">Historic Chronicle</span>
+                <h3 class="text-serif text-xl font-bold text-white">Kenosha on the Go</h3>
+                <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                  Chronicles 110 years of public transportation history in Kenosha. From interurbans in 1897, trackless trolleys, to the modern rebirth of the streetcar loop.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                <span class="text-display text-sm font-bold text-white">$19.99</span>
+                <a href="https://www.amazon.com/Kenosha-Go-Images-Rail-Wisconsin/dp/0738550981" target="_blank" class="px-4 py-2 bg-retroOrange hover:bg-retroOrange-dark text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow transition duration-300">
+                  Buy on Amazon
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2: CafePress Apparel Store -->
+          <div class="glass-card rounded-2xl p-6 shadow-md hover:shadow-xl transition-shadow flex flex-col sm:flex-row gap-6 hover:border-retroAmber/30 neon-border">
+            <div class="w-full sm:w-1/3">
+              <div class="rounded-xl aspect-[3/4] bg-retroNavy relative shadow-inner overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-4 bg-gradient-to-br from-retroAmber/20 to-transparent">
+                  <span class="text-3xl mb-1">👕</span>
+                  <span class="text-[10px] text-center font-bold text-retroCream font-serif leading-tight">Mite Graphics Apparel</span>
+                </div>
+                <img class="absolute inset-0 w-full h-full object-cover opacity-0 hover:opacity-100 transition-opacity duration-300" 
+                     src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 6.jpeg" 
+                     alt="Mite Graphics CafePress Store Preview"
+                     onload="this.classList.remove('opacity-0');">
+                <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+              </div>
+            </div>
+            <div class="w-full sm:w-2/3 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="text-[10px] tracking-wider uppercase font-bold text-retroOrange font-mono">Apparel & Gifts</span>
+                <h3 class="text-serif text-xl font-bold text-white">Mite Graphics Shop</h3>
+                <p class="text-xs text-retroCream/70 leading-relaxed font-light">
+                  Specializes in graphic designs representing the Kenosha Streetcar Line. Purchase customizable retro T-shirts, buttons, mugs, mugs, and pins online.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                <span class="text-xs text-retroCream/50 font-light">Retro Apparel & Mugs</span>
+                <a href="http://www.cafepress.com/mitegraphics" target="_blank" class="px-4 py-2 bg-retroOrange hover:bg-retroOrange-dark text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow transition duration-300">
+                  Shop CafePress
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Donations Block -->
+    <section class="py-20 max-w-7xl mx-auto px-6 lg:px-8 text-center space-y-8">
+      <div class="max-w-2xl mx-auto space-y-4">
+        <span class="text-xs uppercase tracking-widest text-retroOrange font-bold">Direct Contribution</span>
+        <h2 class="text-display text-4xl font-extrabold text-white">Fund a PCC Restoration</h2>
+        <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-2"></div>
+        <p class="text-sm text-retroCream/80 leading-relaxed font-light">
+          KSS is a registered non-profit organization. Every dollar contributed goes directly toward parts, mechanical restoration, paint conservation, and public slide show presentations. Choose a mock amount below to pledge your support.
+        </p>
+      </div>
+
+      <!-- Mock Donation Choices -->
+      <div class="flex flex-wrap justify-center gap-4 max-w-lg mx-auto">
+        <button onclick="alert('Thank you for pledging $10 to the Kenosha Streetcar Society!')" class="px-6 py-3.5 bg-white/5 hover:bg-retroOrange hover:text-white border border-white/10 hover:border-retroOrange/50 text-retroCream font-bold rounded-xl shadow-sm text-sm transition duration-300">
+          $10
+        </button>
+        <button onclick="alert('Thank you for pledging $25 to the Kenosha Streetcar Society!')" class="px-6 py-3.5 bg-white/5 hover:bg-retroOrange hover:text-white border border-white/10 hover:border-retroOrange/50 text-retroCream font-bold rounded-xl shadow-sm text-sm transition duration-300">
+          $25
+        </button>
+        <button onclick="alert('Thank you for pledging $50 to the Kenosha Streetcar Society!')" class="px-6 py-3.5 bg-white/5 hover:bg-retroOrange hover:text-white border border-white/10 hover:border-retroOrange/50 text-retroCream font-bold rounded-xl shadow-sm text-sm transition duration-300">
+          $50
+        </button>
+        <button onclick="alert('Thank you for pledging $100 to the Kenosha Streetcar Society!')" class="px-6 py-3.5 bg-white/5 hover:bg-retroOrange hover:text-white border border-white/10 hover:border-retroOrange/50 text-retroCream font-bold rounded-xl shadow-sm text-sm transition duration-300">
+          $100
+        </button>
+        <button onclick="let amt=prompt('Enter custom donation amount ($):'); if(amt) alert('Thank you for pledging $'+amt+' to the Kenosha Streetcar Society!')" class="px-6 py-3.5 border-2 border-retroOrange text-retroOrange hover:bg-retroOrange-dark hover:text-white font-bold rounded-xl text-sm transition duration-300">
+          Custom Amount
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Neo-Retro Footer -->
+  <footer class="bg-retroNavy-dark border-t-2 border-retroOrange pt-16 pb-8 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-12">
+      
+      <!-- Footer Top Split -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-b border-white/5 pb-12">
+        <div class="text-center md:text-left space-y-3">
+          <div class="flex items-center justify-center md:justify-start space-x-3">
+            <div class="w-9 h-9 bg-retroOrange rounded-lg flex items-center justify-center text-white font-bold text-lg font-display">K</div>
+            <span class="text-md font-bold tracking-tight text-white font-sans">Kenosha Streetcar Society</span>
+          </div>
+          <p class="text-sm text-retroCream/50 font-light max-w-sm">Preserving America's rich transit history on the beautiful shores of Lake Michigan since 1999.</p>
+        </div>
+        
+        <!-- Social & Action links -->
+        <div class="flex justify-center md:justify-end space-x-6 text-sm text-retroCream/60">
+          <a class='hover:text-retroOrange transition-colors' href='ride.html'>Timetables</a>
+          <a class='hover:text-retroOrange transition-colors' href='fleet.html'>Fleet Guide</a>
+          <a class='hover:text-retroOrange transition-colors' href='experience.html'>Experience</a>
+          <a class='hover:text-retroOrange transition-colors' href='support.html'>Shop</a>
+          <a class='hover:text-retroOrange transition-colors' href='events.html'>Charters</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Copyright -->
+      <div class="flex flex-col sm:flex-row justify-between items-center text-xs text-retroCream/30">
+        <span>&copy; 2026 Kenosha Streetcar Society. All Rights Reserved.</span>
+        <span class="mt-2 sm:mt-0 font-mono tracking-widest uppercase">Built with Heritage</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toggle Menu & Sound Script -->
+  <script>
+    // Toggle Mobile Menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Audio Context Setup
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Interactive Trolley Bell (Authentic Sound)
+    let trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+    function ringTrolleyBell() {
+      const btn = document.getElementById('bell-btn');
+      if (btn) {
+        btn.classList.add('scale-90', 'rotate-6');
+        setTimeout(() => btn.classList.remove('scale-90', 'rotate-6'), 150);
+      }
+
+      try {
+        if (!trolleyBellAudio) {
+          trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+        }
+        trolleyBellAudio.currentTime = 0;
+        trolleyBellAudio.play().catch(function() {
+          const fallback = new Audio('Assets/audio assets/Authentic Trolley Bell.mp3');
+          fallback.play().catch(function(err) { console.log('Audio playback error:', err); });
+        });
+      } catch (err) {
+        console.error('Error playing bell audio:', err);
+      }
+    }
+
+    // Selected Tier State
+    let selectedTier = 'family';
+    let selectedPrice = 20;
+
+    function selectMembershipTier(tier, price) {
+      selectedTier = tier;
+      selectedPrice = price;
+
+      const cardFamily = document.getElementById('card-family');
+      const cardSustaining = document.getElementById('card-sustaining');
+      const badgeFamily = document.getElementById('badge-family');
+      const badgeSustaining = document.getElementById('badge-sustaining');
+
+      if (tier === 'family') {
+        cardFamily.classList.add('border-[#D4AF37]', 'bg-retroNavy-light/80');
+        cardFamily.classList.remove('border-white/5', 'bg-retroNavy-light/30');
+        badgeFamily.classList.add('bg-[#D4AF37]', 'text-retroNavy');
+        badgeFamily.classList.remove('text-transparent');
+
+        cardSustaining.classList.remove('border-[#D4AF37]', 'bg-retroNavy-light/80');
+        cardSustaining.classList.add('border-white/5', 'bg-retroNavy-light/30');
+        badgeSustaining.classList.remove('bg-[#D4AF37]', 'text-retroNavy');
+        badgeSustaining.classList.add('text-transparent');
+
+        document.getElementById('checkout-tier-label').innerText = 'Family Membership ($20)';
+      } else {
+        cardSustaining.classList.add('border-[#D4AF37]', 'bg-retroNavy-light/80');
+        cardSustaining.classList.remove('border-white/5', 'bg-retroNavy-light/30');
+        badgeSustaining.classList.add('bg-[#D4AF37]', 'text-retroNavy');
+        badgeSustaining.classList.remove('text-transparent');
+
+        cardFamily.classList.remove('border-[#D4AF37]', 'bg-retroNavy-light/80');
+        cardFamily.classList.add('border-white/5', 'bg-retroNavy-light/30');
+        badgeFamily.classList.remove('bg-[#D4AF37]', 'text-retroNavy');
+        badgeFamily.classList.add('text-transparent');
+
+        document.getElementById('checkout-tier-label').innerText = 'Sustaining Membership ($50)';
+      }
+
+      document.getElementById('btn-total-label').innerText = `($${price}.00)`;
+    }
+
+    // Selected Payment Method State
+    let selectedPayment = 'stripe';
+
+    function selectPaymentMethod(method) {
+      selectedPayment = method;
+      const btnStripe = document.getElementById('btn-pay-stripe');
+      const btnPaypal = document.getElementById('btn-pay-paypal');
+      const stripeContainer = document.getElementById('stripe-container');
+      const paypalContainer = document.getElementById('paypal-container');
+
+      if (method === 'stripe') {
+        btnStripe.classList.add('bg-white/5', 'text-white', 'border', 'border-white/10');
+        btnStripe.classList.remove('text-retroCream/70');
+        btnPaypal.classList.remove('bg-white/5', 'text-white', 'border', 'border-white/10');
+        btnPaypal.classList.add('text-retroCream/70');
+        stripeContainer.classList.remove('hidden');
+        paypalContainer.classList.add('hidden');
+      } else {
+        btnPaypal.classList.add('bg-white/5', 'text-white', 'border', 'border-white/10');
+        btnPaypal.classList.remove('text-retroCream/70');
+        btnStripe.classList.remove('bg-white/5', 'text-white', 'border', 'border-white/10');
+        btnStripe.classList.add('text-retroCream/70');
+        paypalContainer.classList.remove('hidden');
+        stripeContainer.classList.add('hidden');
+      }
+    }
+
+    // Process Checkout
+    function processDigitalCheckout(event) {
+      event.preventDefault();
+      alert(`Thank you for your support! Your digital payment of $${selectedPrice}.00 was processed successfully. Welcome to the Kenosha Streetcar Society!`);
+    }
+  </script>
+
+</body>
+</html>

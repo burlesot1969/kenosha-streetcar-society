@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    localStorage.removeItem('theme');
+    document.documentElement.classList.remove('light');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenosha Streetcar Society | Events & Charters</title>
+  <meta name="description" content="Join us for Streetcar Day, attend monthly slide shows and movie presentations, or book a private charter tour.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Josefin Sans, Jost, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Jost:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            retroOrange: { DEFAULT: '#A3E4D7', light: '#C8F2EA', dark: '#6AAB9E' },
+            retroAmber: { DEFAULT: '#F39C12', light: '#F9D178', dark: '#A76900' },
+            retroNavy: { DEFAULT: '#081711', light: '#12261E', dark: '#040A07' },
+            retroCream: '#FAF6EE',
+            retroTeal: '#0E2C22',
+            glassBg: 'rgba(8, 23, 17, 0.65)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Jost"', 'sans-serif'],
+            display: ['"Josefin Sans"', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/css">
+    body {
+      background-color: #081711;
+      color: #FAF6EE;
+      font-family: 'Jost', sans-serif;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(163, 228, 215, 0.035) 1.5px, transparent 0);
+      background-size: 32px 32px;
+    }
+    .text-display { font-family: 'Josefin Sans', sans-serif; }
+    .text-serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* 3D Tactile Card Tilt effect */
+    .tilt-card {
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .tilt-card:hover {
+      transform: translateY(-6px) scale(1.01) rotateX(1deg) rotateY(1deg);
+      border-color: rgba(255, 107, 53, 0.25) !important;
+    }
+
+    /* Rotating Trolley Wheel Micro-interaction */
+    .hover-spin-wheel {
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .group:hover .hover-spin-wheel, button:hover .hover-spin-wheel, a:hover .hover-spin-wheel {
+      transform: rotate(360deg);
+    }
+    
+    /* Film Grain Effect */
+    .film-grain {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Glow utilities */
+    .glow-orange {
+      box-shadow: 0 0 40px rgba(158, 42, 43, 0.2);
+    }
+    .glow-amber:hover {
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Neon border */
+    .neon-border {
+      position: relative;
+    }
+    .neon-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, #A3E4D7, #F39C12, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism styling */
+    .glass-card {
+      background: rgba(22, 54, 43, 0.65); /* Lighter deep forest green translucency */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(163, 228, 215, 0.2); /* Glowing mint border */
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #081711;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #16362b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A3E4D7;
+    }
+  
+    /* Light Mode Specific Overrides */
+    .light {
+      --bg-color: #FAF6EE;
+      --text-color: #1F2937;
+    }
+    
+    .light body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    /* Light mode glass cards override */
+    .light .glass-card {
+      background: rgba(255, 255, 255, 0.75) !important;
+      border: 1px solid rgba(14, 44, 34, 0.1) !important;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Light mode scrollbars */
+    .light ::-webkit-scrollbar-track {
+      background: #FAF6EE !important;
+    }
+    .light ::-webkit-scrollbar-thumb {
+      background: #D4CFC5 !important;
+    }
+    
+    /* Light mode titles and text readability */
+    .light .text-white {
+      color: #0E2C22 !important; /* Deep forest green */
+    }
+    .light .text-retroCream {
+      color: #1F2937 !important; /* Charcoal */
+    }
+    .light .text-retroCream\/80 {
+      color: rgba(31, 41, 55, 0.8) !important;
+    }
+    .light .text-retroCream\/60 {
+      color: rgba(31, 41, 55, 0.6) !important;
+    }
+    .light .text-retroCream\/50 {
+      color: rgba(31, 41, 55, 0.5) !important;
+    }
+    .light .text-retroCream\/40 {
+      color: rgba(31, 41, 55, 0.4) !important;
+    }
+    .light .border-white\/5 {
+      border-color: rgba(14, 44, 34, 0.08) !important;
+    }
+    .light .border-white\/10 {
+      border-color: rgba(14, 44, 34, 0.15) !important;
+    }
+    .light .bg-retroNavy\/30 {
+      background-color: rgba(250, 246, 238, 0.9) !important;
+    }
+    .light .bg-retroNavy\/20 {
+      background-color: rgba(250, 246, 238, 0.5) !important;
+    }
+    .light .bg-white\/5 {
+      background-color: rgba(14, 44, 34, 0.04) !important;
+    }
+  
+    /* Direct tag overrides for header navigation links in light mode */
+    .light header nav a {
+      color: #1F2937 !important;
+    }
+    .light header nav a:hover {
+      color: #F39C12 !important;
+    }
+    .light #mobile-menu a {
+      color: #1F2937 !important;
+    }
+    .light #mobile-menu a:hover {
+      color: #F39C12 !important;
+    }
+    .light #mobile-toggle {
+      color: #1F2937 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-retroOrange selection:text-white">
+  
+  <div class="film-grain"></div>
+
+  <!-- Colorful Heritage Header Stripe -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-yellow-500 via-green-600 to-blue-600 z-50"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full transition-all duration-300 glass-card border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a class='flex items-center space-x-3 group' href='index.html'>
+          <div class="w-11 h-11 bg-retroOrange rounded-xl flex items-center justify-center text-white shadow-lg shadow-retroOrange/20 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105">
+            <span class="text-display text-2xl font-bold tracking-tighter">K</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg leading-none font-bold tracking-tight text-white font-sans group-hover:text-retroOrange transition-colors">Kenosha Streetcar</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-retroAmber font-extrabold">Society</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a class='text-retroCream/80 hover:text-retroOrange transition-colors font-medium tracking-wide text-sm' href='index.html'>Home</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='ride.html'>Ride & Schedule</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='fleet.html'>The Fleet</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='experience.html'>Experience</a>
+          <a class='text-retroOrange font-semibold tracking-wide text-sm border-b-2 border-retroOrange pb-1' href='events.html'>Events & Charters</a>
+        </nav>
+
+        <!-- Right Side Desktop Actions (Support Button + Bell) -->
+        <div class="flex items-center space-x-4">
+          <a class='hidden md:inline-flex px-5 py-2 rounded-full bg-[#D4AF37] text-white hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-md shadow-[#D4AF37]/15 hover:shadow-lg hover:shadow-[#D4AF37]/30 border border-[#D4AF37]/30' href='support.html' style='font-family: \'Jost\', sans-serif;'>
+            Support & Shop
+          </a>
+          
+          
+          <button onclick="ringTrolleyBell()" id="bell-btn" class="p-2.5 rounded-xl bg-white/5 hover:bg-retroOrange/10 border border-white/10 hover:border-retroOrange/30 text-retroAmber hover:text-retroOrange transition-all duration-300" title="Ring the Trolley Bell!">
+            <svg class="w-5 h-5 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-toggle" class="md:hidden p-2 text-retroCream/80 hover:text-white" onclick="toggleMobileMenu()">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+    
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-card border-b border-white/10 px-6 py-4 space-y-3">
+      <a class='block text-retroCream/80 hover:text-white py-1' href='index.html'>Home</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='ride.html'>Ride & Schedule</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='fleet.html'>The Fleet</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='experience.html'>Experience</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='support.html'>Support & Shop</a>
+      <a class='block text-retroOrange font-bold py-1' href='events.html'>Events & Charters</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Header banner -->
+    <section class="relative bg-retroNavy-light/40 border-b border-white/5 py-16">
+      <div class="absolute inset-0 bg-gradient-to-b from-retroOrange/5 to-transparent pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center space-y-4">
+        <span class="text-xs uppercase tracking-[0.25em] text-retroAmber font-extrabold">What's Happening</span>
+        <h1 class="text-display text-4xl sm:text-5xl font-extrabold text-white">Events & Charters</h1>
+        <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-2"></div>
+        <p class="text-retroCream/75 max-w-2xl mx-auto text-sm sm:text-base font-light">
+          Join us for the annual Streetcar Day celebration, attend educational slide presentations, or book a private charter tour on a vintage PCC.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Event: Streetcar Day 2026 -->
+    <section class="py-20 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Event Details -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center space-x-3 bg-retroOrange/10 border border-retroOrange/20 px-4 py-2 rounded-full text-retroOrange text-xs font-semibold uppercase tracking-[0.2em] backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-retroOrange animate-ping"></span>
+            <span>Annual Celebration</span>
+          </div>
+          
+          <h2 class="text-serif text-3xl text-white">Streetcar Day 2026</h2>
+          <p class="text-sm font-bold text-retroAmber uppercase tracking-wider">Saturday, September 5, 2026 • 10:00 AM – 5:00 PM</p>
+          
+          <p class="text-sm text-retroCream/70 leading-relaxed font-light">
+            Prepare for our biggest community event of the year! <strong>Streetcar Day</strong> celebrates the history of Kenosha Area Transit and features our complete vintage PCC fleet. This event is co-sponsored by the Kenosha Streetcar Society.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm font-light">
+            <div class="glass-card p-4 rounded-xl border border-white/5">
+              <h4 class="text-display text-xs uppercase tracking-wider font-bold text-white mb-1">Car Barn Tours</h4>
+              <p class="text-retroCream/60">Go behind the scenes. Guided tours of our maintenance facilities and storage barn open to the public.</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-white/5">
+              <h4 class="text-display text-xs uppercase tracking-wider font-bold text-white mb-1">Fleet Parade</h4>
+              <p class="text-retroCream/60">Watch all seven beautifully restored streetcars run simultaneously along the waterfront loop in a rolling pageant.</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-white/5">
+              <h4 class="text-display text-xs uppercase tracking-wider font-bold text-white mb-1">Historical Slide Shows</h4>
+              <p class="text-retroCream/60">Learn from local experts John DeLamater and John Doyle about the St. Louis Car Company and CCF history.</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-white/5">
+              <h4 class="text-display text-xs uppercase tracking-wider font-bold text-white mb-1">Conductor Meet & Greet</h4>
+              <p class="text-retroCream/60">Meet our experienced conductors and learn about the traction motors and electrical systems inside the PCCs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Image/Badge -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-retroNavy-light p-4 rounded-3xl border border-white/10 shadow-2xl max-w-md mx-auto group neon-border">
+            <div class="rounded-2xl aspect-[4/3] bg-retroNavy relative overflow-hidden shadow-inner">
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-4 bg-gradient-to-br from-retroAmber/10 to-transparent">
+                <span class="text-5xl mb-2">🎉</span>
+                <span class="text-lg font-serif font-bold text-white">Streetcar Day Celebration</span>
+                <span class="text-xs text-retroCream/50 mt-1">Conductor Tour, September 2019</span>
+              </div>
+              <img class="absolute inset-0 w-full h-full object-cover opacity-0 hover:opacity-100 transition-opacity duration-300" 
+                   src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 14.jpeg" 
+                   alt="Streetcar Day Parade"
+                   onload="this.classList.remove('opacity-0');">
+              <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;"></div>
+            </div>
+            
+            <!-- Historic Timeline of events -->
+            <div class="mt-4 border-t border-white/5 pt-4 space-y-2 font-light">
+              <h4 class="text-display text-xs uppercase tracking-wider font-bold text-white">Past Streetcar Days:</h4>
+              <div class="flex flex-wrap gap-2 text-[10px]">
+                <span class="px-2.5 py-1 bg-white/5 rounded border border-white/10 text-retroCream/70">2019 (Sept 7)</span>
+                <span class="px-2.5 py-1 bg-white/5 rounded border border-white/10 text-retroCream/70">2018 (Sept 15)</span>
+                <span class="px-2.5 py-1 bg-white/5 rounded border border-white/10 text-retroCream/70">2017</span>
+                <span class="px-2.5 py-1 bg-white/5 rounded border border-white/10 text-retroCream/70">2016</span>
+                <span class="px-2.5 py-1 bg-white/5 rounded border border-white/10 text-retroCream/70">2015</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Slide Shows & Board Meetings -->
+    <section class="bg-retroNavy-light/40 border-t border-white/5 py-20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Slide show presentations -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="text-xs uppercase tracking-widest text-retroOrange font-bold">Public Presentations</span>
+            <h2 class="text-serif text-3xl text-white">Transit Slide Shows & Movie Nights</h2>
+            <p class="text-sm text-retroCream/70 leading-relaxed font-light">
+              The Kenosha Streetcar Society hosts free educational presentation nights throughout the year, featuring slides and films about Midwest electric transit history. 
+            </p>
+            <p class="text-sm text-retroCream/70 leading-relaxed font-light">
+              If you are interested in attending our monthly board meetings to discuss society operations or preservation planning, please contact a board member or email us for coordinates, as the location shifts based on meeting venue availability.
+            </p>
+            <a href="mailto:kenoshastreetcarsociety@gmail.com" class="inline-block px-5 py-3 bg-retroOrange hover:bg-retroOrange-dark text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow hover:shadow-lg transition duration-300">
+              Request Next Meeting Location
+            </a>
+          </div>
+
+          <!-- Calendar Timeline layout -->
+          <div class="lg:col-span-7 space-y-6">
+            <h3 class="text-display text-lg font-bold text-white">2026 Event Calendar</h3>
+            <div class="space-y-4">
+              
+              <!-- Timeline Item 1 -->
+              <div class="glass-card p-5 rounded-2xl flex gap-4 relative shadow-sm hover:border-retroOrange/30 transition duration-300">
+                <div class="w-16 h-16 bg-retroOrange/10 rounded-xl flex flex-col items-center justify-center text-retroOrange flex-shrink-0">
+                  <span class="font-display text-xl font-bold">Sep 5</span>
+                  <span class="text-[9px] uppercase tracking-widest font-bold">Sat</span>
+                </div>
+                <div class="font-light">
+                  <h4 class="text-display text-base font-bold text-white">Streetcar Day Celebration</h4>
+                  <p class="text-xs text-retroCream/50 mt-0.5 font-mono">10:00 AM – 5:00 PM • Car Barn & Waterfront loop</p>
+                  <p class="text-xs text-retroCream/75 mt-2">
+                    Annual celebration featuring barn tours, parade of PCCs, and free society commemorative booklets.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Timeline Item 2 -->
+              <div class="glass-card p-5 rounded-2xl flex gap-4 relative shadow-sm hover:border-retroAmber/30 transition duration-300">
+                <div class="w-16 h-16 bg-retroAmber/10 rounded-xl flex flex-col items-center justify-center text-retroAmber flex-shrink-0">
+                  <span class="font-display text-xl font-bold">Oct 17</span>
+                  <span class="text-[9px] uppercase tracking-widest font-bold">Sat</span>
+                </div>
+                <div class="font-light">
+                  <h4 class="text-display text-base font-bold text-white">Fall Color Slide Show</h4>
+                  <p class="text-xs text-retroCream/50 mt-0.5 font-mono">7:00 PM • Kenosha Public Library Center</p>
+                  <p class="text-xs text-retroCream/75 mt-2">
+                    Historic slide deck projection featuring late-autumn views of Wisconsin and Illinois electric lines from the 1950s.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Timeline Item 3 -->
+              <div class="glass-card p-5 rounded-2xl flex gap-4 relative shadow-sm hover:border-retroTeal/30 transition duration-300">
+                <div class="w-16 h-16 bg-retroOrange/15 rounded-xl flex flex-col items-center justify-center text-retroOrange flex-shrink-0">
+                  <span class="font-display text-xl font-bold">Dec 12</span>
+                  <span class="text-[9px] uppercase tracking-widest font-bold">Sat</span>
+                </div>
+                <div class="font-light">
+                  <h4 class="text-display text-base font-bold text-white">Holiday Trolley Movie Night</h4>
+                  <p class="text-xs text-retroCream/50 mt-0.5 font-mono">6:00 PM • McCarthy Transit Center Conference Room</p>
+                  <p class="text-xs text-retroCream/75 mt-2">
+                    Screening vintage 8mm railway film reels featuring snowy transit operations across Philadelphia and Chicago systems.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Private Charters Section -->
+    <section class="py-20 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Charter info -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs uppercase tracking-widest text-retroOrange font-bold">Exclusive Bookings</span>
+          <h2 class="text-serif text-3xl text-white">Book a Private Charter</h2>
+          <p class="text-sm text-retroCream/70 leading-relaxed font-light">
+            Rent a historic PCC streetcar for your next milestone celebration! Private charters are perfect for weddings, family reunions, company tours, birthdays, and educational school field trips.
+          </p>
+
+          <div class="glass-card p-6 rounded-2xl space-y-4">
+            <h4 class="text-display text-xs uppercase tracking-wider font-bold text-white">Charter Policies & Pricing</h4>
+            <ul class="space-y-2 text-xs text-retroCream/80 font-light">
+              <li class="flex items-start space-x-2">
+                <span class="text-retroOrange font-bold">✔</span>
+                <span><strong>Rates:</strong> $150.00 per hour (includes a certified operator and conductor).</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="text-retroOrange font-bold">✔</span>
+                <span><strong>Capacity:</strong> Up to 50 passengers seated per streetcar.</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="text-retroOrange font-bold">✔</span>
+                <span><strong>Timeline:</strong> Please submit reservation requests at least two weeks in advance.</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="text-retroOrange font-bold">✔</span>
+                <span><strong>Select Your Car:</strong> Subject to maintenance availability, select your preferred livery.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Booking Request Form -->
+        <div class="lg:col-span-7">
+          <div class="glass-card p-8 rounded-3xl shadow-xl space-y-6 max-w-xl mx-auto neon-border">
+            <h3 class="text-display text-xl font-bold text-white text-center sm:text-left">Charter Reservation Request</h3>
+            
+            <form onsubmit="event.preventDefault(); alert('Your Charter Request has been submitted! Our reservation team will reach out to you within 48 hours.')" class="space-y-4 text-xs sm:text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                  <label for="contact-name" class="font-bold text-retroCream/70">Full Name</label>
+                  <input type="text" id="contact-name" required class="w-full bg-retroNavy border border-white/10 rounded-lg px-3.5 py-2 text-retroCream focus:border-retroOrange focus:ring-1 focus:ring-retroOrange outline-none transition duration-300">
+                </div>
+                <div class="space-y-1">
+                  <label for="contact-email" class="font-bold text-retroCream/70">Email Address</label>
+                  <input type="email" id="contact-email" required class="w-full bg-retroNavy border border-white/10 rounded-lg px-3.5 py-2 text-retroCream focus:border-retroOrange focus:ring-1 focus:ring-retroOrange outline-none transition duration-300">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                  <label for="event-date" class="font-bold text-retroCream/70">Proposed Event Date</label>
+                  <input type="date" id="event-date" required class="w-full bg-retroNavy border border-white/10 rounded-lg px-3.5 py-2 text-retroCream focus:border-retroOrange focus:ring-1 focus:ring-retroOrange outline-none transition duration-300">
+                </div>
+                <div class="space-y-1">
+                  <label for="charter-duration" class="font-bold text-retroCream/70">Rental Duration</label>
+                  <select id="charter-duration" class="w-full bg-retroNavy border border-white/10 rounded-lg px-3.5 py-2 text-retroCream focus:border-retroOrange focus:ring-1 focus:ring-retroOrange outline-none transition duration-300">
+                    <option value="1">1 Hour ($150)</option>
+                    <option value="2">2 Hours ($300)</option>
+                    <option value="3">3 Hours ($450)</option>
+                    <option value="4">4+ Hours</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label for="preferred-car" class="font-bold text-retroCream/70">Preferred Streetcar Livery</label>
+                <select id="preferred-car" class="w-full bg-retroNavy border border-white/10 rounded-lg px-3.5 py-2 text-retroCream focus:border-retroOrange focus:ring-1 focus:ring-retroOrange outline-none transition duration-300">
+                  <option value="2185">PCC 2185 (Philadelphia SEPTA)</option>
+                  <option value="4606">PCC 4606 (Chicago Surface Lines)</option>
+                  <option value="4609">PCC 4609 (Pittsburgh Railways)</option>
+                  <option value="4610">PCC 4610 (Toronto Transit Commission)</option>
+                  <option value="4615">PCC 4615 (Johnstown Traction)</option>
+                  <option value="4616">PCC 4616 (Cincinnati Street Railway)</option>
+                  <option value="4617">PCC 4617 (San Francisco Muni)</option>
+                </select>
+              </div>
+
+              <div class="space-y-1">
+                <label for="event-details" class="font-bold text-retroCream/70">Event Description / Custom Requests</label>
+                <textarea id="event-details" rows="3" placeholder="Tell us about your event (e.g. Wedding photoshoot, school group sizes...)" class="w-full bg-retroNavy border border-white/10 rounded-lg px-3.5 py-2 text-retroCream focus:border-retroOrange focus:ring-1 focus:ring-retroOrange outline-none transition duration-300"></textarea>
+              </div>
+
+              <button type="submit" class="w-full bg-retroOrange hover:bg-retroOrange-dark text-white font-bold py-3.5 rounded-xl uppercase tracking-wider shadow hover:shadow-lg transition duration-300">
+                Submit Reservation Request
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Neo-Retro Footer -->
+  <footer class="bg-retroNavy-dark border-t-2 border-retroOrange pt-16 pb-8 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-12">
+      
+      <!-- Footer Top Split -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-b border-white/5 pb-12">
+        <div class="text-center md:text-left space-y-3">
+          <div class="flex items-center justify-center md:justify-start space-x-3">
+            <div class="w-9 h-9 bg-retroOrange rounded-lg flex items-center justify-center text-white font-bold text-lg font-display">K</div>
+            <span class="text-md font-bold tracking-tight text-white font-sans">Kenosha Streetcar Society</span>
+          </div>
+          <p class="text-sm text-retroCream/50 font-light max-w-sm">Preserving America's rich transit history on the beautiful shores of Lake Michigan since 1999.</p>
+        </div>
+        
+        <!-- Social & Action links -->
+        <div class="flex justify-center md:justify-end space-x-6 text-sm text-retroCream/60">
+          <a class='hover:text-retroOrange transition-colors' href='ride.html'>Timetables</a>
+          <a class='hover:text-retroOrange transition-colors' href='fleet.html'>Fleet Guide</a>
+          <a class='hover:text-retroOrange transition-colors' href='experience.html'>Experience</a>
+          <a class='hover:text-retroOrange transition-colors' href='support.html'>Shop</a>
+          <a class='hover:text-retroOrange transition-colors' href='events.html'>Charters</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Copyright -->
+      <div class="flex flex-col sm:flex-row justify-between items-center text-xs text-retroCream/30">
+        <span>&copy; 2026 Kenosha Streetcar Society. All Rights Reserved.</span>
+        <span class="mt-2 sm:mt-0 font-mono tracking-widest uppercase">Built with Heritage</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toggle Menu & Sound Script -->
+  <script>
+    // Toggle Mobile Menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Audio Context Setup
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Interactive Trolley Bell (Authentic Sound)
+    let trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+    function ringTrolleyBell() {
+      const btn = document.getElementById('bell-btn');
+      if (btn) {
+        btn.classList.add('scale-90', 'rotate-6');
+        setTimeout(() => btn.classList.remove('scale-90', 'rotate-6'), 150);
+      }
+
+      try {
+        if (!trolleyBellAudio) {
+          trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+        }
+        trolleyBellAudio.currentTime = 0;
+        trolleyBellAudio.play().catch(function() {
+          const fallback = new Audio('Assets/audio assets/Authentic Trolley Bell.mp3');
+          fallback.play().catch(function(err) { console.log('Audio playback error:', err); });
+        });
+      } catch (err) {
+        console.error('Error playing bell audio:', err);
+      }
+    }
+  </script>
+
+</body>
+</html>
