@@ -576,7 +576,7 @@
               </span>
             </div>
             <div id="tour-progress-label" class="text-[11px] uppercase tracking-widest text-retroAmber font-bold">
-              0 / 8 Stops Triggered
+              0 / 9 Stops Triggered
             </div>
           </div>
 
@@ -623,7 +623,7 @@
             <div class="glass-card rounded-3xl p-5 sm:p-6 border border-white/10 shadow-xl neon-border">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="text-display text-sm font-bold text-white flex items-center space-x-2">
-                  <span>📍 8-Stop Route Script</span>
+                  <span>📍 9-Stop Route Script</span>
                 </h3>
                 <span class="text-[10px] font-sans uppercase tracking-widest text-retroOrange bg-retroOrange/10 px-2.5 py-1 rounded-full border border-retroOrange/20">
                   Tap Any Stop to Listen
@@ -1335,7 +1335,7 @@
     async function initGpsRouteTour() {
       const listEl = document.getElementById('tour-stops-list');
       try {
-        const resp = await fetch('Assets/data/tour-stops.json?v=2');
+        const resp = await fetch('Assets/data/tour-stops.json?v=3');
         if (!resp.ok) throw new Error('Could not load tour-stops.json');
         tourState.data = await resp.json();
         buildLoopDistanceTable(tourState.data.routeLoop);

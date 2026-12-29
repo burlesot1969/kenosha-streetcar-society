@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "loopLengthMiles": 1.73,
   "loopDurationSeconds": 900,
   "defaultCooldownMs": 420000,
@@ -729,7 +729,24 @@
     {
       "id": "stop-8",
       "number": "08",
-      "zone": "Zone H \u00b7 54th St & 5th\u20136th Ave",
+      "zone": "Zone H \u00b7 HarborPark Promenade (54th St & 2nd\u20134th Ave)",
+      "title": "2026\u20132028 Kenosha Sculpture Walk",
+      "subtitle": "Open-Air Waterfront Gallery along 54th Street",
+      "triggerLat": 42.587587,
+      "triggerLng": -87.814001,
+      "landmarkLat": 42.58775,
+      "landmarkLng": -87.8154,
+      "radiusMeters": 60,
+      "expectedHeading": 261,
+      "durationLabel": "1:05",
+      "audioSrc": "Assets/audio assets/tour/stop-08-sculpture-walk.mp3",
+      "summary": "A biennial outdoor museum along the HarborPark Promenade featuring 10 large-scale steel sculptures \u2014 including Paul Bobrowitz's 15-ft 'Rock n Roll' and 'Collaborative Community', Greg Mueller's 'Portal Paraboloid', Luke Achterberg's 'Fettle', Ted Sitting Crow Garner's 'En Gard', Judd Nelson's 'Lunch Mates', John Adduci's 'Sancho', and Shencheng Xu's 'Free as a Bird'.",
+      "script": "Gliding west along the HarborPark Promenade on 54th Street, look out to your right at the 2026 to 2028 Kenosha Sculpture Walk \u2014 a free biennial outdoor gallery showcasing ten monumental metalwork sculptures by Midwestern artists. Watch for Paul Bobrowitz's towering fifteen-foot reclaimed steel piece Rock n Roll and his Collaborative Community, Greg Mueller's twelve-foot open viewfinder Portal Paraboloid framing the harbor, and Luke Achterberg's sleek automotive-finished Fettle near 6th Avenue \u2014 alongside striking forged and welded works by Ted Sitting Crow Garner, Judd Nelson, John Adduci, Shencheng Xu, and Craig Snyder's Fire Fall back inland at Civic Center Park."
+    },
+    {
+      "id": "stop-9",
+      "number": "09",
+      "zone": "Zone I \u00b7 54th St & 5th\u20136th Ave",
       "title": "Navy Memorial Park & Kenosha's Military Heritage",
       "subtitle": "54th Street Westbound Return",
       "triggerLat": 42.587141,
@@ -739,7 +756,7 @@
       "radiusMeters": 60,
       "expectedHeading": 261,
       "durationLabel": "0:55",
-      "audioSrc": "Assets/audio assets/tour/stop-08-navy-park.mp3",
+      "audioSrc": "Assets/audio assets/tour/stop-09-navy-park.mp3",
       "summary": "Right along 54th Street and 6th Avenue on your return leg to the Transit Center, Navy Memorial Park honors Kenosha's veterans with the Pearl Harbor Memorial incorporating stone from Okinawa and sand from Normandy.",
       "script": "Returning west along 54th Street toward the Transit Center, look to your right at Navy Memorial Park on 6th Avenue. Kenosha holds a deep tradition of honoring its veterans. Championing this space, Navy Club Ship 40 helped establish the Veterans Memorial Fountain and Pearl Harbor Memorial, built with a boulder from Okinawa and real sand from the beaches of Normandy. Thank you for riding with the Kenosha Streetcar Society!"
     }
