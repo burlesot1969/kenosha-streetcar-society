@@ -527,7 +527,7 @@
             </h2>
             
             <p class="text-retroCream/80 text-base font-light leading-relaxed">
-              No app download needed — tap <strong>Start Live GPS Tour</strong> aboard any Kenosha streetcar and your phone automatically narrates historic landmarks as we roll along the 1.73-mile lakefront loop. At home? Tap <strong>Simulate Ride</strong> or click any stop below.
+              No app download needed — tap <strong>Start Live GPS Tour</strong> aboard any Kenosha streetcar and your phone automatically guides you through historic landmarks as we roll along the 1.73-mile lakefront loop. Exploring from home? Simply tap any stop below.
             </p>
           </div>
 
@@ -541,7 +541,8 @@
               <span id="gps-btn-label">Start Live GPS Tour</span>
             </button>
 
-            <div class="inline-flex items-center rounded-xl bg-white/5 border border-white/15 overflow-hidden">
+            <!-- Volunteer Test Simulator (visible only when ?test=1 is in URL) -->
+            <div id="tour-sim-controls" class="hidden inline-flex items-center rounded-xl bg-white/5 border border-white/15 overflow-hidden">
               <button id="btn-toggle-sim" type="button" onclick="toggleSimulatedRide()" class="px-4 py-3.5 hover:bg-retroOrange/15 text-retroCream font-semibold text-sm transition-all flex items-center space-x-2">
                 <svg class="w-4 h-4 text-retroOrange" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M8 5v14l11-7z"/>
@@ -2361,6 +2362,13 @@
       const params = new URLSearchParams(window.location.search);
       const checkin = params.get('checkin');
       const car = (params.get('car') || '').replace(/[^0-9]/g, '');
+      const testMode = params.get('test') || params.get('sim');
+
+      if (testMode === '1' || testMode === 'true') {
+        const simControls = document.getElementById('tour-sim-controls');
+        if (simControls) simControls.classList.remove('hidden');
+      }
+
       if (checkin === '1' || checkin === 'true' || car) {
         setTimeout(() => openPinModal(car), 450);
       }
