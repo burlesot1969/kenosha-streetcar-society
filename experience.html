@@ -29,20 +29,20 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
   <style>
-    .leaflet-container { background: #071510; font-family: 'Jost', sans-serif; }
+    .leaflet-container { background: #e8e5d8; font-family: 'Jost', sans-serif; }
     .tour-stop-pin {
       width: 28px; height: 28px; border-radius: 9999px;
-      background: #081711; border: 2px solid #A3E4D7; color: #A3E4D7;
+      background: #081711; border: 2px solid #F39C12; color: #FAF6EE;
       display: flex; align-items: center; justify-content: center;
       font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 11px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.6); transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45); transition: transform 0.2s ease, background 0.2s ease;
     }
-    .tour-stop-pin.is-active { background: #F39C12; border-color: #FAF6EE; color: #081711; transform: scale(1.22); }
-    .tour-stop-pin.is-played { background: #123629; border-color: #D4AF37; color: #F9D178; }
+    .tour-stop-pin.is-active { background: #F39C12; border-color: #081711; color: #081711; transform: scale(1.24); }
+    .tour-stop-pin.is-played { background: #0E2C22; border-color: #A3E4D7; color: #A3E4D7; }
     .tour-rider-dot {
       width: 18px; height: 18px; border-radius: 9999px;
-      background: #F39C12; border: 3px solid #FFFFFF;
-      box-shadow: 0 0 0 8px rgba(243, 156, 18, 0.28), 0 0 18px rgba(243, 156, 18, 0.85);
+      background: #D94E1F; border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 8px rgba(217, 78, 31, 0.28), 0 2px 10px rgba(0,0,0,0.55);
     }
   </style>
 
@@ -541,12 +541,19 @@
               <span id="gps-btn-label">Start Live GPS Tour</span>
             </button>
 
-            <button id="btn-toggle-sim" type="button" onclick="toggleSimulatedRide()" class="px-5 py-3.5 rounded-xl bg-white/5 hover:bg-retroOrange/15 border border-white/15 hover:border-retroOrange/40 text-retroCream font-semibold text-sm transition-all flex items-center space-x-2">
-              <svg class="w-4 h-4 text-retroOrange" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-              <span id="sim-btn-label">Simulate Ride</span>
-            </button>
+            <div class="inline-flex items-center rounded-xl bg-white/5 border border-white/15 overflow-hidden">
+              <button id="btn-toggle-sim" type="button" onclick="toggleSimulatedRide()" class="px-4 py-3.5 hover:bg-retroOrange/15 text-retroCream font-semibold text-sm transition-all flex items-center space-x-2">
+                <svg class="w-4 h-4 text-retroOrange" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                <span id="sim-btn-label">Simulate 15-Min Loop</span>
+              </button>
+              <select id="sim-speed-select" onchange="updateSimSpeed(this.value)" aria-label="Simulation speed" class="bg-retroNavy/90 border-l border-white/15 text-retroAmber text-xs font-bold px-2.5 py-3.5 focus:outline-none cursor-pointer">
+                <option value="1">1× Real Time (15m)</option>
+                <option value="5">5× Preview (3m)</option>
+                <option value="15">15× Fast Check (1m)</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -558,6 +565,9 @@
                 <span class="w-2 h-2 rounded-full bg-retroCream/40"></span>
                 <span>Ready — Tap Start Live GPS Tour or any stop</span>
               </span>
+              <span id="tour-sim-clock" class="hidden inline-flex items-center px-2.5 py-1 rounded-full bg-retroAmber/15 border border-retroAmber/35 text-retroAmber font-mono text-[11px] font-bold">
+                00:00 / 15:00
+              </span>
               <span id="tour-wakelock-pill" class="hidden inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-retroOrange/10 border border-retroOrange/25 text-retroOrange text-[11px] font-semibold">
                 <span>☀ Screen Awake Active</span>
               </span>
@@ -566,28 +576,28 @@
               </span>
             </div>
             <div id="tour-progress-label" class="text-[11px] uppercase tracking-widest text-retroAmber font-bold">
-              0 / 8 Stops Heard
+              0 / 8 Stops Triggered
             </div>
           </div>
 
-          <!-- Active Narration Player Strip -->
-          <div id="tour-now-playing" class="hidden pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-start space-x-3.5 min-w-0">
-              <button id="tour-playpause-btn" type="button" onclick="toggleTourPause()" class="w-11 h-11 rounded-full bg-retroOrange hover:bg-retroOrange-dark text-retroNavy flex items-center justify-center flex-shrink-0 shadow-lg transition-transform active:scale-95" title="Play / Pause Narration">
+          <!-- Active Stop Card / Audio Player Strip -->
+          <div id="tour-now-playing" class="hidden pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex items-start space-x-3.5 min-w-0 flex-1">
+              <button id="tour-playpause-btn" type="button" onclick="toggleTourPause()" class="hidden w-11 h-11 rounded-full bg-retroOrange hover:bg-retroOrange-dark text-retroNavy flex items-center justify-center flex-shrink-0 shadow-lg transition-transform active:scale-95" title="Play / Pause Audio">
                 <svg id="tour-playpause-icon" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
               </button>
-              <div class="min-w-0">
-                <div class="flex items-center space-x-2">
-                  <span id="tour-np-badge" class="text-[10px] uppercase tracking-widest font-bold text-retroAmber">Now Narrating</span>
-                  <span id="tour-np-engine" class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-retroCream/60 font-mono">Voice Guide</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="tour-np-badge" class="text-[10px] uppercase tracking-widest font-bold text-retroAmber">Active Stop</span>
+                  <span id="tour-np-engine" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-retroCream/70 font-mono">Read-Along Script · MP3 Coming Soon</span>
                 </div>
-                <h4 id="tour-np-title" class="font-bold text-white text-sm sm:text-base truncate mt-0.5">—</h4>
-                <p id="tour-np-caption" class="text-xs text-retroCream/70 font-light mt-1 line-clamp-2 leading-relaxed"></p>
+                <h4 id="tour-np-title" class="font-bold text-white text-sm sm:text-base mt-1">—</h4>
+                <p id="tour-np-caption" class="text-xs sm:text-sm text-retroCream/85 font-light mt-1.5 leading-relaxed"></p>
               </div>
             </div>
             <div class="flex items-center space-x-2 flex-shrink-0">
-              <button type="button" onclick="stopTourNarration()" class="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-400/40 text-xs text-retroCream/80 hover:text-white font-semibold transition-colors">
-                Stop Audio
+              <button type="button" onclick="stopTourNarration()" class="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-retroCream/80 hover:text-white font-semibold transition-colors">
+                Close
               </button>
             </div>
           </div>
@@ -1173,7 +1183,7 @@
       menu.classList.toggle('hidden');
     }
 
-    // 2. Section B: Live GPS-Triggered Audio Route Tour (Leaflet + Geofencing + Wake Lock)
+    // 2. Section B: Live GPS-Triggered Audio Route Tour (Leaflet + Esri Free Map + 15-Min Sim)
     const tourState = {
       data: null,
       map: null,
@@ -1185,15 +1195,19 @@
       isGpsRunning: false,
       wakeLock: null,
       simTimer: null,
-      simIndex: 38, // Start just before Transit Center
+      simSpeed: 1,              // 1x = real 15-minute loop (900s)
+      simElapsedSec: 0,
+      simStartDistM: 0,
+      cumDist: [],
+      totalLoopMeters: 2779,
       isSimRunning: false,
       playedTimestamps: {},
       playedIds: new Set(),
       queue: [],
       currentStop: null,
       isPlayingAudio: false,
+      hasRealMp3: false,
       isPaused: false,
-      usingSpeech: false,
       lastFix: null
     };
 
@@ -1215,8 +1229,53 @@
     }
 
     function headingDiffDeg(a, b) {
-      const diff = Math.abs(((a - b) % 360 + 540) % 360 - 180);
-      return diff;
+      return Math.abs(((a - b) % 360 + 540) % 360 - 180);
+    }
+
+    function buildLoopDistanceTable(loop) {
+      const cum = [0];
+      for (let i = 1; i < loop.length; i++) {
+        cum.push(cum[i - 1] + haversineMeters(loop[i - 1][0], loop[i - 1][1], loop[i][0], loop[i][1]));
+      }
+      tourState.cumDist = cum;
+      tourState.totalLoopMeters = cum[cum.length - 1] || 2779;
+
+      // Start simulation right before Stop 01 (Transit Center)
+      if (tourState.data && tourState.data.stops.length) {
+        const s1 = tourState.data.stops[0];
+        let bestIdx = 0;
+        let bestD = Infinity;
+        for (let i = 0; i < loop.length - 1; i++) {
+          const d = haversineMeters(loop[i][0], loop[i][1], s1.triggerLat, s1.triggerLng);
+          if (d < bestD) { bestD = d; bestIdx = i; }
+        }
+        tourState.simStartDistM = Math.max(0, cum[bestIdx] - 45);
+      }
+    }
+
+    function sampleLoopAtDistance(distMeters) {
+      const loop = tourState.data.routeLoop;
+      const cum = tourState.cumDist;
+      const total = tourState.totalLoopMeters;
+      const wrapped = ((distMeters % total) + total) % total;
+
+      let idx = 0;
+      while (idx < cum.length - 2 && cum[idx + 1] < wrapped) idx++;
+
+      const segLen = Math.max(0.001, cum[idx + 1] - cum[idx]);
+      const t = (wrapped - cum[idx]) / segLen;
+      const p1 = loop[idx];
+      const p2 = loop[idx + 1];
+      const lat = p1[0] + (p2[0] - p1[0]) * t;
+      const lng = p1[1] + (p2[1] - p1[1]) * t;
+      const heading = computeBearing(p1[0], p1[1], p2[0], p2[1]);
+      return { lat, lng, heading };
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function setTourStatus(text, tone = 'idle') {
@@ -1232,7 +1291,7 @@
     function updateTourProgress() {
       const el = document.getElementById('tour-progress-label');
       const total = tourState.data ? tourState.data.stops.length : 8;
-      if (el) el.textContent = `${tourState.playedIds.size} / ${total} Stops Heard`;
+      if (el) el.textContent = `${tourState.playedIds.size} / ${total} Stops Triggered`;
     }
 
     async function requestTourWakeLock() {
@@ -1268,21 +1327,18 @@
       initAudio();
       const player = document.getElementById('tour-audio-player');
       if (player) {
-        // Silent WAV pulse unlocks HTML5 <audio> on iOS Safari within user gesture
         player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         player.play().catch(() => {});
-      }
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
       }
     }
 
     async function initGpsRouteTour() {
       const listEl = document.getElementById('tour-stops-list');
       try {
-        const resp = await fetch('Assets/data/tour-stops.json');
+        const resp = await fetch('Assets/data/tour-stops.json?v=2');
         if (!resp.ok) throw new Error('Could not load tour-stops.json');
         tourState.data = await resp.json();
+        buildLoopDistanceTable(tourState.data.routeLoop);
         renderTourMap();
         renderTourStopsList();
         updateTourProgress();
@@ -1303,30 +1359,37 @@
       });
       tourState.map = map;
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: 'abcd',
+      // Free, zero-API-key Esri World Street Map (crisp street names & sunlit readability)
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, TomTom, Garmin, FAO, NOAA, USGS',
         maxZoom: 19
       }).addTo(map);
 
-      // Draw real 1.73-mile steel rail loop
-      const trackLine = L.polyline(tourState.data.routeLoop, {
-        color: '#A3E4D7',
-        weight: 4,
-        opacity: 0.85
+      // Draw real 1.73-mile steel rail loop (dark forest outer rail + vintage gold centerline)
+      const trackOuter = L.polyline(tourState.data.routeLoop, {
+        color: '#081711',
+        weight: 6,
+        opacity: 0.9
       }).addTo(map);
 
-      map.fitBounds(trackLine.getBounds(), { padding: [26, 26] });
+      L.polyline(tourState.data.routeLoop, {
+        color: '#F39C12',
+        weight: 2.5,
+        opacity: 0.95,
+        dashArray: '8 6'
+      }).addTo(map);
+
+      map.fitBounds(trackOuter.getBounds(), { padding: [28, 28] });
 
       // Add geofence circles and numbered markers for all 8 stops
       tourState.data.stops.forEach(stop => {
         const circle = L.circle([stop.triggerLat, stop.triggerLng], {
           radius: stop.radiusMeters || 55,
-          color: '#D4AF37',
+          color: '#A76900',
           weight: 1.5,
-          opacity: 0.45,
+          opacity: 0.65,
           fillColor: '#F39C12',
-          fillOpacity: 0.1
+          fillOpacity: 0.16
         }).addTo(map);
         tourState.stopCircles[stop.id] = circle;
 
@@ -1402,7 +1465,7 @@
     function updateStopVisualStates() {
       if (!tourState.data) return;
       tourState.data.stops.forEach(stop => {
-        const isCurrent = tourState.currentStop && tourState.currentStop.id === stop.id && tourState.isPlayingAudio;
+        const isCurrent = tourState.currentStop && tourState.currentStop.id === stop.id;
         const isPlayed = tourState.playedIds.has(stop.id);
         const card = document.getElementById(`tour-card-${stop.id}`);
         const bullet = document.getElementById(`tour-bullet-${stop.id}`);
@@ -1422,7 +1485,7 @@
               : 'w-9 h-9 rounded-full border-2 border-retroOrange/50 bg-retroNavy text-retroOrange font-bold text-xs flex items-center justify-center flex-shrink-0';
         }
         if (statusEl) {
-          statusEl.textContent = isCurrent ? '● Playing' : isPlayed ? '✓ Heard' : (stop.durationLabel || '1:00');
+          statusEl.textContent = isCurrent ? (tourState.isPlayingAudio ? '● Playing' : '● Active') : isPlayed ? '✓ Visited' : (stop.durationLabel || '1:00');
           statusEl.className = isCurrent
             ? 'text-[10px] font-bold text-retroAmber flex-shrink-0'
             : isPlayed
@@ -1435,8 +1498,8 @@
         }
         if (circle) {
           circle.setStyle({
-            fillOpacity: isCurrent ? 0.3 : 0.1,
-            color: isCurrent ? '#F39C12' : '#D4AF37'
+            fillOpacity: isCurrent ? 0.34 : 0.16,
+            color: isCurrent ? '#D94E1F' : '#A76900'
           });
         }
       });
@@ -1455,10 +1518,10 @@
         tourState.riderMarker = L.marker([lat, lng], { icon: riderIcon, zIndexOffset: 1000 }).addTo(tourState.map);
         tourState.accuracyCircle = L.circle([lat, lng], {
           radius: Math.min(accuracyMeters, 80),
-          color: '#F39C12',
+          color: '#D94E1F',
           weight: 1,
-          opacity: 0.4,
-          fillColor: '#F39C12',
+          opacity: 0.45,
+          fillColor: '#D94E1F',
           fillOpacity: 0.12
         }).addTo(tourState.map);
       } else {
@@ -1468,13 +1531,14 @@
           tourState.accuracyCircle.setRadius(Math.min(accuracyMeters, 80));
         }
       }
-      tourState.map.panTo([lat, lng], { animate: true, duration: 0.5 });
+      tourState.map.panTo([lat, lng], { animate: true, duration: 0.4 });
     }
 
     function evaluateGeofences(lat, lng, headingDeg, speedMps, isSim = false) {
       if (!tourState.data) return;
       const now = Date.now();
-      const cooldown = isSim ? 25000 : (tourState.data.defaultCooldownMs || 360000);
+      const simCooldown = Math.max(8000, Math.round(420000 / Math.max(1, tourState.simSpeed)));
+      const cooldown = isSim ? simCooldown : (tourState.data.defaultCooldownMs || 420000);
 
       for (const stop of tourState.data.stops) {
         const lastPlayed = tourState.playedTimestamps[stop.id] || 0;
@@ -1484,7 +1548,6 @@
         const radius = stop.radiusMeters || 55;
         if (dist > radius) continue;
 
-        // Directional guard when moving > 1.5 m/s so overlapping tracks don't double-fire
         if (typeof headingDeg === 'number' && !isNaN(headingDeg) && (isSim || (speedMps && speedMps > 1.5))) {
           if (typeof stop.expectedHeading === 'number' && headingDiffDeg(headingDeg, stop.expectedHeading) > 85) {
             continue;
@@ -1525,7 +1588,6 @@
     function finishCurrentPlayback() {
       tourState.isPlayingAudio = false;
       tourState.isPaused = false;
-      tourState.usingSpeech = false;
       updateStopVisualStates();
       if (tourState.queue.length > 0) {
         const nextStop = tourState.queue.shift();
@@ -1538,39 +1600,16 @@
       }
     }
 
-    function speakStopScript(stop) {
-      const engineEl = document.getElementById('tour-np-engine');
-      if (!('speechSynthesis' in window)) {
-        if (engineEl) engineEl.textContent = 'Transcript Only';
-        tourState.isPlayingAudio = false;
-        updateStopVisualStates();
-        return;
-      }
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-      tourState.usingSpeech = true;
-      tourState.isPlayingAudio = true;
+    function showReadAlongMode(stop) {
+      tourState.isPlayingAudio = false;
+      tourState.hasRealMp3 = false;
       tourState.isPaused = false;
-      if (engineEl) engineEl.textContent = 'Live Voice Preview';
-
-      const utter = new SpeechSynthesisUtterance(stop.script);
-      utter.rate = 0.96;
-      utter.pitch = 1.0;
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const preferred = voices.find(v => /en-US/i.test(v.lang) && /(Samantha|Aaron|Alex|Google US English|Natural)/i.test(v.name))
-        || voices.find(v => /en/i.test(v.lang));
-      if (preferred) utter.voice = preferred;
-
-      utter.onend = () => {
-        if (tourState.currentStop && tourState.currentStop.id === stop.id) {
-          finishCurrentPlayback();
-        }
-      };
-      utter.onerror = () => {
-        if (tourState.currentStop && tourState.currentStop.id === stop.id) {
-          finishCurrentPlayback();
-        }
-      };
-      window.speechSynthesis.speak(utter);
+      const ppBtn = document.getElementById('tour-playpause-btn');
+      const engineEl = document.getElementById('tour-np-engine');
+      const npBadge = document.getElementById('tour-np-badge');
+      if (ppBtn) ppBtn.classList.add('hidden');
+      if (engineEl) engineEl.textContent = 'Read-Along Script · Studio MP3 Coming Soon';
+      if (npBadge) npBadge.textContent = `Zone Triggered · ${stop.zone}`;
       updateStopVisualStates();
     }
 
@@ -1579,7 +1618,8 @@
 
       tourState.currentStop = stop;
       tourState.playedIds.add(stop.id);
-      tourState.isPlayingAudio = true;
+      tourState.hasRealMp3 = false;
+      tourState.isPlayingAudio = false;
       tourState.isPaused = false;
 
       const npWrap = document.getElementById('tour-now-playing');
@@ -1587,13 +1627,13 @@
       const npCaption = document.getElementById('tour-np-caption');
       const npBadge = document.getElementById('tour-np-badge');
       const npIcon = document.getElementById('tour-playpause-icon');
+      const ppBtn = document.getElementById('tour-playpause-btn');
       const engineEl = document.getElementById('tour-np-engine');
 
       if (npWrap) npWrap.classList.remove('hidden');
       if (npTitle) npTitle.textContent = `${stop.number}. ${stop.title}`;
       if (npCaption) npCaption.textContent = stop.script;
-      if (npBadge) npBadge.textContent = `Now Narrating · ${stop.zone}`;
-      if (npIcon) npIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      if (npBadge) npBadge.textContent = `Zone Triggered · ${stop.zone}`;
 
       const cardEl = document.getElementById(`tour-card-${stop.id}`);
       if (cardEl && cardEl.scrollIntoView) {
@@ -1601,58 +1641,52 @@
       }
       updateStopVisualStates();
 
-      // Try real recorded MP3 first; fall back cleanly to built-in voice narrator until MP3s are uploaded
+      // Play studio-recorded MP3 if uploaded; otherwise show clean silent read-along card (no robotic TTS!)
       const player = document.getElementById('tour-audio-player');
       if (player && stop.audioSrc) {
-        tourState.usingSpeech = false;
-        if (engineEl) engineEl.textContent = 'Recorded Audio';
+        player.onplaying = () => {
+          tourState.hasRealMp3 = true;
+          tourState.isPlayingAudio = true;
+          if (ppBtn) ppBtn.classList.remove('hidden');
+          if (npIcon) npIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+          if (engineEl) engineEl.textContent = 'Studio Audio Recording';
+          if (npBadge) npBadge.textContent = `Now Playing · ${stop.zone}`;
+          updateStopVisualStates();
+        };
         player.onended = () => finishCurrentPlayback();
         player.onerror = () => {
           player.onerror = null;
-          speakStopScript(stop);
+          player.onplaying = null;
+          showReadAlongMode(stop);
         };
         player.src = stop.audioSrc;
         player.play().catch(() => {
           player.onerror = null;
-          speakStopScript(stop);
+          player.onplaying = null;
+          showReadAlongMode(stop);
         });
       } else {
-        speakStopScript(stop);
+        showReadAlongMode(stop);
       }
     }
 
     function toggleTourPause() {
       const icon = document.getElementById('tour-playpause-icon');
-      if (!tourState.currentStop) return;
+      const player = document.getElementById('tour-audio-player');
+      if (!tourState.currentStop || !tourState.hasRealMp3 || !player) return;
 
-      if (!tourState.isPlayingAudio) {
-        startStopPlayback(tourState.currentStop);
-        return;
-      }
-
-      if (tourState.usingSpeech && 'speechSynthesis' in window) {
-        if (tourState.isPaused) {
-          window.speechSynthesis.resume();
-          tourState.isPaused = false;
-          if (icon) icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-        } else {
-          window.speechSynthesis.pause();
-          tourState.isPaused = true;
-          if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-        }
+      if (player.paused) {
+        player.play().catch(() => {});
+        tourState.isPlayingAudio = true;
+        tourState.isPaused = false;
+        if (icon) icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
       } else {
-        const player = document.getElementById('tour-audio-player');
-        if (!player) return;
-        if (player.paused) {
-          player.play().catch(() => {});
-          tourState.isPaused = false;
-          if (icon) icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-        } else {
-          player.pause();
-          tourState.isPaused = true;
-          if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-        }
+        player.pause();
+        tourState.isPlayingAudio = false;
+        tourState.isPaused = true;
+        if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
       }
+      updateStopVisualStates();
     }
 
     function stopTourNarration(keepBanner = false) {
@@ -1660,16 +1694,15 @@
       if (player) {
         player.onended = null;
         player.onerror = null;
+        player.onplaying = null;
         player.pause();
       }
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
       tourState.isPlayingAudio = false;
+      tourState.hasRealMp3 = false;
       tourState.isPaused = false;
-      tourState.usingSpeech = false;
       if (!keepBanner) {
         tourState.queue = [];
+        tourState.currentStop = null;
         const npWrap = document.getElementById('tour-now-playing');
         if (npWrap) npWrap.classList.add('hidden');
       }
@@ -1684,7 +1717,7 @@
       if (tourState.isSimRunning) stopSimulatedRide();
 
       if (!('geolocation' in navigator)) {
-        setTourStatus('GPS not supported on this device — tap any stop or Simulate Ride.', 'error');
+        setTourStatus('GPS not supported on this device — tap any stop or Simulate Loop.', 'error');
         return;
       }
 
@@ -1710,7 +1743,6 @@
             accPill.classList.remove('hidden');
           }
 
-          // Filter severe steel-car multipath drift
           const maxAcc = (tourState.data && tourState.data.maxAccuracyMeters) || 110;
           if (accuracy > maxAcc) {
             setTourStatus(`Weak GPS signal (±${Math.round(accuracy)}m) — hold phone near window`, 'live');
@@ -1727,7 +1759,7 @@
           tourState.lastFix = { lat: latitude, lng: longitude };
 
           updateRiderPositionOnMap(latitude, longitude, accuracy);
-          setTourStatus('Live GPS Tracking — Keep screen open for automatic narration', 'live');
+          setTourStatus('Live GPS Tracking — Keep screen open for automatic triggers', 'live');
           evaluateGeofences(latitude, longitude, derivedHeading, speed, false);
         },
         err => {
@@ -1764,6 +1796,14 @@
       setTourStatus('GPS Tour Paused — Tap Start Live GPS Tour anytime', 'idle');
     }
 
+    function updateSimSpeed(val) {
+      const parsed = Number(val);
+      tourState.simSpeed = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+      if (tourState.isSimRunning) {
+        setTourStatus(`Simulated 15-Min Loop (${tourState.simSpeed}× speed)`, 'sim');
+      }
+    }
+
     function toggleSimulatedRide() {
       if (tourState.isSimRunning) {
         stopSimulatedRide();
@@ -1773,28 +1813,41 @@
       if (tourState.isGpsRunning) stopLiveGpsTour();
 
       unlockMobileAudio();
+      const speedSel = document.getElementById('sim-speed-select');
+      tourState.simSpeed = speedSel ? (Number(speedSel.value) || 1) : 1;
       tourState.isSimRunning = true;
-      tourState.simIndex = 37; // Just approaching Stop 01 (Transit Center)
+      tourState.simElapsedSec = 0;
       tourState.playedTimestamps = {};
 
+      const loopDurationSec = (tourState.data && tourState.data.loopDurationSeconds) || 900; // 15:00 exact
+      const metersPerSimSec = tourState.totalLoopMeters / loopDurationSec; // ~3.09 m/s (~7 mph avg w/ stops)
+
       const label = document.getElementById('sim-btn-label');
+      const clockEl = document.getElementById('tour-sim-clock');
       if (label) label.textContent = 'Stop Simulation';
-      setTourStatus('Simulated Streetcar Ride — Gliding around the 1.73-mile Kenosha loop', 'sim');
+      if (clockEl) {
+        clockEl.textContent = `00:00 / ${formatClock(loopDurationSec)}`;
+        clockEl.classList.remove('hidden');
+      }
+      setTourStatus(`Simulated 15-Min Loop (${tourState.simSpeed}× speed)`, 'sim');
 
-      const loop = tourState.data.routeLoop;
-      const step = () => {
+      const tickMs = 500;
+      const tick = () => {
         if (!tourState.isSimRunning) return;
-        const curr = loop[tourState.simIndex % (loop.length - 1)];
-        const next = loop[(tourState.simIndex + 1) % (loop.length - 1)];
-        const hdg = computeBearing(curr[0], curr[1], next[0], next[1]);
+        const distM = tourState.simStartDistM + tourState.simElapsedSec * metersPerSimSec;
+        const sample = sampleLoopAtDistance(distM);
 
-        updateRiderPositionOnMap(curr[0], curr[1], 12);
-        evaluateGeofences(curr[0], curr[1], hdg, 6.5, true);
-        tourState.simIndex = (tourState.simIndex + 1) % (loop.length - 1);
+        if (clockEl) {
+          clockEl.textContent = `${formatClock(tourState.simElapsedSec % loopDurationSec)} / ${formatClock(loopDurationSec)}`;
+        }
+        updateRiderPositionOnMap(sample.lat, sample.lng, 12);
+        evaluateGeofences(sample.lat, sample.lng, sample.heading, metersPerSimSec, true);
+
+        tourState.simElapsedSec += (tickMs / 1000) * tourState.simSpeed;
       };
 
-      step();
-      tourState.simTimer = setInterval(step, 950);
+      tick();
+      tourState.simTimer = setInterval(tick, tickMs);
     }
 
     function stopSimulatedRide() {
@@ -1804,7 +1857,9 @@
       }
       tourState.isSimRunning = false;
       const label = document.getElementById('sim-btn-label');
-      if (label) label.textContent = 'Simulate Ride';
+      const clockEl = document.getElementById('tour-sim-clock');
+      if (label) label.textContent = 'Simulate 15-Min Loop';
+      if (clockEl) clockEl.classList.add('hidden');
       setTourStatus('Simulation Stopped — Tap Start Live GPS Tour or any stop', 'idle');
     }
 
