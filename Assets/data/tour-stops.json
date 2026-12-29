@@ -1,0 +1,746 @@
+{
+  "version": 1,
+  "loopLengthMiles": 1.73,
+  "defaultCooldownMs": 360000,
+  "maxAccuracyMeters": 110,
+  "routeLoop": [
+    [
+      42.587099,
+      -87.809973
+    ],
+    [
+      42.587132,
+      -87.809987
+    ],
+    [
+      42.587192,
+      -87.810016
+    ],
+    [
+      42.587261,
+      -87.81006
+    ],
+    [
+      42.587354,
+      -87.810137
+    ],
+    [
+      42.587447,
+      -87.810231
+    ],
+    [
+      42.587533,
+      -87.810357
+    ],
+    [
+      42.587611,
+      -87.810494
+    ],
+    [
+      42.587669,
+      -87.810634
+    ],
+    [
+      42.587717,
+      -87.810793
+    ],
+    [
+      42.587749,
+      -87.81098
+    ],
+    [
+      42.587762,
+      -87.811161
+    ],
+    [
+      42.58777,
+      -87.812318
+    ],
+    [
+      42.587766,
+      -87.812461
+    ],
+    [
+      42.587755,
+      -87.812601
+    ],
+    [
+      42.587739,
+      -87.812764
+    ],
+    [
+      42.587621,
+      -87.813717
+    ],
+    [
+      42.587587,
+      -87.814001
+    ],
+    [
+      42.587579,
+      -87.814061
+    ],
+    [
+      42.587434,
+      -87.815278
+    ],
+    [
+      42.587414,
+      -87.815444
+    ],
+    [
+      42.587409,
+      -87.81548
+    ],
+    [
+      42.587288,
+      -87.816486
+    ],
+    [
+      42.587268,
+      -87.816649
+    ],
+    [
+      42.587263,
+      -87.816692
+    ],
+    [
+      42.587141,
+      -87.817694
+    ],
+    [
+      42.587121,
+      -87.817863
+    ],
+    [
+      42.587116,
+      -87.8179
+    ],
+    [
+      42.587084,
+      -87.818151
+    ],
+    [
+      42.586993,
+      -87.818899
+    ],
+    [
+      42.586978,
+      -87.819025
+    ],
+    [
+      42.586967,
+      -87.819117
+    ],
+    [
+      42.586948,
+      -87.819262
+    ],
+    [
+      42.586944,
+      -87.819297
+    ],
+    [
+      42.586922,
+      -87.819477
+    ],
+    [
+      42.586903,
+      -87.81963
+    ],
+    [
+      42.586889,
+      -87.819703
+    ],
+    [
+      42.586859,
+      -87.819813
+    ],
+    [
+      42.586832,
+      -87.819904
+    ],
+    [
+      42.586815,
+      -87.819965
+    ],
+    [
+      42.586797,
+      -87.820055
+    ],
+    [
+      42.586783,
+      -87.820153
+    ],
+    [
+      42.586771,
+      -87.820256
+    ],
+    [
+      42.586748,
+      -87.820465
+    ],
+    [
+      42.586644,
+      -87.821395
+    ],
+    [
+      42.586637,
+      -87.821448
+    ],
+    [
+      42.586622,
+      -87.821571
+    ],
+    [
+      42.586513,
+      -87.82248
+    ],
+    [
+      42.586503,
+      -87.822564
+    ],
+    [
+      42.586489,
+      -87.822667
+    ],
+    [
+      42.586479,
+      -87.822753
+    ],
+    [
+      42.586405,
+      -87.823353
+    ],
+    [
+      42.586357,
+      -87.823741
+    ],
+    [
+      42.586347,
+      -87.82382
+    ],
+    [
+      42.586337,
+      -87.8239
+    ],
+    [
+      42.586301,
+      -87.824177
+    ],
+    [
+      42.586244,
+      -87.824633
+    ],
+    [
+      42.58624,
+      -87.82466
+    ],
+    [
+      42.586229,
+      -87.824726
+    ],
+    [
+      42.586208,
+      -87.8248
+    ],
+    [
+      42.586182,
+      -87.824849
+    ],
+    [
+      42.586163,
+      -87.824872
+    ],
+    [
+      42.586146,
+      -87.824893
+    ],
+    [
+      42.586124,
+      -87.824915
+    ],
+    [
+      42.586091,
+      -87.824934
+    ],
+    [
+      42.586062,
+      -87.824943
+    ],
+    [
+      42.586031,
+      -87.824945
+    ],
+    [
+      42.585993,
+      -87.824944
+    ],
+    [
+      42.58588,
+      -87.824922
+    ],
+    [
+      42.585619,
+      -87.824865
+    ],
+    [
+      42.585288,
+      -87.824793
+    ],
+    [
+      42.58521,
+      -87.824776
+    ],
+    [
+      42.585076,
+      -87.824747
+    ],
+    [
+      42.584918,
+      -87.824713
+    ],
+    [
+      42.584668,
+      -87.824658
+    ],
+    [
+      42.584506,
+      -87.824624
+    ],
+    [
+      42.58449,
+      -87.824618
+    ],
+    [
+      42.584458,
+      -87.824605
+    ],
+    [
+      42.584429,
+      -87.824587
+    ],
+    [
+      42.584416,
+      -87.824579
+    ],
+    [
+      42.584382,
+      -87.824541
+    ],
+    [
+      42.584354,
+      -87.824506
+    ],
+    [
+      42.584326,
+      -87.824457
+    ],
+    [
+      42.584312,
+      -87.824417
+    ],
+    [
+      42.584303,
+      -87.824374
+    ],
+    [
+      42.584299,
+      -87.824325
+    ],
+    [
+      42.584299,
+      -87.824266
+    ],
+    [
+      42.584304,
+      -87.824199
+    ],
+    [
+      42.584386,
+      -87.823533
+    ],
+    [
+      42.58439,
+      -87.823504
+    ],
+    [
+      42.584402,
+      -87.823403
+    ],
+    [
+      42.584536,
+      -87.822339
+    ],
+    [
+      42.584545,
+      -87.822263
+    ],
+    [
+      42.584559,
+      -87.822146
+    ],
+    [
+      42.584571,
+      -87.822053
+    ],
+    [
+      42.584687,
+      -87.821143
+    ],
+    [
+      42.584691,
+      -87.821103
+    ],
+    [
+      42.584701,
+      -87.821022
+    ],
+    [
+      42.584715,
+      -87.820906
+    ],
+    [
+      42.58482,
+      -87.820036
+    ],
+    [
+      42.584828,
+      -87.819976
+    ],
+    [
+      42.584837,
+      -87.819897
+    ],
+    [
+      42.584853,
+      -87.819764
+    ],
+    [
+      42.584978,
+      -87.818721
+    ],
+    [
+      42.584982,
+      -87.818691
+    ],
+    [
+      42.584994,
+      -87.818592
+    ],
+    [
+      42.585008,
+      -87.818474
+    ],
+    [
+      42.585123,
+      -87.817514
+    ],
+    [
+      42.585128,
+      -87.817482
+    ],
+    [
+      42.585139,
+      -87.817391
+    ],
+    [
+      42.585154,
+      -87.817264
+    ],
+    [
+      42.585272,
+      -87.816301
+    ],
+    [
+      42.585277,
+      -87.816263
+    ],
+    [
+      42.585287,
+      -87.816174
+    ],
+    [
+      42.585301,
+      -87.816065
+    ],
+    [
+      42.585417,
+      -87.815096
+    ],
+    [
+      42.58542,
+      -87.815073
+    ],
+    [
+      42.585434,
+      -87.814969
+    ],
+    [
+      42.585448,
+      -87.81485
+    ],
+    [
+      42.585561,
+      -87.813898
+    ],
+    [
+      42.585569,
+      -87.813835
+    ],
+    [
+      42.58558,
+      -87.813744
+    ],
+    [
+      42.585591,
+      -87.813652
+    ],
+    [
+      42.585716,
+      -87.812633
+    ],
+    [
+      42.585726,
+      -87.812556
+    ],
+    [
+      42.585734,
+      -87.812489
+    ],
+    [
+      42.585745,
+      -87.812396
+    ],
+    [
+      42.585759,
+      -87.812283
+    ],
+    [
+      42.585786,
+      -87.811933
+    ],
+    [
+      42.585819,
+      -87.811657
+    ],
+    [
+      42.585885,
+      -87.811251
+    ],
+    [
+      42.585913,
+      -87.811013
+    ],
+    [
+      42.585935,
+      -87.810894
+    ],
+    [
+      42.585955,
+      -87.810809
+    ],
+    [
+      42.585991,
+      -87.810694
+    ],
+    [
+      42.586028,
+      -87.810608
+    ],
+    [
+      42.58608,
+      -87.810506
+    ],
+    [
+      42.586145,
+      -87.810403
+    ],
+    [
+      42.586321,
+      -87.810128
+    ],
+    [
+      42.586399,
+      -87.810044
+    ],
+    [
+      42.586455,
+      -87.809995
+    ],
+    [
+      42.58652,
+      -87.80995
+    ],
+    [
+      42.58657,
+      -87.809925
+    ],
+    [
+      42.586645,
+      -87.8099
+    ],
+    [
+      42.586706,
+      -87.809888
+    ],
+    [
+      42.586782,
+      -87.809882
+    ],
+    [
+      42.58686,
+      -87.809891
+    ],
+    [
+      42.586911,
+      -87.809903
+    ],
+    [
+      42.586966,
+      -87.809922
+    ],
+    [
+      42.587099,
+      -87.809973
+    ]
+  ],
+  "stops": [
+    {
+      "id": "stop-1",
+      "number": "01",
+      "zone": "Zone A \u00b7 54th St & 8th Ave",
+      "title": "Joseph McCarthy Transit Center & Downtown Origins",
+      "subtitle": "54th Street heading West",
+      "triggerLat": 42.586797,
+      "triggerLng": -87.820055,
+      "landmarkLat": 42.58688,
+      "landmarkLng": -87.82069,
+      "radiusMeters": 60,
+      "expectedHeading": 260,
+      "durationLabel": "1:05",
+      "audioSrc": "Assets/audio assets/tour/stop-01-transit-center.mp3",
+      "summary": "Named for visionary Kenosha Transit Director Joseph McCarthy \u2014 not the senator \u2014 this hub and carbarn anchors the 2000 revival of electric streetcars along land first called 'Kenozia' by the Potawatomi people.",
+      "script": "Welcome aboard the Kenosha Electric Streetcar! As we depart the Joseph McCarthy Transit Center, admire the mid-century craftsmanship of your vintage PCC streetcar. Quick local note: this station honors Kenosha Transit Director Joseph McCarthy \u2014 not the Wisconsin senator \u2014 who championed bringing electric rail back in the year 2000. Rolling west down 54th Street, you are crossing land first named Kenozia, Place of the Pike, by the Potawatomi people, later settled as Southport in 1837 and birthplace of filmmaker Orson Welles."
+    },
+    {
+      "id": "stop-2",
+      "number": "02",
+      "zone": "Zone B \u00b7 11th Avenue",
+      "title": "Historic Metra Station & Railway Heritage",
+      "subtitle": "Turning South onto 11th Ave",
+      "triggerLat": 42.586124,
+      "triggerLng": -87.824915,
+      "landmarkLat": 42.5859,
+      "landmarkLng": -87.8258,
+      "radiusMeters": 60,
+      "expectedHeading": 181,
+      "durationLabel": "0:55",
+      "audioSrc": "Assets/audio assets/tour/stop-02-metra-station.mp3",
+      "summary": "Opened in 1855 before the Civil War, Kenosha's station is the northernmost terminus of Chicago's Metra commuter rail network \u2014 and the only Metra station located entirely outside Illinois.",
+      "script": "As our streetcar turns south onto 11th Avenue, look to your right at the historic Kenosha Metra Station. First opened in 1855, this elevated railway once carried famed Chicago and North Western streamliners like the Twin Cities 400. Today it is the northernmost stop on the Union Pacific North Line \u2014 51.6 miles north of downtown Chicago \u2014 and the only Metra station located entirely outside Illinois."
+    },
+    {
+      "id": "stop-3",
+      "number": "03",
+      "zone": "Zone C \u00b7 56th St & 10th Ave",
+      "title": "Dinosaur Discovery Museum & The 1934 Move",
+      "subtitle": "Entering the 56th St Median",
+      "triggerLat": 42.584303,
+      "triggerLng": -87.824374,
+      "landmarkLat": 42.58393,
+      "landmarkLng": -87.82346,
+      "radiusMeters": 55,
+      "expectedHeading": 82,
+      "durationLabel": "1:00",
+      "audioSrc": "Assets/audio assets/tour/stop-03-dinosaur-museum.mp3",
+      "summary": "Originally Kenosha's 1908 Beaux-Arts Post Office, this entire limestone building was jacked up and rolled on steel rails across the plaza in January 1934. Today it houses North America's largest meat-eating dinosaur exhibit.",
+      "script": "As we glide east into the grassy 56th Street median, look to your right at the stately limestone Dinosaur Discovery Museum. Built in 1908 as Kenosha's Post Office, this entire stone building harbors an extraordinary secret: in January 1934, engineers jacked it off its foundation and winched it foot by foot on steel railroad rails across the plaza to make way for a new post office. Today it showcases North America's largest collection of meat-eating theropod dinosaurs."
+    },
+    {
+      "id": "stop-4",
+      "number": "04",
+      "zone": "Zone D \u00b7 Civic Center Plaza",
+      "title": "Civic Center Historic District & County Courthouse",
+      "subtitle": "56th Street & 9th\u20138th Ave",
+      "triggerLat": 42.584402,
+      "triggerLng": -87.823403,
+      "landmarkLat": 42.58491,
+      "landmarkLng": -87.82292,
+      "radiusMeters": 55,
+      "expectedHeading": 80,
+      "durationLabel": "1:00",
+      "audioSrc": "Assets/audio assets/tour/stop-04-civic-center.mp3",
+      "summary": "Inspired by the 1920s City Beautiful movement and listed on the National Register of Historic Places, the plaza showcases the 1925 Indiana limestone County Courthouse and its eighteen colossal Ionic columns.",
+      "script": "Surrounding our park-like median is the Kenosha Civic Center Historic District, planned in the 1920s under the City Beautiful movement. Look to your left at the monumental Kenosha County Courthouse, dedicated in 1925 with eighteen towering Ionic columns carved from gray Indiana limestone and hailed as the Finest Courthouse in the West. Framing the square are 1926 landmarks including Reuther Central High School and the historic Moose Lodge."
+    },
+    {
+      "id": "stop-5",
+      "number": "05",
+      "zone": "Zone E \u00b7 56th St & 6th Ave",
+      "title": "Navy Park & Kenosha's Military Heritage",
+      "subtitle": "Approaching 6th Avenue",
+      "triggerLat": 42.584828,
+      "triggerLng": -87.819976,
+      "landmarkLat": 42.5852,
+      "landmarkLng": -87.8189,
+      "radiusMeters": 60,
+      "expectedHeading": 81,
+      "durationLabel": "0:50",
+      "audioSrc": "Assets/audio assets/tour/stop-05-navy-park.mp3",
+      "summary": "A tranquil civic greenway bridging downtown and the waterfront, honoring Kenosha's veterans with the Veterans Memorial Fountain and Pearl Harbor Memorial featuring sand from Normandy and stone from Okinawa.",
+      "script": "Gliding through the landscaped, New Orleans-style neutral ground of 56th Street, we pass the downtown corridor toward Navy Park. Kenosha holds a deep tradition of honoring its veterans. Nearby stands the Veterans Memorial Fountain and Pearl Harbor Memorial, championed by Navy Club Ship 40 and built with a boulder from Okinawa and real sand from the beaches of Normandy, linking Lake Michigan to the history of World War Two."
+    },
+    {
+      "id": "stop-6",
+      "number": "06",
+      "zone": "Zone F \u00b7 HarborPark Campus",
+      "title": "The Museum Campus & Glacier Architecture",
+      "subtitle": "56th Street & 1st\u20132nd Ave",
+      "triggerLat": 42.585561,
+      "triggerLng": -87.813898,
+      "landmarkLat": 42.58621,
+      "landmarkLng": -87.81303,
+      "radiusMeters": 65,
+      "expectedHeading": 81,
+      "durationLabel": "1:05",
+      "audioSrc": "Assets/audio assets/tour/stop-06-museum-campus.mp3",
+      "summary": "Where Lake Michigan opens wide: the glacial-styled Kenosha Public Museum (home of the Ice Age Schaefer & Hebior mammoths) and the Civil War Museum telling the Upper Midwest's personal story.",
+      "script": "As downtown opens onto Lake Michigan, welcome to Kenosha's waterfront Museum Campus. Ahead is the Kenosha Public Museum, whose dramatic roofline echoes the ancient glaciers that carved Wisconsin. Inside rest the Ice Age Schaefer and Hebior mammoths, excavated right here in Kenosha County. Next door stands the Civil War Museum, uniquely dedicated to the diaries, families, and citizen soldiers of the Upper Midwest."
+    },
+    {
+      "id": "stop-7",
+      "number": "07",
+      "zone": "Zone G \u00b7 Harbor Curve & Marina",
+      "title": "Place de Douai, Lighthouses & The Day the Music Died",
+      "subtitle": "Eastern HarborPark Sweeping Curve",
+      "triggerLat": 42.586321,
+      "triggerLng": -87.810128,
+      "landmarkLat": 42.58697,
+      "landmarkLng": -87.80992,
+      "radiusMeters": 65,
+      "expectedHeading": 21,
+      "durationLabel": "1:15",
+      "audioSrc": "Assets/audio assets/tour/stop-07-harborpark-music.mp3",
+      "summary": "Once home to Nash Motors and AMC, HarborPark now features a Parisian Wallace Fountain from Sister City Douai, the stainless-steel Winter Dance Party guitar honoring Buddy Holly's 1959 Kenosha concert, and views of both 1866 & 1906 lighthouses.",
+      "script": "Rounding the wide curve along the harbor inlet, you are riding over crushed concrete recycled from the historic Simmons Bedding and American Motors factories that once stood right here. Look out toward Place de Douai for an authentic Parisian Wallace Fountain gifted by our French sister city, and the stainless-steel guitar sculpture honoring January 24th, 1959 \u2014 when Buddy Holly, Ritchie Valens, and the Big Bopper played Kenosha's Eagles Club just ten days before The Day the Music Died. Across the channel rise the 1866 Southport Lighthouse and our famous red 1906 North Pier Lighthouse."
+    },
+    {
+      "id": "stop-8",
+      "number": "08",
+      "zone": "Bonus \u00b7 54th St Return Leg",
+      "title": "Historic Simmons Field & Kenosha Baseball Heritage",
+      "subtitle": "Westbound along the Harbor Inlet",
+      "triggerLat": 42.587579,
+      "triggerLng": -87.814061,
+      "landmarkLat": 42.58729,
+      "landmarkLng": -87.81649,
+      "radiusMeters": 65,
+      "expectedHeading": 261,
+      "durationLabel": "1:00",
+      "audioSrc": "Assets/audio assets/tour/stop-08-simmons-field.mp3",
+      "summary": "While gliding west back to the Transit Center, hear the story of 1920 Simmons Field \u2014 built by mattress tycoon Zalmon Simmons and home to the Kenosha Comets of 'A League of Their Own' fame, the Kenosha Twins, and today's Kingfish.",
+      "script": "As we cruise west along the harbor inlet back toward the Transit Center, here is a bonus Kenosha favorite. A few miles south sits Historic Simmons Field, built in 1920 by mattress tycoon Zalmon Simmons for his factory team. From 1943 to 1951 it was home to the Kenosha Comets of the All-American Girls Professional Baseball League \u2014 the real-life inspiration for A League of Their Own. Later hosting future World Series champions with the Kenosha Twins and today's Kenosha Kingfish, it remains a beloved piece of Kenosha summers. Thank you for riding with the Kenosha Streetcar Society!"
+    }
+  ]
+}

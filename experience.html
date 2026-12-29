@@ -24,6 +24,28 @@
   <!-- Globe.gl via CDN (self-contained, bundles Three.js) -->
   <script src="https://unpkg.com/globe.gl"></script>
 
+  <!-- Leaflet.js for Live Kenosha Streetcar GPS Route Tour -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <style>
+    .leaflet-container { background: #071510; font-family: 'Jost', sans-serif; }
+    .tour-stop-pin {
+      width: 28px; height: 28px; border-radius: 9999px;
+      background: #081711; border: 2px solid #A3E4D7; color: #A3E4D7;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 11px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.6); transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .tour-stop-pin.is-active { background: #F39C12; border-color: #FAF6EE; color: #081711; transform: scale(1.22); }
+    .tour-stop-pin.is-played { background: #123629; border-color: #D4AF37; color: #F9D178; }
+    .tour-rider-dot {
+      width: 18px; height: 18px; border-radius: 9999px;
+      background: #F39C12; border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 8px rgba(243, 156, 18, 0.28), 0 0 18px rgba(243, 156, 18, 0.85);
+    }
+  </style>
+
   <script>
     tailwind.config = {
       theme: {
@@ -488,157 +510,121 @@
       </div>
     </section>
 
-    <!-- Section B: GPS-Triggered Audio Tour -->
-    <section class="py-20 lg:py-24 relative overflow-hidden border-b border-white/5">
+    <!-- Section B: Live GPS-Triggered Audio Route Tour -->
+    <section id="live-audio-tour" class="py-20 lg:py-24 relative overflow-hidden border-b border-white/5 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-          
-          <!-- Tour details column -->
-          <div class="lg:col-span-6 space-y-8" data-aos="fade-up">
+        
+        <!-- Section Header + Live Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10" data-aos="fade-up">
+          <div class="space-y-4 max-w-2xl">
             <div class="inline-flex items-center space-x-3 bg-retroOrange/10 border border-retroOrange/20 px-4 py-1.5 rounded-full text-retroOrange text-xs font-semibold uppercase tracking-[0.2em]">
-              <span class="w-2 h-2 rounded-full bg-retroOrange animate-pulse"></span>
-              <span>GPS Locative Audio</span>
+              <span id="gps-badge-dot" class="w-2 h-2 rounded-full bg-retroOrange animate-pulse"></span>
+              <span>Free Browser GPS Audio Tour</span>
             </div>
             
             <h2 class="text-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
               Immersive <span class="bg-gradient-to-r from-retroOrange via-retroAmber to-retroOrange bg-clip-text text-transparent italic">Route Tour.</span>
             </h2>
             
-            <p class="text-retroCream/80 text-base font-light leading-relaxed max-w-xl">
-              Discover Kenosha in motion. Our audio navigation matches your physical location: as you pass historic districts and scenic landmarks on the loop, the tour narratives activate automatically in real time. We sync history to your viewport.
+            <p class="text-retroCream/80 text-base font-light leading-relaxed">
+              No app download needed — tap <strong>Start Live GPS Tour</strong> aboard any Kenosha streetcar and your phone automatically narrates historic landmarks as we roll along the 1.73-mile lakefront loop. At home? Tap <strong>Simulate Ride</strong> or click any stop below.
             </p>
-            
-            <!-- Platform integration boxes -->
-            <div class="space-y-4 pt-2 font-sans">
-              <h4 class="text-xs uppercase tracking-widest font-extrabold text-retroCream/40">Launch On Locative Platforms</h4>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- VoiceMap Button -->
-                <a href="https://voicemap.me" target="_blank" class="glass-card rounded-2xl p-4 border border-white/5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex items-center space-x-4">
-                  <div class="w-12 h-12 rounded-xl bg-retroOrange/10 border border-retroOrange/20 text-retroOrange flex items-center justify-center font-bold text-lg font-serif group-hover:scale-105 transition-transform">
-                    <span class="font-bold text-lg font-serif">V</span>
-                  </div>
-                  <div>
-                    <h5 class="font-bold text-sm text-white">VoiceMap</h5>
-                    <p class="text-[10px] text-retroCream/50">GPS Auto-Playback</p>
-                  </div>
-                </a>
-                
-                <!-- Extranomical Button -->
-                <a href="https://extranomical.com" target="_blank" class="glass-card rounded-2xl p-4 border border-white/5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex items-center space-x-4">
-                  <div class="w-12 h-12 rounded-xl bg-retroAmber/10 border border-retroAmber/25 text-retroAmber flex items-center justify-center text-heritageEmerald group-hover:scale-105 transition-transform">
-                    <span class="font-bold text-lg font-serif">E</span>
-                  </div>
-                  <div>
-                    <h5 class="font-bold text-sm text-white">Extranomical</h5>
-                    <p class="text-[10px] text-retroCream/50">Guided Transit Map</p>
-                  </div>
-                </a>
+          </div>
+
+          <!-- Primary Tour Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 font-sans">
+            <button id="btn-toggle-gps" type="button" onclick="toggleLiveGpsTour()" class="px-6 py-3.5 rounded-xl bg-retroAmber hover:bg-retroAmber-dark text-retroNavy font-bold text-sm shadow-lg shadow-retroAmber/25 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center space-x-2.5">
+              <svg id="gps-btn-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v3m0 14v3m10-10h-3M5 12H2m15.364-5.364l-2.121 2.121M8.757 15.243l-2.121 2.121m10.728 0l-2.121-2.121M8.757 8.757L6.636 6.636"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <span id="gps-btn-label">Start Live GPS Tour</span>
+            </button>
+
+            <button id="btn-toggle-sim" type="button" onclick="toggleSimulatedRide()" class="px-5 py-3.5 rounded-xl bg-white/5 hover:bg-retroOrange/15 border border-white/15 hover:border-retroOrange/40 text-retroCream font-semibold text-sm transition-all flex items-center space-x-2">
+              <svg class="w-4 h-4 text-retroOrange" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <span id="sim-btn-label">Simulate Ride</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Telemetry + Now Playing Bar -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-white/10 mb-8 font-sans space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="tour-status-pill" class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-retroCream/80 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-retroCream/40"></span>
+                <span>Ready — Tap Start Live GPS Tour or any stop</span>
+              </span>
+              <span id="tour-wakelock-pill" class="hidden inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-retroOrange/10 border border-retroOrange/25 text-retroOrange text-[11px] font-semibold">
+                <span>☀ Screen Awake Active</span>
+              </span>
+              <span id="tour-accuracy-pill" class="hidden inline-flex items-center px-2.5 py-1 rounded-full bg-retroNavy border border-white/10 text-retroCream/60 font-mono text-[11px]">
+                GPS ±--m
+              </span>
+            </div>
+            <div id="tour-progress-label" class="text-[11px] uppercase tracking-widest text-retroAmber font-bold">
+              0 / 8 Stops Heard
+            </div>
+          </div>
+
+          <!-- Active Narration Player Strip -->
+          <div id="tour-now-playing" class="hidden pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start space-x-3.5 min-w-0">
+              <button id="tour-playpause-btn" type="button" onclick="toggleTourPause()" class="w-11 h-11 rounded-full bg-retroOrange hover:bg-retroOrange-dark text-retroNavy flex items-center justify-center flex-shrink-0 shadow-lg transition-transform active:scale-95" title="Play / Pause Narration">
+                <svg id="tour-playpause-icon" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <div class="min-w-0">
+                <div class="flex items-center space-x-2">
+                  <span id="tour-np-badge" class="text-[10px] uppercase tracking-widest font-bold text-retroAmber">Now Narrating</span>
+                  <span id="tour-np-engine" class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-retroCream/60 font-mono">Voice Guide</span>
+                </div>
+                <h4 id="tour-np-title" class="font-bold text-white text-sm sm:text-base truncate mt-0.5">—</h4>
+                <p id="tour-np-caption" class="text-xs text-retroCream/70 font-light mt-1 line-clamp-2 leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-2 flex-shrink-0">
+              <button type="button" onclick="stopTourNarration()" class="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-400/40 text-xs text-retroCream/80 hover:text-white font-semibold transition-colors">
+                Stop Audio
+              </button>
+            </div>
+          </div>
+          <audio id="tour-audio-player" preload="none" class="hidden"></audio>
+        </div>
+
+        <!-- Two-Column Map + 8-Stop Interactive Timeline -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Live Leaflet Loop Map -->
+          <div class="lg:col-span-7 space-y-3" data-aos="fade-right">
+            <div class="glass-card rounded-3xl p-2.5 border border-white/10 shadow-2xl neon-border relative">
+              <div id="tour-map" class="w-full h-[380px] sm:h-[490px] rounded-2xl overflow-hidden z-10"></div>
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3 pt-2.5 pb-1 text-[11px] text-retroCream/60 font-sans">
+                <span>🚃 Real 1.73-mile counter-clockwise PCC steel rail loop</span>
+                <span>Gold rings = automatic 55–65m audio trigger zones</span>
               </div>
             </div>
           </div>
-          
-          <!-- Route Visualizer Column -->
-          <div class="lg:col-span-6" data-aos="fade-left" data-aos-delay="150">
-            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/5 shadow-xl space-y-6 relative overflow-hidden neon-border">
-              <div class="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-retroOrange/5 filter blur-3xl pointer-events-none"></div>
-              
-              <h3 class="text-display text-sm font-bold text-white mb-8 flex items-center space-x-2">
-                <span>📍 Loop Audio Triggers</span>
-                <span class="text-xs font-sans font-normal uppercase tracking-widest text-retroAmber bg-retroAmber/10 px-2.5 py-1 rounded-full border border-retroAmber/20 animate-pulse">Live Tracking</span>
-              </h3>
-              
-              <!-- Stops/Landmarks Timeline -->
-              <div class="space-y-6 relative font-sans">
-                <div class="absolute left-6 top-2 bottom-2 w-0.5 bg-gradient-to-b from-retroOrange via-retroNavy-light/45 to-retroAmber pointer-events-none"></div>
-                
-                <!-- Landmark 1 -->
-                <div class="flex items-start space-x-4 relative group cursor-pointer" onclick="toggleLandmark(1)">
-                  <div id="landmark-bullet-1" class="w-12 h-12 rounded-full border-2 border-retroOrange bg-retroNavy text-retroOrange font-bold text-sm flex items-center justify-center z-10 transition-colors duration-300 group-hover:bg-retroOrange group-hover:text-white">
-                    01
-                  </div>
-                  <div class="flex-1 bg-retroNavy-light/40 hover:bg-retroOrange/5 border border-white/5 rounded-2xl p-4 transition-all duration-300">
-                    <div class="flex items-center justify-between">
-                      <h4 class="font-bold text-white text-md">HarborPark Redevelopment</h4>
-                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroOrange">Zone A</span>
-                    </div>
-                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed">
-                      Hear how a historic industrial shipping dock transformed into a stunning modern lakeside park. Includes interview snippets with municipal preservation planners.
-                    </p>
-                    <!-- Audio Preview Player -->
-                    <div id="preview-1" class="hidden mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
-                      <div class="flex items-center space-x-2">
-                        <button onclick="playPreview(1, event)" class="p-2 rounded-lg bg-retroOrange text-white hover:bg-retroOrange-dark transition-colors">
-                          <svg id="preview-play-icon-1" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                          </svg>
-                        </button>
-                        <span class="text-[10px] font-mono text-retroCream/50 font-bold">Preview (1:12)</span>
-                      </div>
-                      <span id="preview-status-1" class="text-[10px] text-retroAmber italic font-medium">Ready</span>
-                    </div>
-                  </div>
-                </div>
-                
-                <!-- Landmark 2 -->
-                <div class="flex items-start space-x-4 relative group cursor-pointer" onclick="toggleLandmark(2)">
-                  <div id="landmark-bullet-2" class="w-12 h-12 rounded-full border-2 border-white/10 bg-retroNavy text-retroCream/40 font-bold text-sm flex items-center justify-center z-10 transition-colors duration-300 group-hover:border-retroOrange group-hover:text-retroOrange">
-                    02
-                  </div>
-                  <div class="flex-1 bg-retroNavy-light/40 hover:bg-retroOrange/5 border border-white/5 rounded-2xl p-4 transition-all duration-300">
-                    <div class="flex items-center justify-between">
-                      <h4 class="font-bold text-white text-md">Lake Michigan Lighthouses</h4>
-                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroCream/40">Zone B</span>
-                    </div>
-                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed">
-                      Listen to seafaring tales from the 1866 Southport Light and the North Pierhead Light, accompanied by wind recording overlays.
-                    </p>
-                    <!-- Audio Preview Player -->
-                    <div id="preview-2" class="hidden mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
-                      <div class="flex items-center space-x-2">
-                        <button onclick="playPreview(2, event)" class="p-2 rounded-lg bg-retroOrange text-white hover:bg-retroOrange-dark transition-colors">
-                          <svg id="preview-play-icon-2" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                          </svg>
-                        </button>
-                        <span class="text-[10px] font-mono text-retroCream/50 font-bold">Preview (0:58)</span>
-                      </div>
-                      <span id="preview-status-2" class="text-[10px] text-retroAmber italic font-medium">Ready</span>
-                    </div>
-                  </div>
-                </div>
-                
-                <!-- Landmark 3 -->
-                <div class="flex items-start space-x-4 relative group cursor-pointer" onclick="toggleLandmark(3)">
-                  <div id="landmark-bullet-3" class="w-12 h-12 rounded-full border-2 border-white/10 bg-retroNavy text-retroCream/40 font-bold text-sm flex items-center justify-center z-10 transition-colors duration-300 group-hover:border-retroOrange group-hover:text-retroOrange">
-                    03
-                  </div>
-                  <div class="flex-1 bg-retroNavy-light/40 hover:bg-retroOrange/5 border border-white/5 rounded-2xl p-4 transition-all duration-300">
-                    <div class="flex items-center justify-between">
-                      <h4 class="font-bold text-white text-md">Historic Downtown District</h4>
-                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroCream/40">Zone C</span>
-                    </div>
-                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed">
-                      Travel back to the peak of Midwest manufacturing, Kenosha's classic retail boom, and the return of trolley tracks to downtown avenues in 2000.
-                    </p>
-                    <!-- Audio Preview Player -->
-                    <div id="preview-3" class="hidden mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
-                      <div class="flex items-center space-x-2">
-                        <button onclick="playPreview(3, event)" class="p-2 rounded-lg bg-retroOrange text-white hover:bg-retroOrange-dark transition-colors">
-                          <svg id="preview-play-icon-3" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                          </svg>
-                        </button>
-                        <span class="text-[10px] font-mono text-retroCream/50 font-bold">Preview (1:35)</span>
-                      </div>
-                      <span id="preview-status-3" class="text-[10px] text-retroAmber italic font-medium">Ready</span>
-                    </div>
-                  </div>
-                </div>
-                
+
+          <!-- 8-Stop Interactive Timeline -->
+          <div class="lg:col-span-5" data-aos="fade-left" data-aos-delay="100">
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border border-white/10 shadow-xl neon-border">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-display text-sm font-bold text-white flex items-center space-x-2">
+                  <span>📍 8-Stop Route Script</span>
+                </h3>
+                <span class="text-[10px] font-sans uppercase tracking-widest text-retroOrange bg-retroOrange/10 px-2.5 py-1 rounded-full border border-retroOrange/20">
+                  Tap Any Stop to Listen
+                </span>
+              </div>
+              <div id="tour-stops-list" class="space-y-3 max-h-[455px] overflow-y-auto pr-1 font-sans">
+                <div class="text-xs text-retroCream/50 py-8 text-center">Loading Kenosha Streetcar Loop stops...</div>
               </div>
             </div>
           </div>
-          
+
         </div>
       </div>
     </section>
@@ -1000,7 +986,7 @@
         </svg>
       </button>
       
-      <div class="space-y-4">
+      <div id="pin-modal-step-form" class="space-y-4">
         <div class="flex items-center space-x-3">
           <div class="w-11 h-11 rounded-full bg-retroOrange/10 flex items-center justify-center text-retroOrange flex-shrink-0">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1015,11 +1001,11 @@
         </div>
         
         <h3 class="text-display text-2xl font-bold text-white">
-          Register Your <span class="text-retroAmber italic">Journey</span>
+          Welcome Aboard! <span class="text-retroAmber italic">Drop Your Pin</span>
         </h3>
         
         <p class="text-xs text-retroCream/65 leading-relaxed font-light font-sans">
-          Tell us where you're visiting from! Start typing any city or town in the world and pick a match to drop your glowing gold pin on the live ridership globe.
+          Step 1: Add your hometown to our live ridership globe — then launch the free GPS Audio Tour right from the next screen.
         </p>
         
         <form id="pin-form" onsubmit="submitPin(event)" class="space-y-4 pt-1 font-sans">
@@ -1052,12 +1038,41 @@
           <p id="pin-form-error" class="hidden text-xs text-red-400 bg-red-950/50 border border-red-400/30 rounded-xl px-3.5 py-2.5"></p>
           
           <button id="pin-submit-btn" type="submit" class="w-full mt-2 px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-retroNavy rounded-xl font-bold transition-all shadow-md hover:shadow-xl flex items-center justify-center space-x-2 disabled:opacity-60 disabled:cursor-not-allowed">
-            <span id="pin-submit-label">Drop Pin &amp; Navigate Globe</span>
+            <span id="pin-submit-label">Drop Pin on Global Globe</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
             </svg>
           </button>
+
+          <button type="button" onclick="launchTourFromModal()" class="w-full pt-1 text-center text-xs text-retroAmber/90 hover:text-retroAmber underline underline-offset-4 transition-colors">
+            Already checked in? Jump straight to the Free GPS Audio Tour →
+          </button>
         </form>
+      </div>
+
+      <!-- Step 2: Seamless Post-Check-In Handoff to Live GPS Audio Tour -->
+      <div id="pin-modal-step-success" class="hidden space-y-5 text-center py-2 font-sans">
+        <div class="w-16 h-16 mx-auto rounded-full bg-retroAmber/15 border border-retroAmber/40 flex items-center justify-center text-3xl shadow-lg">
+          🎉
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-display text-2xl font-bold text-white">You're on the <span class="text-retroAmber italic">Globe!</span></h3>
+          <p id="pin-success-summary" class="text-xs text-retroCream/75 leading-relaxed"></p>
+        </div>
+        <div class="bg-retroNavy/70 border border-retroOrange/25 rounded-2xl p-4 text-left space-y-1.5">
+          <div class="text-[11px] uppercase tracking-widest font-bold text-retroOrange">Next Stop: Free Audio Tour</div>
+          <p class="text-xs text-retroCream/75 leading-relaxed">
+            Tap below to turn your phone into a live GPS streetcar guide — landmarks narrate automatically as you ride the 1.73-mile loop!
+          </p>
+        </div>
+        <div class="space-y-2.5 pt-1">
+          <button type="button" onclick="launchTourFromModal()" class="w-full px-6 py-4 bg-retroAmber hover:bg-retroAmber-dark text-retroNavy rounded-xl font-bold text-sm shadow-lg shadow-retroAmber/25 transition-all flex items-center justify-center space-x-2">
+            <span>🎧 Start Live GPS Audio Tour</span>
+          </button>
+          <button type="button" onclick="closePinModal()" class="w-full px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-retroCream/80 font-semibold transition-colors">
+            Stay Here &amp; Watch My Pin on the Globe
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1158,102 +1173,649 @@
       menu.classList.toggle('hidden');
     }
 
-    // 2. Section B: GPS-Triggered Audio Tour Landmark Previews
-    // Simulated Narrations Audio elements
-    let activeOscillators = {};
-    
-    function toggleLandmark(id) {
-      // Toggle expansion drawer of stop detail previews
-      const drawer = document.getElementById(`preview-${id}`);
-      const bullet = document.getElementById(`landmark-bullet-${id}`);
-      
-      // Close all other drawers
-      for (let i = 1; i <= 3; i++) {
-        if (i !== id) {
-          document.getElementById(`preview-${i}`).classList.add('hidden');
-          document.getElementById(`landmark-bullet-${i}`).classList.remove('bg-retroOrange', 'text-white', 'border-retroOrange');
-          document.getElementById(`landmark-bullet-${i}`).classList.add('border-white/10', 'text-retroCream/40');
-          stopPreviewSound(i);
+    // 2. Section B: Live GPS-Triggered Audio Route Tour (Leaflet + Geofencing + Wake Lock)
+    const tourState = {
+      data: null,
+      map: null,
+      stopMarkers: {},
+      stopCircles: {},
+      riderMarker: null,
+      accuracyCircle: null,
+      gpsWatchId: null,
+      isGpsRunning: false,
+      wakeLock: null,
+      simTimer: null,
+      simIndex: 38, // Start just before Transit Center
+      isSimRunning: false,
+      playedTimestamps: {},
+      playedIds: new Set(),
+      queue: [],
+      currentStop: null,
+      isPlayingAudio: false,
+      isPaused: false,
+      usingSpeech: false,
+      lastFix: null
+    };
+
+    function haversineMeters(lat1, lng1, lat2, lng2) {
+      const R = 6371000;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
+    function computeBearing(lat1, lng1, lat2, lng2) {
+      const toRad = d => (d * Math.PI) / 180;
+      const toDeg = r => (r * 180) / Math.PI;
+      const y = Math.sin(toRad(lng2 - lng1)) * Math.cos(toRad(lat2));
+      const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lng2 - lng1));
+      return (toDeg(Math.atan2(y, x)) + 360) % 360;
+    }
+
+    function headingDiffDeg(a, b) {
+      const diff = Math.abs(((a - b) % 360 + 540) % 360 - 180);
+      return diff;
+    }
+
+    function setTourStatus(text, tone = 'idle') {
+      const pill = document.getElementById('tour-status-pill');
+      if (!pill) return;
+      const dotColor = tone === 'live' ? 'bg-retroAmber animate-ping' : tone === 'sim' ? 'bg-retroOrange animate-pulse' : tone === 'error' ? 'bg-red-400' : 'bg-retroCream/40';
+      pill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span>`;
+      const span = document.createElement('span');
+      span.textContent = text;
+      pill.appendChild(span);
+    }
+
+    function updateTourProgress() {
+      const el = document.getElementById('tour-progress-label');
+      const total = tourState.data ? tourState.data.stops.length : 8;
+      if (el) el.textContent = `${tourState.playedIds.size} / ${total} Stops Heard`;
+    }
+
+    async function requestTourWakeLock() {
+      const pill = document.getElementById('tour-wakelock-pill');
+      if (!('wakeLock' in navigator)) return;
+      try {
+        tourState.wakeLock = await navigator.wakeLock.request('screen');
+        if (pill) pill.classList.remove('hidden');
+        tourState.wakeLock.addEventListener('release', () => {
+          if (pill && !tourState.isGpsRunning) pill.classList.add('hidden');
+        });
+      } catch (err) {
+        console.warn('WakeLock unavailable:', err);
+      }
+    }
+
+    async function releaseTourWakeLock() {
+      const pill = document.getElementById('tour-wakelock-pill');
+      if (pill) pill.classList.add('hidden');
+      if (tourState.wakeLock) {
+        try { await tourState.wakeLock.release(); } catch (e) {}
+        tourState.wakeLock = null;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && tourState.isGpsRunning) {
+        requestTourWakeLock();
+      }
+    });
+
+    function unlockMobileAudio() {
+      initAudio();
+      const player = document.getElementById('tour-audio-player');
+      if (player) {
+        // Silent WAV pulse unlocks HTML5 <audio> on iOS Safari within user gesture
+        player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        player.play().catch(() => {});
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    async function initGpsRouteTour() {
+      const listEl = document.getElementById('tour-stops-list');
+      try {
+        const resp = await fetch('Assets/data/tour-stops.json');
+        if (!resp.ok) throw new Error('Could not load tour-stops.json');
+        tourState.data = await resp.json();
+        renderTourMap();
+        renderTourStopsList();
+        updateTourProgress();
+      } catch (err) {
+        console.error('Tour init failed:', err);
+        if (listEl) listEl.textContent = 'Could not load route stops. Please refresh the page.';
+      }
+    }
+
+    function renderTourMap() {
+      const mapEl = document.getElementById('tour-map');
+      if (!mapEl || typeof L === 'undefined' || !tourState.data) return;
+
+      const map = L.map(mapEl, {
+        center: [42.5858, -87.8178],
+        zoom: 15,
+        scrollWheelZoom: false
+      });
+      tourState.map = map;
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+      }).addTo(map);
+
+      // Draw real 1.73-mile steel rail loop
+      const trackLine = L.polyline(tourState.data.routeLoop, {
+        color: '#A3E4D7',
+        weight: 4,
+        opacity: 0.85
+      }).addTo(map);
+
+      map.fitBounds(trackLine.getBounds(), { padding: [26, 26] });
+
+      // Add geofence circles and numbered markers for all 8 stops
+      tourState.data.stops.forEach(stop => {
+        const circle = L.circle([stop.triggerLat, stop.triggerLng], {
+          radius: stop.radiusMeters || 55,
+          color: '#D4AF37',
+          weight: 1.5,
+          opacity: 0.45,
+          fillColor: '#F39C12',
+          fillOpacity: 0.1
+        }).addTo(map);
+        tourState.stopCircles[stop.id] = circle;
+
+        const icon = L.divIcon({
+          className: '',
+          html: `<div id="map-pin-${stop.id}" class="tour-stop-pin">${stop.number}</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+
+        const marker = L.marker([stop.triggerLat, stop.triggerLng], { icon })
+          .addTo(map)
+          .on('click', () => playStopNow(stop.id, true));
+
+        marker.bindTooltip(`${stop.number}. ${stop.title}`, { direction: 'top', offset: [0, -12] });
+        tourState.stopMarkers[stop.id] = marker;
+      });
+    }
+
+    function renderTourStopsList() {
+      const container = document.getElementById('tour-stops-list');
+      if (!container || !tourState.data) return;
+      container.innerHTML = '';
+
+      tourState.data.stops.forEach(stop => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.id = `tour-card-${stop.id}`;
+        card.className = 'w-full text-left flex items-start space-x-3.5 bg-retroNavy-light/40 hover:bg-retroOrange/10 border border-white/5 hover:border-retroOrange/35 rounded-2xl p-3.5 transition-all duration-200 group';
+        card.addEventListener('click', () => playStopNow(stop.id, true));
+
+        const badge = document.createElement('div');
+        badge.id = `tour-bullet-${stop.id}`;
+        badge.className = 'w-9 h-9 rounded-full border-2 border-retroOrange/50 bg-retroNavy text-retroOrange font-bold text-xs flex items-center justify-center flex-shrink-0 transition-colors';
+        badge.textContent = stop.number;
+
+        const body = document.createElement('div');
+        body.className = 'flex-1 min-w-0';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between gap-2';
+
+        const title = document.createElement('h4');
+        title.className = 'font-bold text-white text-sm leading-snug group-hover:text-retroOrange transition-colors';
+        title.textContent = stop.title;
+
+        const status = document.createElement('span');
+        status.id = `tour-card-status-${stop.id}`;
+        status.className = 'text-[10px] font-mono text-retroCream/50 flex-shrink-0';
+        status.textContent = stop.durationLabel || '1:00';
+
+        topRow.appendChild(title);
+        topRow.appendChild(status);
+
+        const zone = document.createElement('div');
+        zone.className = 'text-[10px] uppercase tracking-wider text-retroAmber/80 font-semibold mt-0.5';
+        zone.textContent = stop.zone;
+
+        const desc = document.createElement('p');
+        desc.className = 'text-xs text-retroCream/65 font-light mt-1 leading-relaxed';
+        desc.textContent = stop.summary;
+
+        body.appendChild(topRow);
+        body.appendChild(zone);
+        body.appendChild(desc);
+
+        card.appendChild(badge);
+        card.appendChild(body);
+        container.appendChild(card);
+      });
+    }
+
+    function updateStopVisualStates() {
+      if (!tourState.data) return;
+      tourState.data.stops.forEach(stop => {
+        const isCurrent = tourState.currentStop && tourState.currentStop.id === stop.id && tourState.isPlayingAudio;
+        const isPlayed = tourState.playedIds.has(stop.id);
+        const card = document.getElementById(`tour-card-${stop.id}`);
+        const bullet = document.getElementById(`tour-bullet-${stop.id}`);
+        const statusEl = document.getElementById(`tour-card-status-${stop.id}`);
+        const mapPin = document.getElementById(`map-pin-${stop.id}`);
+        const circle = tourState.stopCircles[stop.id];
+
+        if (card) {
+          card.classList.toggle('border-retroAmber', Boolean(isCurrent));
+          card.classList.toggle('bg-retroAmber/10', Boolean(isCurrent));
+        }
+        if (bullet) {
+          bullet.className = isCurrent
+            ? 'w-9 h-9 rounded-full border-2 border-retroAmber bg-retroAmber text-retroNavy font-bold text-xs flex items-center justify-center flex-shrink-0'
+            : isPlayed
+              ? 'w-9 h-9 rounded-full border-2 border-retroAmber/60 bg-retroNavy text-retroAmber font-bold text-xs flex items-center justify-center flex-shrink-0'
+              : 'w-9 h-9 rounded-full border-2 border-retroOrange/50 bg-retroNavy text-retroOrange font-bold text-xs flex items-center justify-center flex-shrink-0';
+        }
+        if (statusEl) {
+          statusEl.textContent = isCurrent ? '● Playing' : isPlayed ? '✓ Heard' : (stop.durationLabel || '1:00');
+          statusEl.className = isCurrent
+            ? 'text-[10px] font-bold text-retroAmber flex-shrink-0'
+            : isPlayed
+              ? 'text-[10px] font-semibold text-retroOrange flex-shrink-0'
+              : 'text-[10px] font-mono text-retroCream/50 flex-shrink-0';
+        }
+        if (mapPin) {
+          mapPin.classList.toggle('is-active', Boolean(isCurrent));
+          mapPin.classList.toggle('is-played', !isCurrent && isPlayed);
+        }
+        if (circle) {
+          circle.setStyle({
+            fillOpacity: isCurrent ? 0.3 : 0.1,
+            color: isCurrent ? '#F39C12' : '#D4AF37'
+          });
+        }
+      });
+      updateTourProgress();
+    }
+
+    function updateRiderPositionOnMap(lat, lng, accuracyMeters = 15) {
+      if (!tourState.map) return;
+      if (!tourState.riderMarker) {
+        const riderIcon = L.divIcon({
+          className: '',
+          html: '<div class="tour-rider-dot"></div>',
+          iconSize: [18, 18],
+          iconAnchor: [9, 9]
+        });
+        tourState.riderMarker = L.marker([lat, lng], { icon: riderIcon, zIndexOffset: 1000 }).addTo(tourState.map);
+        tourState.accuracyCircle = L.circle([lat, lng], {
+          radius: Math.min(accuracyMeters, 80),
+          color: '#F39C12',
+          weight: 1,
+          opacity: 0.4,
+          fillColor: '#F39C12',
+          fillOpacity: 0.12
+        }).addTo(tourState.map);
+      } else {
+        tourState.riderMarker.setLatLng([lat, lng]);
+        if (tourState.accuracyCircle) {
+          tourState.accuracyCircle.setLatLng([lat, lng]);
+          tourState.accuracyCircle.setRadius(Math.min(accuracyMeters, 80));
         }
       }
-      
-      drawer.classList.toggle('hidden');
-      if (!drawer.classList.contains('hidden')) {
-        bullet.classList.add('bg-retroOrange', 'text-white', 'border-retroOrange');
-        bullet.classList.remove('border-white/10', 'text-retroCream/40');
-      } else {
-        bullet.classList.remove('bg-retroOrange', 'text-white', 'border-retroOrange');
-        bullet.classList.add('border-white/10', 'text-retroCream/40');
-        stopPreviewSound(id);
-      }
+      tourState.map.panTo([lat, lng], { animate: true, duration: 0.5 });
     }
 
-    function playPreview(id, event) {
-      event.stopPropagation(); // Avoid closing drawer
-      initAudio();
-      
-      const statusLabel = document.getElementById(`preview-status-${id}`);
-      const playIcon = document.getElementById(`preview-play-icon-${id}`);
-      
-      if (activeOscillators[id]) {
-        // Toggle Stop
-        stopPreviewSound(id);
-        statusLabel.innerText = "Paused";
-        playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
-      } else {
-        // Toggle Play - Synthesize real retro narration simulation
-        statusLabel.innerText = "Playing narrative...";
-        playIcon.innerHTML = `<rect x="6" y="6" width="12" height="12" fill="currentColor" />`;
-        
-        const osc = audioCtx.createOscillator();
-        const rumbleOsc = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        const gainNode = audioCtx.createGain();
-        
-        // Voice synthesizer shape
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(140 + (id * 20), audioCtx.currentTime); // Pitch changes based on stop
-        
-        // Train track background rumble
-        rumbleOsc.type = 'sine';
-        rumbleOsc.frequency.setValueAtTime(65, audioCtx.currentTime); 
+    function evaluateGeofences(lat, lng, headingDeg, speedMps, isSim = false) {
+      if (!tourState.data) return;
+      const now = Date.now();
+      const cooldown = isSim ? 25000 : (tourState.data.defaultCooldownMs || 360000);
 
-        // Telephone/Megaphone Filter to simulate audio guides
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(1000, audioCtx.currentTime);
-        filter.Q.setValueAtTime(1.5, audioCtx.currentTime);
-        
-        gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        
-        // Connect nodes
-        osc.connect(filter);
-        rumbleOsc.connect(gainNode);
-        filter.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
-        
-        osc.start();
-        rumbleOsc.start();
-        
-        activeOscillators[id] = { osc, rumbleOsc, gainNode };
-        
-        // Auto stop after 5s for preview limits
-        setTimeout(() => {
-          if (activeOscillators[id]) {
-            stopPreviewSound(id);
-            statusLabel.innerText = "Preview Completed";
-            playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+      for (const stop of tourState.data.stops) {
+        const lastPlayed = tourState.playedTimestamps[stop.id] || 0;
+        if (now - lastPlayed < cooldown) continue;
+
+        const dist = haversineMeters(lat, lng, stop.triggerLat, stop.triggerLng);
+        const radius = stop.radiusMeters || 55;
+        if (dist > radius) continue;
+
+        // Directional guard when moving > 1.5 m/s so overlapping tracks don't double-fire
+        if (typeof headingDeg === 'number' && !isNaN(headingDeg) && (isSim || (speedMps && speedMps > 1.5))) {
+          if (typeof stop.expectedHeading === 'number' && headingDiffDeg(headingDeg, stop.expectedHeading) > 85) {
+            continue;
           }
-        }, 5000);
+        }
+
+        tourState.playedTimestamps[stop.id] = now;
+        enqueueTourStop(stop);
+        break;
       }
     }
-    
-    function stopPreviewSound(id) {
-      if (activeOscillators[id]) {
-        try {
-          activeOscillators[id].osc.stop();
-          activeOscillators[id].rumbleOsc.stop();
-        } catch(e) {}
-        delete activeOscillators[id];
+
+    function enqueueTourStop(stop) {
+      if (tourState.currentStop && tourState.currentStop.id === stop.id && tourState.isPlayingAudio) return;
+      if (tourState.queue.some(s => s.id === stop.id)) return;
+      if (tourState.isPlayingAudio) {
+        tourState.queue.push(stop);
+      } else {
+        startStopPlayback(stop);
+      }
+    }
+
+    function playStopNow(stopId, fromManualClick = false) {
+      if (!tourState.data) return;
+      const stop = tourState.data.stops.find(s => s.id === stopId);
+      if (!stop) return;
+
+      if (fromManualClick) {
+        initAudio();
+        tourState.queue = [];
+        if (tourState.map) {
+          tourState.map.panTo([stop.triggerLat, stop.triggerLng], { animate: true });
+        }
+      }
+      startStopPlayback(stop);
+    }
+
+    function finishCurrentPlayback() {
+      tourState.isPlayingAudio = false;
+      tourState.isPaused = false;
+      tourState.usingSpeech = false;
+      updateStopVisualStates();
+      if (tourState.queue.length > 0) {
+        const nextStop = tourState.queue.shift();
+        startStopPlayback(nextStop);
+      } else {
+        const npIcon = document.getElementById('tour-playpause-icon');
+        const npBadge = document.getElementById('tour-np-badge');
+        if (npIcon) npIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        if (npBadge) npBadge.textContent = 'Finished — Listening for next stop';
+      }
+    }
+
+    function speakStopScript(stop) {
+      const engineEl = document.getElementById('tour-np-engine');
+      if (!('speechSynthesis' in window)) {
+        if (engineEl) engineEl.textContent = 'Transcript Only';
+        tourState.isPlayingAudio = false;
+        updateStopVisualStates();
+        return;
+      }
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      tourState.usingSpeech = true;
+      tourState.isPlayingAudio = true;
+      tourState.isPaused = false;
+      if (engineEl) engineEl.textContent = 'Live Voice Preview';
+
+      const utter = new SpeechSynthesisUtterance(stop.script);
+      utter.rate = 0.96;
+      utter.pitch = 1.0;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const preferred = voices.find(v => /en-US/i.test(v.lang) && /(Samantha|Aaron|Alex|Google US English|Natural)/i.test(v.name))
+        || voices.find(v => /en/i.test(v.lang));
+      if (preferred) utter.voice = preferred;
+
+      utter.onend = () => {
+        if (tourState.currentStop && tourState.currentStop.id === stop.id) {
+          finishCurrentPlayback();
+        }
+      };
+      utter.onerror = () => {
+        if (tourState.currentStop && tourState.currentStop.id === stop.id) {
+          finishCurrentPlayback();
+        }
+      };
+      window.speechSynthesis.speak(utter);
+      updateStopVisualStates();
+    }
+
+    function startStopPlayback(stop) {
+      stopTourNarration(true);
+
+      tourState.currentStop = stop;
+      tourState.playedIds.add(stop.id);
+      tourState.isPlayingAudio = true;
+      tourState.isPaused = false;
+
+      const npWrap = document.getElementById('tour-now-playing');
+      const npTitle = document.getElementById('tour-np-title');
+      const npCaption = document.getElementById('tour-np-caption');
+      const npBadge = document.getElementById('tour-np-badge');
+      const npIcon = document.getElementById('tour-playpause-icon');
+      const engineEl = document.getElementById('tour-np-engine');
+
+      if (npWrap) npWrap.classList.remove('hidden');
+      if (npTitle) npTitle.textContent = `${stop.number}. ${stop.title}`;
+      if (npCaption) npCaption.textContent = stop.script;
+      if (npBadge) npBadge.textContent = `Now Narrating · ${stop.zone}`;
+      if (npIcon) npIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+
+      const cardEl = document.getElementById(`tour-card-${stop.id}`);
+      if (cardEl && cardEl.scrollIntoView) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      updateStopVisualStates();
+
+      // Try real recorded MP3 first; fall back cleanly to built-in voice narrator until MP3s are uploaded
+      const player = document.getElementById('tour-audio-player');
+      if (player && stop.audioSrc) {
+        tourState.usingSpeech = false;
+        if (engineEl) engineEl.textContent = 'Recorded Audio';
+        player.onended = () => finishCurrentPlayback();
+        player.onerror = () => {
+          player.onerror = null;
+          speakStopScript(stop);
+        };
+        player.src = stop.audioSrc;
+        player.play().catch(() => {
+          player.onerror = null;
+          speakStopScript(stop);
+        });
+      } else {
+        speakStopScript(stop);
+      }
+    }
+
+    function toggleTourPause() {
+      const icon = document.getElementById('tour-playpause-icon');
+      if (!tourState.currentStop) return;
+
+      if (!tourState.isPlayingAudio) {
+        startStopPlayback(tourState.currentStop);
+        return;
+      }
+
+      if (tourState.usingSpeech && 'speechSynthesis' in window) {
+        if (tourState.isPaused) {
+          window.speechSynthesis.resume();
+          tourState.isPaused = false;
+          if (icon) icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        } else {
+          window.speechSynthesis.pause();
+          tourState.isPaused = true;
+          if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        }
+      } else {
+        const player = document.getElementById('tour-audio-player');
+        if (!player) return;
+        if (player.paused) {
+          player.play().catch(() => {});
+          tourState.isPaused = false;
+          if (icon) icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        } else {
+          player.pause();
+          tourState.isPaused = true;
+          if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        }
+      }
+    }
+
+    function stopTourNarration(keepBanner = false) {
+      const player = document.getElementById('tour-audio-player');
+      if (player) {
+        player.onended = null;
+        player.onerror = null;
+        player.pause();
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      tourState.isPlayingAudio = false;
+      tourState.isPaused = false;
+      tourState.usingSpeech = false;
+      if (!keepBanner) {
+        tourState.queue = [];
+        const npWrap = document.getElementById('tour-now-playing');
+        if (npWrap) npWrap.classList.add('hidden');
+      }
+      updateStopVisualStates();
+    }
+
+    function toggleLiveGpsTour() {
+      if (tourState.isGpsRunning) {
+        stopLiveGpsTour();
+        return;
+      }
+      if (tourState.isSimRunning) stopSimulatedRide();
+
+      if (!('geolocation' in navigator)) {
+        setTourStatus('GPS not supported on this device — tap any stop or Simulate Ride.', 'error');
+        return;
+      }
+
+      unlockMobileAudio();
+      requestTourWakeLock();
+
+      tourState.isGpsRunning = true;
+      const btn = document.getElementById('btn-toggle-gps');
+      const label = document.getElementById('gps-btn-label');
+      if (label) label.textContent = 'Stop Live GPS Tour';
+      if (btn) {
+        btn.classList.remove('bg-retroAmber', 'hover:bg-retroAmber-dark');
+        btn.classList.add('bg-retroOrange', 'hover:bg-retroOrange-dark');
+      }
+      setTourStatus('GPS Active — Waiting for location lock...', 'live');
+
+      tourState.gpsWatchId = navigator.geolocation.watchPosition(
+        pos => {
+          const { latitude, longitude, accuracy, heading, speed } = pos.coords;
+          const accPill = document.getElementById('tour-accuracy-pill');
+          if (accPill) {
+            accPill.textContent = `GPS ±${Math.round(accuracy)}m`;
+            accPill.classList.remove('hidden');
+          }
+
+          // Filter severe steel-car multipath drift
+          const maxAcc = (tourState.data && tourState.data.maxAccuracyMeters) || 110;
+          if (accuracy > maxAcc) {
+            setTourStatus(`Weak GPS signal (±${Math.round(accuracy)}m) — hold phone near window`, 'live');
+            return;
+          }
+
+          let derivedHeading = heading;
+          if ((derivedHeading === null || isNaN(derivedHeading)) && tourState.lastFix) {
+            const moved = haversineMeters(tourState.lastFix.lat, tourState.lastFix.lng, latitude, longitude);
+            if (moved > 8) {
+              derivedHeading = computeBearing(tourState.lastFix.lat, tourState.lastFix.lng, latitude, longitude);
+            }
+          }
+          tourState.lastFix = { lat: latitude, lng: longitude };
+
+          updateRiderPositionOnMap(latitude, longitude, accuracy);
+          setTourStatus('Live GPS Tracking — Keep screen open for automatic narration', 'live');
+          evaluateGeofences(latitude, longitude, derivedHeading, speed, false);
+        },
+        err => {
+          const msg = err.code === 1
+            ? 'Location permission denied — enable Location in Safari/Chrome settings, or tap any stop.'
+            : 'Searching for GPS signal — try holding phone near a streetcar window.';
+          setTourStatus(msg, 'error');
+        },
+        {
+          enableHighAccuracy: true,
+          maximumAge: 3000,
+          timeout: 15000
+        }
+      );
+    }
+
+    function stopLiveGpsTour() {
+      if (tourState.gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(tourState.gpsWatchId);
+        tourState.gpsWatchId = null;
+      }
+      tourState.isGpsRunning = false;
+      releaseTourWakeLock();
+
+      const btn = document.getElementById('btn-toggle-gps');
+      const label = document.getElementById('gps-btn-label');
+      const accPill = document.getElementById('tour-accuracy-pill');
+      if (label) label.textContent = 'Start Live GPS Tour';
+      if (btn) {
+        btn.classList.add('bg-retroAmber', 'hover:bg-retroAmber-dark');
+        btn.classList.remove('bg-retroOrange', 'hover:bg-retroOrange-dark');
+      }
+      if (accPill) accPill.classList.add('hidden');
+      setTourStatus('GPS Tour Paused — Tap Start Live GPS Tour anytime', 'idle');
+    }
+
+    function toggleSimulatedRide() {
+      if (tourState.isSimRunning) {
+        stopSimulatedRide();
+        return;
+      }
+      if (!tourState.data || !tourState.data.routeLoop.length) return;
+      if (tourState.isGpsRunning) stopLiveGpsTour();
+
+      unlockMobileAudio();
+      tourState.isSimRunning = true;
+      tourState.simIndex = 37; // Just approaching Stop 01 (Transit Center)
+      tourState.playedTimestamps = {};
+
+      const label = document.getElementById('sim-btn-label');
+      if (label) label.textContent = 'Stop Simulation';
+      setTourStatus('Simulated Streetcar Ride — Gliding around the 1.73-mile Kenosha loop', 'sim');
+
+      const loop = tourState.data.routeLoop;
+      const step = () => {
+        if (!tourState.isSimRunning) return;
+        const curr = loop[tourState.simIndex % (loop.length - 1)];
+        const next = loop[(tourState.simIndex + 1) % (loop.length - 1)];
+        const hdg = computeBearing(curr[0], curr[1], next[0], next[1]);
+
+        updateRiderPositionOnMap(curr[0], curr[1], 12);
+        evaluateGeofences(curr[0], curr[1], hdg, 6.5, true);
+        tourState.simIndex = (tourState.simIndex + 1) % (loop.length - 1);
+      };
+
+      step();
+      tourState.simTimer = setInterval(step, 950);
+    }
+
+    function stopSimulatedRide() {
+      if (tourState.simTimer) {
+        clearInterval(tourState.simTimer);
+        tourState.simTimer = null;
+      }
+      tourState.isSimRunning = false;
+      const label = document.getElementById('sim-btn-label');
+      if (label) label.textContent = 'Simulate Ride';
+      setTourStatus('Simulation Stopped — Tap Start Live GPS Tour or any stop', 'idle');
+    }
+
+    function launchTourFromModal() {
+      closePinModal();
+      const tourEl = document.getElementById('live-audio-tour');
+      if (tourEl) {
+        tourEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (!tourState.isGpsRunning) {
+        toggleLiveGpsTour();
       }
     }
 
@@ -1715,9 +2277,14 @@
     // Modal Control Functions
     function openPinModal(preselectCar = '') {
       const modal = document.getElementById('pin-modal');
+      const formStep = document.getElementById('pin-modal-step-form');
+      const successStep = document.getElementById('pin-modal-step-success');
       const carSelect = document.getElementById('user-car');
       const carBadge = document.getElementById('modal-car-badge');
       const carBadgeText = document.getElementById('modal-car-badge-text');
+
+      if (formStep) formStep.classList.remove('hidden');
+      if (successStep) successStep.classList.add('hidden');
 
       if (preselectCar && FLEET_LABELS[preselectCar]) {
         if (carSelect) carSelect.value = preselectCar;
@@ -1802,10 +2369,23 @@
         if (GUESTBOOK_API_URL) saveLocalCachedPins(visitorPins);
         renderPinsOnGlobe();
 
-        closePinModal();
         if (globeInstance) {
           globeInstance.controls().autoRotate = false;
           globeInstance.pointOfView({ lat: newPin.lat, lng: newPin.lng, altitude: 1.75 }, 1800);
+        }
+
+        // Transition modal to seamless Step 2 handoff -> Live GPS Audio Tour
+        const formStep = document.getElementById('pin-modal-step-form');
+        const successStep = document.getElementById('pin-modal-step-success');
+        const successSummary = document.getElementById('pin-success-summary');
+        if (successSummary) {
+          successSummary.textContent = `${name} from ${place.display} has been added to our live global ridership map!`;
+        }
+        if (formStep && successStep) {
+          formStep.classList.add('hidden');
+          successStep.classList.remove('hidden');
+        } else {
+          closePinModal();
         }
 
         showToast(`${name} checked in from ${place.display}!`);
@@ -1831,7 +2411,7 @@
         }
       } finally {
         submitBtn.disabled = false;
-        submitLabel.textContent = 'Drop Pin & Navigate Globe';
+        submitLabel.textContent = 'Drop Pin on Global Globe';
       }
     }
     
@@ -1933,6 +2513,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       initGlobe();
       loadLiveGuestbookPins();
+      initGpsRouteTour();
       setupPlayers();
       handleCheckinUrlParams();
     });
