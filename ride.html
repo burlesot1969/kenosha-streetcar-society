@@ -16,6 +16,10 @@
   <!-- AOS Animation CSS -->
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
+  <!-- Leaflet CSS (Interactive Real Streetcar Loop Map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
   <!-- Google Fonts: Josefin Sans, Jost, Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +52,31 @@
       color: #FAF6EE;
       font-family: 'Jost', sans-serif;
       overflow-x: hidden;
+    }
+
+    .ride-stop-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: #081711;
+      border: 2px solid #F39C12;
+      color: #FAF6EE;
+      font-family: 'Jost', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .ride-stop-pin.is-selected {
+      background: #F39C12;
+      color: #081711;
+      border-color: #ffffff;
+      transform: scale(1.2);
+      box-shadow: 0 0 14px rgba(243, 156, 18, 0.85);
+    }
       background-image: radial-gradient(rgba(163, 228, 215, 0.035) 1.5px, transparent 0);
       background-size: 32px 32px;
     }
@@ -466,139 +495,96 @@
       </div>
     </section>
 
-    <!-- Section D: Interactive Mapbox & Audio Tour Placeholder -->
+    <!-- Section D: Live Interactive HarborPark Loop Map & GPS Audio Guide -->
     <section class="py-24 max-w-7xl mx-auto px-6 lg:px-8">
       <div class="space-y-12">
         
         <div class="text-center space-y-4 mb-12" data-aos="fade-up">
-          <span class="text-[10px] tracking-widest font-extrabold uppercase text-retroAmber">Cartographic Route</span>
+          <span class="text-[10px] tracking-widest font-extrabold uppercase text-retroAmber">Interactive Route Map</span>
           <h2 class="text-display text-3xl sm:text-4xl font-bold text-white">HarborPark Loop Map</h2>
+          <p class="text-retroCream/65 text-sm font-light max-w-xl mx-auto">
+            Explore the actual 1.73-mile steel rail loop through downtown Kenosha and HarborPark. Tap any numbered stop for landmark details.
+          </p>
           <div class="w-12 h-1 bg-retroOrange mx-auto mt-2 rounded-full"></div>
         </div>
 
-        <!-- Large Full-Width Container (Mapbox GL JS Interactive Loop Integration) -->
-        <div class="relative rounded-3xl p-1 bg-[#090F1C] border border-zinc-800 shadow-2xl overflow-hidden group font-sans" data-aos="zoom-in">
-          
-          <!-- Map Canvas Container -->
-          <div class="w-full aspect-[21/9] min-h-[400px] bg-[#0c0f1d] rounded-[22px] relative overflow-hidden flex flex-col justify-between p-6 select-none">
-            
-            <!-- Radar Grid Overlay -->
-            <div class="absolute inset-0 opacity-[0.04] pointer-events-none" 
-                 style="background-image: linear-gradient(#A3E4D7 1px, transparent 1px), linear-gradient(90deg, #A3E4D7 1px, transparent 1px); background-size: 24px 24px;">
-            </div>
+        <!-- Real Interactive Leaflet + Esri Route Map -->
+        <div class="relative rounded-3xl p-1.5 bg-retroNavy-light/80 border border-white/10 shadow-2xl overflow-hidden font-sans neon-border" data-aos="zoom-in">
+          <div class="w-full h-[460px] sm:h-[520px] rounded-[20px] relative overflow-hidden bg-retroNavy-dark">
+            <div id="ride-loop-map" class="w-full h-full z-0"></div>
 
-            <!-- Header Map Controls -->
-            <div class="flex justify-between items-center relative z-10">
-              <!-- Coordinate Readout -->
-              <div class="px-4 py-2 bg-retroNavy-light/95 border border-white/5 rounded-xl font-mono text-[10px] text-retroCream/70 flex items-center space-x-2 backdrop-blur-md">
-                <span class="w-1.5 h-1.5 rounded-full bg-retroOrange animate-ping"></span>
-                <span>Mapbox GL JS Client • 42.5847° N, 87.8132° W</span>
+            <!-- Top Overlay Bar: Live Loop Badge & Working Layer Toggle -->
+            <div class="absolute top-4 left-4 right-4 flex flex-wrap justify-between items-center gap-2 z-[400] pointer-events-none">
+              <div class="pointer-events-auto px-3.5 py-2 bg-retroNavy/90 border border-white/15 rounded-xl font-mono text-[10px] text-retroCream/85 flex items-center space-x-2 backdrop-blur-md shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-retroAmber"></span>
+                <span>Kenosha HarborPark Loop • 1.73 mi • 9 Key Stops</span>
               </div>
-              
-              <!-- Layer Toggles -->
-              <div class="hidden sm:flex p-1 bg-retroNavy-light/90 border border-white/5 rounded-lg space-x-1 backdrop-blur-md text-[10px] font-bold text-retroCream/70">
-                <button type="button" class="px-2.5 py-1 bg-retroOrange text-white rounded">Transit Loop</button>
-                <button type="button" class="px-2.5 py-1 hover:text-white transition">Satellite</button>
-                <button type="button" class="px-2.5 py-1 hover:text-white transition">Archival Grid</button>
+
+              <div class="pointer-events-auto flex p-1 bg-retroNavy/90 border border-white/15 rounded-xl space-x-1 backdrop-blur-md text-[11px] font-bold shadow-lg">
+                <button type="button" id="ride-layer-street" onclick="setRideMapLayer('street')" class="px-3 py-1 bg-retroOrange text-retroNavy rounded-lg transition-colors">Street Map</button>
+                <button type="button" id="ride-layer-satellite" onclick="setRideMapLayer('satellite')" class="px-3 py-1 text-retroCream/80 hover:text-white rounded-lg transition-colors">Satellite</button>
               </div>
             </div>
 
-            <!-- SVG 1.7-Mile Counterclockwise Loop & Stop Nodes -->
-            <div class="absolute inset-0 flex items-center justify-center pointer-events-auto">
-              <div class="relative w-full max-w-xl aspect-[2/1] px-8">
-                <!-- SVG track loop -->
-                <svg class="w-full h-full" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Outer Glow Path -->
-                  <rect x="30" y="30" width="340" height="140" rx="40" fill="none" stroke="#A3E4D7" stroke-width="6" class="opacity-10" />
-                  <!-- Flowing Dashed Track Line (Counterclockwise direction) -->
-                  <rect x="30" y="30" width="340" height="140" rx="40" fill="none" stroke="#D4AF37" stroke-width="2" stroke-dasharray="8 6" class="flowing-track-ccw" />
-                </svg>
-
-                <!-- 17 Stop Node Dots positioned along the track -->
-                <!-- Top Row (7 stops) -->
-                <div onclick="selectStopNode(1, 'HarborPark Depot')" class="stop-node absolute w-3.5 h-3.5 rounded-full bg-[#A3E4D7] border-2 border-white cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md glow-orange" style="top: 15%; left: 15%;" title="Stop 1: HarborPark Depot"></div>
-                <div onclick="selectStopNode(2, 'Carthage College')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 26%;" title="Stop 2: Carthage College"></div>
-                <div onclick="selectStopNode(3, 'Reuther High')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 37%;" title="Stop 3: Reuther High School"></div>
-                <div onclick="selectStopNode(4, '56th St & 6th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 48%;" title="Stop 4: 56th St & 6th Ave"></div>
-                <div onclick="selectStopNode(5, '56th St & 7th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 59%;" title="Stop 5: 56th St & 7th Ave"></div>
-                <div onclick="selectStopNode(6, '56th St & 8th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 70%;" title="Stop 6: 56th St & 8th Ave"></div>
-                <div onclick="selectStopNode(7, 'Civic Center Park')" class="stop-node absolute w-3.5 h-3.5 rounded-full bg-[#A3E4D7] border-2 border-white cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 15%; left: 81%;" title="Stop 7: Civic Center Park"></div>
-
-                <!-- Right Curve (2 stops) -->
-                <div onclick="selectStopNode(8, 'Kenosha Public Museum')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 36%; left: 87%;" title="Stop 8: Kenosha Public Museum"></div>
-                <div onclick="selectStopNode(9, 'Civil War Museum')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 58%; left: 87%;" title="Stop 9: Civil War Museum"></div>
-
-                <!-- Bottom Row (6 stops) -->
-                <div onclick="selectStopNode(10, 'Southport Light')" class="stop-node absolute w-3.5 h-3.5 rounded-full bg-[#A3E4D7] border-2 border-white cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 81%;" title="Stop 10: Southport Light"></div>
-                <div onclick="selectStopNode(11, 'Eichelman Park')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 70%;" title="Stop 11: Eichelman Park"></div>
-                <div onclick="selectStopNode(12, '54th St & 8th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 59%;" title="Stop 12: 54th St & 8th Ave"></div>
-                <div onclick="selectStopNode(13, '54th St & 7th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 48%;" title="Stop 13: 54th St & 7th Ave"></div>
-                <div onclick="selectStopNode(14, '54th St & 6th Ave')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 37%;" title="Stop 14: 54th St & 6th Ave"></div>
-                <div onclick="selectStopNode(15, 'Sheridan Road')" class="stop-node absolute w-3.5 h-3.5 rounded-full bg-[#A3E4D7] border-2 border-white cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 77%; left: 15%;" title="Stop 15: Sheridan Road"></div>
-
-                <!-- Left Curve (2 stops) -->
-                <div onclick="selectStopNode(16, 'Downtown Transit')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 58%; left: 9%;" title="Stop 16: Downtown Transit Center"></div>
-                <div onclick="selectStopNode(17, 'HarborPark Condos')" class="stop-node absolute w-3 h-3 rounded-full bg-[#D4AF37] border border-white/50 cursor-pointer hover:scale-125 transition-transform duration-300 shadow-md" style="top: 36%; left: 9%;" title="Stop 17: HarborPark Condos"></div>
-              </div>
+            <!-- Working Zoom & Recenter Controls -->
+            <div class="absolute right-4 top-20 flex flex-col space-y-1.5 bg-retroNavy/90 border border-white/15 p-1.5 rounded-xl text-sm backdrop-blur-md text-retroCream shadow-lg z-[400]">
+              <button type="button" onclick="rideMapZoom(1)" title="Zoom In" class="w-8 h-8 hover:text-retroAmber flex items-center justify-center hover:bg-white/10 rounded-lg font-bold transition-colors">+</button>
+              <button type="button" onclick="rideMapZoom(-1)" title="Zoom Out" class="w-8 h-8 hover:text-retroAmber flex items-center justify-center hover:bg-white/10 rounded-lg font-bold transition-colors">−</button>
+              <button type="button" onclick="rideMapRecenter()" title="Fit Full Loop" class="w-8 h-8 hover:text-retroAmber flex items-center justify-center hover:bg-white/10 rounded-lg text-xs transition-colors">⌖</button>
             </div>
 
-            <!-- Bottom Left Stop Status Panel -->
-            <div class="flex flex-col sm:flex-row justify-between items-end gap-4 mt-auto relative z-10 w-full">
-              <!-- Dynamic Stop Detail Card -->
-              <div id="stop-detail-panel" class="bg-retroNavy-light/95 border border-white/5 rounded-2xl p-4 w-full sm:max-w-xs backdrop-blur-md space-y-1 text-left">
-                <span class="text-[9px] uppercase tracking-wider text-retroOrange font-bold font-mono" id="stop-detail-number">Stop Node: 1 / 17</span>
-                <h4 class="text-sm font-bold text-white font-sans" id="stop-detail-title">HarborPark Depot</h4>
-                <p class="text-[10px] text-retroCream/70 font-light leading-relaxed" id="stop-detail-desc">
-                  Selected Stop: Central administrative depot and main starting platform on the Lakefront loop.
+            <!-- Bottom Overlay: Selected Stop Detail Card + Loop Stats -->
+            <div class="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row justify-between items-stretch sm:items-end gap-3 z-[400] pointer-events-none">
+              <div id="stop-detail-panel" class="pointer-events-auto bg-retroNavy/92 border border-white/15 rounded-2xl p-4 w-full sm:max-w-sm backdrop-blur-md space-y-1.5 text-left shadow-2xl">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] uppercase tracking-wider text-retroAmber font-bold font-mono" id="stop-detail-number">Stop 01 / 09</span>
+                  <span class="text-[10px] text-retroOrange font-semibold" id="stop-detail-zone">Zone A</span>
+                </div>
+                <h4 class="text-sm font-bold text-white font-sans" id="stop-detail-title">Joseph McCarthy Transit Center</h4>
+                <p class="text-[11px] text-retroCream/80 font-light leading-relaxed" id="stop-detail-desc">
+                  Tap any numbered stop along the rail loop to preview landmarks along the 15-minute ride.
                 </p>
               </div>
 
-              <!-- Cartographic Statistics Side-panel -->
-              <div class="bg-retroNavy-light/90 border border-white/5 rounded-2xl p-4 w-full sm:max-w-[200px] backdrop-blur-md text-[10px] space-y-2 text-left">
-                <h5 class="font-bold text-white uppercase tracking-wider border-b border-white/5 pb-1 font-sans">Loop Information</h5>
+              <div class="pointer-events-auto hidden md:block bg-retroNavy/92 border border-white/15 rounded-2xl p-4 w-full sm:max-w-[215px] backdrop-blur-md text-[11px] space-y-1.5 text-left shadow-2xl">
+                <h5 class="font-bold text-white uppercase tracking-wider border-b border-white/10 pb-1 font-sans text-[10px]">Loop Information</h5>
                 <div class="flex justify-between">
-                  <span class="text-retroCream/50">Loop Length:</span>
-                  <span class="text-white font-mono">1.7 Miles</span>
+                  <span class="text-retroCream/60">Loop Length:</span>
+                  <span class="text-white font-mono">1.73 Miles</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-retroCream/50">Direction:</span>
+                  <span class="text-retroCream/60">Full Circuit:</span>
+                  <span class="text-retroAmber font-bold">~15 Minutes</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-retroCream/60">Direction:</span>
                   <span class="text-retroOrange font-bold">Counterclockwise</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-retroCream/50">Map Canvas:</span>
-                  <span class="text-white font-mono">Vector Layers</span>
                 </div>
               </div>
             </div>
-
-            <!-- Compass controls in bottom right -->
-            <div class="absolute right-6 top-20 flex flex-col space-y-2 bg-retroNavy-light/90 border border-white/5 p-1.5 rounded-xl text-xs backdrop-blur-md text-retroCream/60">
-              <button type="button" class="w-8 h-8 hover:text-white flex items-center justify-center hover:bg-white/5 rounded">+</button>
-              <button type="button" class="w-8 h-8 hover:text-white flex items-center justify-center hover:bg-white/5 rounded">-</button>
-              <button type="button" class="w-8 h-8 hover:text-white flex items-center justify-center hover:bg-white/5 rounded-full hover:rotate-45 transition duration-300">🧭</button>
-            </div>
-
           </div>
         </div>
 
-        <!-- Elegant Call-Out Box (Audio Tour Teaser) -->
-        <div class="relative bg-retroNavy-light rounded-3xl p-8 sm:p-12 border border-white/5 overflow-hidden shadow-2xl neon-border" data-aos="fade-up">
+        <!-- Live GPS Audio Guide Call-Out Box -->
+        <div class="relative bg-retroNavy-light rounded-3xl p-8 sm:p-12 border border-retroOrange/25 overflow-hidden shadow-2xl neon-border" data-aos="fade-up">
           <!-- Glow -->
           <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-retroOrange/10 filter blur-[60px]"></div>
 
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
             <div class="md:col-span-8 space-y-4 text-left">
-              <span class="text-[9px] uppercase tracking-widest font-extrabold text-retroAmber font-mono">Immersive Heritage</span>
-              <h3 class="text-display text-3xl font-extrabold text-white leading-tight">GPS-Triggered Audio Guide</h3>
+              <div class="inline-flex items-center space-x-2 text-[10px] uppercase tracking-widest font-extrabold text-retroAmber font-mono">
+                <span class="w-2 h-2 rounded-full bg-retroAmber animate-pulse"></span>
+                <span>Live Right In Your Browser · Free</span>
+              </div>
+              <h3 class="text-display text-3xl font-extrabold text-white leading-tight">Live GPS-Triggered Route Guide</h3>
               <p class="text-sm text-retroCream/75 font-light leading-relaxed max-w-xl">
-                We are developing an elegant mobile app experience. As you ride our classic streetcars, the app will automatically trigger narrations and historic archival slide decks based on your GPS coordinates along the HarborPark Loop.
+                No app download needed. Open our free 9-stop HarborPark guide on your phone while riding any Kenosha streetcar to track your live position on the steel rails and unlock landmark stories automatically as you roll past.
               </p>
             </div>
             <div class="md:col-span-4 flex justify-start md:justify-end">
-              <div class="border border-retroOrange/30 text-retroOrange bg-retroOrange/5 px-6 py-4 rounded-xl font-mono text-xs uppercase tracking-widest text-center w-full md:w-auto font-bold group flex items-center justify-center space-x-2">
-                <svg class="w-4 h-4 hover-spin-wheel" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-12c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
-                <span>Launch Fall 2026</span>
-              </div>
+              <a href="experience.html#live-audio-tour" class="bg-retroAmber hover:bg-retroAmber-dark text-retroNavy px-7 py-4 rounded-xl font-sans text-sm font-bold shadow-lg shadow-retroAmber/25 hover:-translate-y-0.5 transition-all text-center w-full md:w-auto flex items-center justify-center space-x-2">
+                <span>🎧 Launch Live GPS Tour →</span>
+              </a>
             </div>
           </div>
         </div>
@@ -688,45 +674,136 @@
       }
     }
 
-    // Stop Node Details Database
-    const stopDescriptions = {
-      1: "Central administrative depot, visitor information kiosk, and main platform on the HarborPark lakefront.",
-      2: "Connects the transit line to Carthage College urban extension facilities and shoreline dorms.",
-      3: "Serving Reuther Central High School and local municipal government offices on 57th St.",
-      4: "Connecting directly to 56th Street commercial blocks, restaurants, and shopping outlets.",
-      5: "Providing access to the main parking structures and central civic plaza blocks.",
-      6: "Located right next to Kenosha's central post office and municipal offices.",
-      7: "A beautiful green park hosting summer festivals, food trucks, and outdoor movie nights.",
-      8: "Explore Kenosha's natural history, mammoth excavation exhibits, and fine arts galleries.",
-      9: "Interactive exhibits detailing the Midwest's contribution to Civil War history.",
-      10: "Historical landmark Southport Light and the Kenosha History Center archives.",
-      11: "Offering public beach access, lakeside picnic areas, and views of Kenosha Harbor.",
-      12: "Serving the Southport residential communities and nearby local schools.",
-      13: "Connects to 54th Street historical homes and local residential architecture.",
-      14: "Access to the 54th Street shopping boutiques and harbor view parks.",
-      15: "Major transfer stop connecting Sheridan Road commercial transit buses.",
-      16: "Main Downtown Transit Center connecting Kenosha Metra commuter train platform.",
-      17: "Serving the HarborPark residential luxury condominiums and local boardwalks."
-    };
+    // Interactive Real HarborPark Loop Map (Leaflet + Free Esri Street & Satellite Tiles)
+    let rideMap = null;
+    let rideTrackBounds = null;
+    let rideTileLayers = {};
+    let rideActiveLayer = null;
+    let rideStops = [];
 
-    function selectStopNode(index, name) {
-      // Highlight the selected node, reset others
-      const nodes = document.querySelectorAll('.stop-node');
-      nodes.forEach(node => {
-        node.classList.remove('scale-125', 'bg-[#A3E4D7]', 'border-2', 'border-white', 'glow-orange');
-        node.classList.add('bg-[#D4AF37]', 'border', 'border-white/50');
+    function selectRideStop(stop) {
+      if (!stop) return;
+      document.querySelectorAll('.ride-stop-pin').forEach(el => el.classList.remove('is-selected'));
+      const pinEl = document.getElementById(`ride-pin-${stop.id}`);
+      if (pinEl) pinEl.classList.add('is-selected');
+
+      const numEl = document.getElementById('stop-detail-number');
+      const zoneEl = document.getElementById('stop-detail-zone');
+      const titleEl = document.getElementById('stop-detail-title');
+      const descEl = document.getElementById('stop-detail-desc');
+      if (numEl) numEl.textContent = `Stop ${stop.number} / ${String(rideStops.length).padStart(2, '0')}`;
+      if (zoneEl) zoneEl.textContent = stop.zone || '';
+      if (titleEl) titleEl.textContent = stop.title;
+      if (descEl) descEl.textContent = stop.summary;
+
+      if (rideMap) {
+        rideMap.panTo([stop.triggerLat, stop.triggerLng], { animate: true, duration: 0.4 });
+      }
+    }
+
+    function setRideMapLayer(mode) {
+      if (!rideMap || !rideTileLayers[mode]) return;
+      if (rideActiveLayer) rideMap.removeLayer(rideActiveLayer);
+      rideActiveLayer = rideTileLayers[mode].addTo(rideMap);
+
+      const streetBtn = document.getElementById('ride-layer-street');
+      const satBtn = document.getElementById('ride-layer-satellite');
+      if (streetBtn && satBtn) {
+        const activeClasses = ['bg-retroOrange', 'text-retroNavy'];
+        const idleClasses = ['text-retroCream/80', 'hover:text-white'];
+        if (mode === 'street') {
+          streetBtn.classList.add(...activeClasses);
+          streetBtn.classList.remove(...idleClasses);
+          satBtn.classList.remove(...activeClasses);
+          satBtn.classList.add(...idleClasses);
+        } else {
+          satBtn.classList.add(...activeClasses);
+          satBtn.classList.remove(...idleClasses);
+          streetBtn.classList.remove(...activeClasses);
+          streetBtn.classList.add(...idleClasses);
+        }
+      }
+    }
+
+    function rideMapZoom(delta) {
+      if (!rideMap) return;
+      rideMap.setZoom(rideMap.getZoom() + delta);
+    }
+
+    function rideMapRecenter() {
+      if (rideMap && rideTrackBounds) {
+        rideMap.fitBounds(rideTrackBounds, { padding: [50, 70] });
+      }
+    }
+
+    async function initRideLoopMap() {
+      const el = document.getElementById('ride-loop-map');
+      if (!el || typeof L === 'undefined') return;
+
+      rideMap = L.map(el, {
+        center: [42.5856, -87.8188],
+        zoom: 15,
+        zoomControl: false,
+        scrollWheelZoom: false
       });
 
-      // Highlight selected
-      const selected = event.currentTarget;
-      selected.classList.remove('bg-[#D4AF37]', 'border', 'border-white/50');
-      selected.classList.add('scale-125', 'bg-[#A3E4D7]', 'border-2', 'border-white', 'glow-orange');
+      rideTileLayers.street = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        { attribution: '&copy; Esri', maxZoom: 19 }
+      );
+      rideTileLayers.satellite = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { attribution: '&copy; Esri World Imagery', maxZoom: 19 }
+      );
+      rideActiveLayer = rideTileLayers.street.addTo(rideMap);
 
-      // Update Panel Text
-      document.getElementById('stop-detail-number').innerText = `Stop Node: ${index} / 17`;
-      document.getElementById('stop-detail-title').innerText = name;
-      document.getElementById('stop-detail-desc').innerText = stopDescriptions[index] || "Selected Stop along the HarborPark Loop.";
+      try {
+        const resp = await fetch('Assets/data/tour-stops.json?v=3');
+        if (!resp.ok) throw new Error('Could not load tour-stops.json');
+        const data = await resp.json();
+        rideStops = data.stops || [];
+
+        if (Array.isArray(data.trackCoords) && data.trackCoords.length) {
+          const trackOuter = L.polyline(data.trackCoords, {
+            color: '#0E2C22',
+            weight: 7,
+            opacity: 0.9
+          }).addTo(rideMap);
+          L.polyline(data.trackCoords, {
+            color: '#F39C12',
+            weight: 3,
+            opacity: 0.95,
+            dashArray: '8 6'
+          }).addTo(rideMap);
+          rideTrackBounds = trackOuter.getBounds();
+          rideMap.fitBounds(rideTrackBounds, { padding: [55, 80] });
+        }
+
+        rideStops.forEach(stop => {
+          const icon = L.divIcon({
+            className: '',
+            html: `<div id="ride-pin-${stop.id}" class="ride-stop-pin">${stop.number}</div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+          });
+          const marker = L.marker([stop.triggerLat, stop.triggerLng], { icon })
+            .addTo(rideMap)
+            .on('click', () => selectRideStop(stop));
+          marker.bindTooltip(`${stop.number}. ${stop.title}`, { direction: 'top', offset: [0, -12] });
+        });
+
+        if (rideStops.length) {
+          selectRideStop(rideStops[0]);
+          if (rideTrackBounds) rideMap.fitBounds(rideTrackBounds, { padding: [55, 80] });
+        }
+      } catch (err) {
+        console.warn('Ride loop map data error:', err);
+      }
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initRideLoopMap();
+    });
 
     // Toggle Mobile Menu
     function toggleMobileMenu() {
