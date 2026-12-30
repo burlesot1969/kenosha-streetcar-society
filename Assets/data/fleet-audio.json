@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "intro": {
+    "id": "fleet-00",
+    "code": "F0",
+    "title": "What Is a PCC Streetcar? (Fleet Overview)",
+    "subtitle": "How 1948–1951 Historic Cars Came to Kenosha",
+    "durationLabel": "0:40",
+    "audioSrc": "Assets/audio assets/fleet/fleet-00-pcc-overview.mp3",
+    "script": "The seven historic streetcars rolling along Kenosha's lakefront are known as P.C.C. cars—short for the Electric Railway Presidents' Conference Committee, formed in 1930 to design a sleek, quiet, modern electric streetcar. Built in 1948 and 1951 with St. Louis Car Company bodies and all-electric braking, five of our cars came from Toronto in 1995 to restore rail transit to Kenosha after a forty-two-year absence, followed by two more donated in 2011 by Society member John DeLamater. Each car is painted to honor a classic North American streetcar city."
+  },
+  "cars": [
+    {
+      "id": "car-2185",
+      "code": "F1",
+      "number": "2185",
+      "title": "PCC 2185 — Philadelphia (SEPTA)",
+      "subtitle": "Built 1948 · St. Louis Car Co. · Acquired 2011",
+      "durationLabel": "0:32",
+      "audioSrc": "Assets/audio assets/fleet/car-2185-philadelphia.mp3",
+      "script": "Car 2185 is the elder statesperson of Kenosha's fleet and the only car that did not begin its career in Toronto. Built in 1948 by the St. Louis Car Company for Philadelphia, it wears the bold white, red, and blue livery of SEPTA—the Southeastern Pennsylvania Transportation Authority. After decades of city service, Car 2185 came to Kenosha in 2011 from the East Troy Electric Railroad Museum through the generous donation of Society member John DeLamater."
+    },
+    {
+      "id": "car-4606",
+      "code": "F2",
+      "number": "4606",
+      "title": "PCC 4606 — Chicago (\"Green Hornet\")",
+      "subtitle": "Built 1951 · CCF / St. Louis Car Co. · Acquired 1995",
+      "durationLabel": "0:30",
+      "audioSrc": "Assets/audio assets/fleet/car-4606-chicago.mp3",
+      "script": "Car 4606 wears one of the most recognizable paint schemes in Midwest transit history—the bright green, cream, and orange-red stripe of the Chicago Surface Lines, affectionately nicknamed the Green Hornet. Assembled in 1951 by Canadian Car and Foundry using St. Louis Car Company shells for Toronto, Car 4606 arrived in Kenosha in 1995 and honors our neighbors just fifty miles south along Lake Michigan."
+    },
+    {
+      "id": "car-4609",
+      "code": "F3",
+      "number": "4609",
+      "title": "PCC 4609 — Pittsburgh Railways",
+      "subtitle": "Built 1951 · CCF / St. Louis Car Co. · Acquired 1995",
+      "durationLabel": "0:28",
+      "audioSrc": "Assets/audio assets/fleet/car-4609-pittsburgh.mp3",
+      "script": "Car 4609 stands out immediately along the harbor in crisp red and white—the classic colors of the Pittsburgh Railways Company. Built in 1951 as a Toronto Class A-8 streetcar and rebuilt for Toronto's Harbourfront line in the late 1980s, Car 4609 joined Kenosha's founding fleet in 1995, paying tribute to one of the largest P.C.C. streetcar networks in American history."
+    },
+    {
+      "id": "car-4610",
+      "code": "F4",
+      "number": "4610",
+      "title": "PCC 4610 — Toronto (\"Red Rocket\")",
+      "subtitle": "Built 1951 · CCF / St. Louis Car Co. · Acquired 1995",
+      "durationLabel": "0:30",
+      "audioSrc": "Assets/audio assets/fleet/car-4610-toronto.mp3",
+      "script": "Car 4610 is preserved in the very livery it wore for decades—the iconic maroon and cream of the Toronto Transit Commission, famously known to generations of riders as the Red Rocket. Built in 1951 by Canadian Car and Foundry and brought to Kenosha in 1995, Car 4610 honors the legendary Toronto streetcar fleet that made Kenosha's lakefront revival possible."
+    },
+    {
+      "id": "car-4615",
+      "code": "F5",
+      "number": "4615",
+      "title": "PCC 4615 — Johnstown Traction Co.",
+      "subtitle": "Built 1951 · CCF / St. Louis Car Co. · Acquired 1995",
+      "durationLabel": "0:30",
+      "audioSrc": "Assets/audio assets/fleet/car-4615-johnstown.mp3",
+      "script": "Painted in vibrant tangerine orange and warm cream, Car 4615 celebrates Pennsylvania's Johnstown Traction Company—one of the smallest American cities to ever operate a modern P.C.C. streetcar fleet. Originally built in 1951 for Toronto and acquired by Kenosha in 1995, Car 4615 is a favorite of photographers as it catches the morning sunlight along HarborPark."
+    },
+    {
+      "id": "car-4616",
+      "code": "F6",
+      "number": "4616",
+      "title": "PCC 4616 — Cincinnati Street Railway",
+      "subtitle": "Built 1951 · CCF / St. Louis Car Co. · Acquired 1995",
+      "durationLabel": "0:28",
+      "audioSrc": "Assets/audio assets/fleet/car-4616-cincinnati.mp3",
+      "script": "You cannot miss Car 4616 rolling past the museums in sunny golden yellow accented by crisp forest-green stripes. Built in 1951 as a Toronto Class A-8 car and acquired by Kenosha in 1995, Car 4616 pays tribute to the Cincinnati Street Railway, bringing a bright flash of Ohio's golden streetcar era to the shores of Lake Michigan."
+    },
+    {
+      "id": "car-4617",
+      "code": "F7",
+      "number": "4617",
+      "title": "PCC 4617 — San Francisco Muni (\"Wings\")",
+      "subtitle": "Built 1951 · CCF / St. Louis Car Co. · Acquired 2011",
+      "durationLabel": "0:32",
+      "audioSrc": "Assets/audio assets/fleet/car-4617-sanfrancisco.mp3",
+      "script": "Car 4617 is a twin 1951 Toronto Class A-8 streetcar that joined our fleet in 2011 from the East Troy Electric Railroad Museum, donated alongside Car 2185 by John DeLamater. Following extensive bodywork in 2015, it was finished in the sweeping green-and-white Wings livery of the San Francisco Municipal Railway—a striking West Coast tribute gliding right through downtown Kenosha."
+    }
+  ]
+}
