@@ -821,16 +821,13 @@
           <h2 class="text-display text-4xl sm:text-5xl font-extrabold text-white">Livery Showcase</h2>
           <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-2"></div>
           <p class="text-retroCream/60 text-sm font-light max-w-xl mx-auto">
-            Select a city livery below to see the vintage streetcar illustration in motion, hear its authentic sounds, and explore its history.
+            Select a city livery below to explore real side-profile fleet photography by Joe Lamothe, hear authentic streetcar sounds, and read each car's history.
           </p>
         </div>
 
         <!-- City Navigation Tabs -->
         <div class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up">
-          <button onclick="switchShowcaseTab('philadelphia')" id="showcase-btn-philadelphia" class="showcase-tab px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-300 bg-retroOrange text-white shadow-lg shadow-retroOrange/20">
-            Philadelphia (2185)
-          </button>
-          <button onclick="switchShowcaseTab('chicago')" id="showcase-btn-chicago" class="showcase-tab px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-300 text-retroCream/70 hover:text-white">
+          <button onclick="switchShowcaseTab('chicago')" id="showcase-btn-chicago" class="showcase-tab px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-300 bg-retroOrange text-white shadow-lg shadow-retroOrange/20">
             Chicago (4606)
           </button>
           <button onclick="switchShowcaseTab('pittsburgh')" id="showcase-btn-pittsburgh" class="showcase-tab px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-300 text-retroCream/70 hover:text-white">
@@ -848,12 +845,15 @@
           <button onclick="switchShowcaseTab('sanfrancisco')" id="showcase-btn-sanfrancisco" class="showcase-tab px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-300 text-retroCream/70 hover:text-white">
             San Francisco (4617)
           </button>
+          <button onclick="switchShowcaseTab('philadelphia')" id="showcase-btn-philadelphia" class="showcase-tab px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-300 text-retroCream/70 hover:text-white">
+            Philadelphia (2185)
+          </button>
         </div>
 
         <!-- Showcase Body Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          <!-- Left Column: The Parallax Viewport Window -->
+          <!-- Left Column: Real Fleet Photo Viewport -->
           <div class="lg:col-span-6" data-aos="fade-right">
             <div class="relative group">
               <!-- Holographic Glow Background -->
@@ -861,33 +861,18 @@
               
               <!-- Viewport Window Container -->
               <div class="relative bg-retroNavy-light/80 p-4 rounded-3xl border border-white/10 shadow-2xl transition-transform duration-500 group-hover:scale-[1.01] neon-border">
-                <div class="showcase-viewport relative shadow-inner overflow-hidden flex items-center justify-center">
-                  
-                  <!-- Parallax Sky Silhouette Background -->
-                  <div class="parallax-sky"></div>
-                  
-                  <!-- Parallax Lake Michigan waves backdrop -->
-                  <div class="parallax-lake"></div>
-                  
-                  <!-- Trolley Wire -->
-                  <div class="trolley-wire"></div>
-                  
-                  <!-- Parallax Road & Track -->
-                  <div class="parallax-road">
-                    <div class="trolley-tracks"></div>
-                  </div>
-
-                  <!-- The Streetcar Vector Illustration (centered, floats) -->
-                  <div id="showcase-image-container" class="absolute w-[80%] max-w-[420px] bottom-[25px] transition-opacity duration-300 trolley-bob">
-                    <img id="showcase-car-image" class="w-full h-auto object-contain" 
-                         src="Assets/Streetcar Flat Designs/2.svg" 
-                         alt="Philadelphia Livery Illustration">
+                <div class="relative aspect-[2/1] w-full rounded-2xl bg-retroNavy-dark border border-white/10 shadow-inner overflow-hidden flex items-center justify-center">
+                  <div id="showcase-image-container" class="w-full h-full transition-opacity duration-300">
+                    <img id="showcase-car-image" class="w-full h-full object-cover" 
+                         src="Assets/fleet-photos/pcc-4606-chicago.jpg" 
+                         alt="PCC 4606 Chicago Surface Lines Green Hornet side profile — Photo by Joe Lamothe">
                   </div>
                   
-                  <!-- Film Scanlines & Screen Glass overlay -->
-                  <div class="absolute inset-0 opacity-[0.03] pointer-events-none" 
-                       style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%;">
-                  </div>
+                  <!-- Subtle bottom vignette & Photo Credit Pill -->
+                  <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none"></div>
+                  <span id="showcase-photo-credit" class="absolute right-3 bottom-2.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm border border-white/15 text-[10px] font-sans font-medium tracking-wide text-white/90">
+                    Photo: Joe Lamothe
+                  </span>
                 </div>
 
                 <!-- Showcase Actions -->
@@ -900,7 +885,7 @@
                       <span>📢 Horn</span>
                     </button>
                   </div>
-                  <span id="showcase-number" class="font-mono text-xs text-retroAmber font-extrabold uppercase">PCC 2185</span>
+                  <span id="showcase-number" class="font-mono text-xs text-retroAmber font-extrabold uppercase">PCC 4606</span>
                 </div>
 
               </div>
@@ -912,16 +897,16 @@
             <div id="showcase-info-panel" class="transition-opacity duration-300 space-y-6">
               <div class="space-y-3">
                 <span id="showcase-city-badge" class="inline-flex px-3 py-1 rounded-full text-xs font-bold tracking-wider border transition-all duration-300" 
-                      style="color: rgb(29, 112, 184); border-color: rgba(29, 112, 184, 0.27); background-color: rgba(29, 112, 184, 0.07);">
-                  Philadelphia
+                      style="color: rgb(15, 82, 55); border-color: rgba(15, 82, 55, 0.35); background-color: rgba(15, 82, 55, 0.12);">
+                  Chicago CSL
                 </span>
                 <h3 id="showcase-title" class="text-display text-3xl font-extrabold text-white">
-                  Philadelphia SEPTA
+                  Chicago "Green Hornet"
                 </h3>
               </div>
               
               <p id="showcase-description" class="text-sm text-retroCream/70 leading-relaxed font-light">
-                Car 2185 wears the iconic white livery with red and blue trim, representing the final transit scheme of the Philadelphia system. This car was built in 1948 by the St. Louis Car Company and served SEPTA for decades before being fully restored to bring history to life along Kenosha's shores.
+                Car 4606 is painted in the gorgeous green and cream livery with a red stripe, paying tribute to the Chicago Surface Lines "Green Hornet" streetcars. Assembled in 1951, it preserves the memory of CSL's pioneering modern electric rail transit.
               </p>
 
               <!-- Technical Specifications mini-table -->
@@ -930,19 +915,19 @@
                 <div class="grid grid-cols-2 gap-4 text-xs font-light">
                   <div class="space-y-1">
                     <span class="text-retroCream/40 block">Original Operator</span>
-                    <strong id="showcase-val-route" class="text-retroCream font-medium">Southeastern Pennsylvania Transportation Authority</strong>
+                    <strong id="showcase-val-route" class="text-retroCream font-medium">Chicago Surface Lines</strong>
                   </div>
                   <div class="space-y-1">
                     <span class="text-retroCream/40 block">Car Builder</span>
-                    <strong id="showcase-val-builder" class="text-retroCream font-medium">St. Louis Car Co.</strong>
+                    <strong id="showcase-val-builder" class="text-retroCream font-medium">CCF / St. Louis Car Co.</strong>
                   </div>
                   <div class="space-y-1">
                     <span class="text-retroCream/40 block">Year Manufactured</span>
-                    <strong id="showcase-val-built" class="text-retroCream font-medium">1948</strong>
+                    <strong id="showcase-val-built" class="text-retroCream font-medium">1951</strong>
                   </div>
                   <div class="space-y-1">
                     <span class="text-retroCream/40 block">Acquired by Kenosha</span>
-                    <strong id="showcase-val-acquired" class="text-retroCream font-medium">2011</strong>
+                    <strong id="showcase-val-acquired" class="text-retroCream font-medium">1995</strong>
                   </div>
                 </div>
               </div>
@@ -1748,7 +1733,8 @@
           acquired: "2011",
           builder: "St. Louis Car Co.",
           color: "#1D70B8",
-          image: "Assets/Streetcar Flat Designs/2.svg",
+          image: "Assets/Streetcar Details/Car_2185.png",
+          credit: "KSS Archive Photo",
           description: "Car 2185 wears the iconic white livery with red and blue trim, representing the final transit scheme of the Philadelphia system. This car was built in 1948 by the St. Louis Car Company and served SEPTA for decades before being fully restored to bring history to life along Kenosha's shores."
         },
         chicago: {
@@ -1760,7 +1746,8 @@
           acquired: "1995",
           builder: "CCF / St. Louis Car Co.",
           color: "#0F5237",
-          image: "Assets/Streetcar Flat Designs/5.svg",
+          image: "Assets/fleet-photos/pcc-4606-chicago.jpg",
+          credit: "Photo: Joe Lamothe",
           description: "Car 4606 is painted in the gorgeous green and cream livery with a red stripe, paying tribute to the Chicago Surface Lines \"Green Hornet\" streetcars. Assembled in 1951, it preserves the memory of CSL's pioneering modern electric rail transit."
         },
         pittsburgh: {
@@ -1772,7 +1759,8 @@
           acquired: "1995",
           builder: "CCF / St. Louis Car Co.",
           color: "#D4AF37",
-          image: "Assets/Streetcar Flat Designs/1.svg",
+          image: "Assets/fleet-photos/pcc-4609-pittsburgh.jpg",
+          credit: "Photo: Joe Lamothe",
           description: "Car 4609 showcases the striking red and white livery of the Pittsburgh Railways Company. This elegant color scheme represents one of the largest PCC networks in the United States, bringing retro mid-century styling directly to Kenosha."
         },
         toronto: {
@@ -1784,7 +1772,8 @@
           acquired: "1995",
           builder: "CCF / St. Louis Car Co.",
           color: "#9E1B32",
-          image: "Assets/Streetcar Flat Designs/6.svg",
+          image: "Assets/fleet-photos/pcc-4610-toronto.jpg",
+          credit: "Photo: Joe Lamothe",
           description: "Car 4610 is preserved in its original maroon and cream Toronto Transit Commission livery, historically referred to as the \"Red Rocket\". It represents the very fleet from which Kenosha acquired its founding streetcars in 1995."
         },
         johnstown: {
@@ -1796,7 +1785,8 @@
           acquired: "1995",
           builder: "CCF / St. Louis Car Co.",
           color: "#E67E22",
-          image: "Assets/Streetcar Flat Designs/7.svg",
+          image: "Assets/fleet-photos/pcc-4615-johnstown.jpg",
+          credit: "Photo: Joe Lamothe",
           description: "Car 4615 wears the orange and cream colors of Pennsylvania's Johnstown Traction Company, representing one of the smallest cities in America to ever run a modern PCC streetcar system."
         },
         cincinnati: {
@@ -1808,7 +1798,8 @@
           acquired: "1995",
           builder: "CCF / St. Louis Car Co.",
           color: "#D9921C",
-          image: "Assets/Streetcar Flat Designs/4.svg",
+          image: "Assets/fleet-photos/pcc-4616-cincinnati.jpg",
+          credit: "Photo: Joe Lamothe",
           description: "Car 4616 features a beautiful yellow livery with a green stripe, celebrating the historic color scheme of the Cincinnati Street Railway system. A vibrant design that stands out beautifully as it cruises the Lake Michigan shoreline loop."
         },
         sanfrancisco: {
@@ -1820,7 +1811,8 @@
           acquired: "2011",
           builder: "CCF / St. Louis Car Co.",
           color: "#9E2A2B",
-          image: "Assets/Streetcar Flat Designs/3.svg",
+          image: "Assets/fleet-photos/pcc-4617-sanfrancisco.jpg",
+          credit: "Photo: Joe Lamothe",
           description: "Car 4617 received extensive bodywork to be painted in the green livery with white stripes, representing the iconic San Francisco Municipal Railway (MUNI) \"Wings\" design. It is a stunning visual tribute to Muni's classic PCC operations."
         }
       };
@@ -1858,6 +1850,7 @@
           const acquired = document.getElementById('showcase-val-acquired');
           const route = document.getElementById('showcase-val-route');
           const carImg = document.getElementById('showcase-car-image');
+          const photoCredit = document.getElementById('showcase-photo-credit');
 
           if (title) title.innerText = data.livery;
           if (num) num.innerText = 'PCC ' + data.number;
@@ -1875,7 +1868,10 @@
           
           if (carImg) {
             carImg.src = data.image;
-            carImg.alt = data.livery + ' Illustration';
+            carImg.alt = `PCC ${data.number} ${data.livery} — ${data.credit}`;
+          }
+          if (photoCredit && data.credit) {
+            photoCredit.innerText = data.credit;
           }
 
           // Fade transition back in
