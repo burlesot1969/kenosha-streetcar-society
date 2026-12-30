@@ -758,18 +758,18 @@
       rideActiveLayer = rideTileLayers.street.addTo(rideMap);
 
       try {
-        const resp = await fetch('Assets/data/tour-stops.json?v=3');
+        const resp = await fetch('Assets/data/tour-stops.json?v=4');
         if (!resp.ok) throw new Error('Could not load tour-stops.json');
         const data = await resp.json();
         rideStops = data.stops || [];
 
-        if (Array.isArray(data.trackCoords) && data.trackCoords.length) {
-          const trackOuter = L.polyline(data.trackCoords, {
+        if (Array.isArray(data.routeLoop) && data.routeLoop.length) {
+          const trackOuter = L.polyline(data.routeLoop, {
             color: '#0E2C22',
             weight: 7,
             opacity: 0.9
           }).addTo(rideMap);
-          L.polyline(data.trackCoords, {
+          L.polyline(data.routeLoop, {
             color: '#F39C12',
             weight: 3,
             opacity: 0.95,

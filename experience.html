@@ -1213,10 +1213,20 @@
       pill.appendChild(span);
     }
 
+    function getAllTourEntries() {
+      if (!tourState.data) return [];
+      return tourState.data.welcome
+        ? [tourState.data.welcome, ...tourState.data.stops]
+        : [...tourState.data.stops];
+    }
+
     function updateTourProgress() {
       const el = document.getElementById('tour-progress-label');
-      const total = tourState.data ? tourState.data.stops.length : 8;
-      if (el) el.textContent = `${tourState.playedIds.size} / ${total} Stops Triggered`;
+      const total = tourState.data ? tourState.data.stops.length : 9;
+      const visited = tourState.data
+        ? tourState.data.stops.filter(s => tourState.playedIds.has(s.id)).length
+        : 0;
+      if (el) el.textContent = `${visited} / ${total} Stops Triggered`;
     }
 
     async function requestTourWakeLock() {
@@ -1260,7 +1270,7 @@
     async function initGpsRouteTour() {
       const listEl = document.getElementById('tour-stops-list');
       try {
-        const resp = await fetch('Assets/data/tour-stops.json?v=3');
+        const resp = await fetch('Assets/data/tour-stops.json?v=4');
         if (!resp.ok) throw new Error('Could not load tour-stops.json');
         tourState.data = await resp.json();
         buildLoopDistanceTable(tourState.data.routeLoop);
@@ -1339,16 +1349,21 @@
       if (!container || !tourState.data) return;
       container.innerHTML = '';
 
-      tourState.data.stops.forEach(stop => {
+      getAllTourEntries().forEach(stop => {
+        const isWelcome = tourState.data.welcome && stop.id === tourState.data.welcome.id;
         const card = document.createElement('button');
         card.type = 'button';
         card.id = `tour-card-${stop.id}`;
-        card.className = 'w-full text-left flex items-start space-x-3.5 bg-retroNavy-light/40 hover:bg-retroOrange/10 border border-white/5 hover:border-retroOrange/35 rounded-2xl p-3.5 transition-all duration-200 group';
+        card.className = isWelcome
+          ? 'w-full text-left flex items-start space-x-3.5 bg-retroAmber/10 hover:bg-retroAmber/15 border border-retroAmber/30 hover:border-retroAmber/60 rounded-2xl p-3.5 transition-all duration-200 group'
+          : 'w-full text-left flex items-start space-x-3.5 bg-retroNavy-light/40 hover:bg-retroOrange/10 border border-white/5 hover:border-retroOrange/35 rounded-2xl p-3.5 transition-all duration-200 group';
         card.addEventListener('click', () => playStopNow(stop.id, true));
 
         const badge = document.createElement('div');
         badge.id = `tour-bullet-${stop.id}`;
-        badge.className = 'w-9 h-9 rounded-full border-2 border-retroOrange/50 bg-retroNavy text-retroOrange font-bold text-xs flex items-center justify-center flex-shrink-0 transition-colors';
+        badge.className = isWelcome
+          ? 'w-9 h-9 rounded-full border-2 border-retroAmber bg-retroAmber/20 text-retroAmber font-bold text-xs flex items-center justify-center flex-shrink-0 transition-colors'
+          : 'w-9 h-9 rounded-full border-2 border-retroOrange/50 bg-retroNavy text-retroOrange font-bold text-xs flex items-center justify-center flex-shrink-0 transition-colors';
         badge.textContent = stop.number;
 
         const body = document.createElement('div');
@@ -1389,7 +1404,7 @@
 
     function updateStopVisualStates() {
       if (!tourState.data) return;
-      tourState.data.stops.forEach(stop => {
+      getAllTourEntries().forEach(stop => {
         const isCurrent = tourState.currentStop && tourState.currentStop.id === stop.id;
         const isPlayed = tourState.playedIds.has(stop.id);
         const card = document.getElementById(`tour-card-${stop.id}`);
@@ -1497,13 +1512,13 @@
 
     function playStopNow(stopId, fromManualClick = false) {
       if (!tourState.data) return;
-      const stop = tourState.data.stops.find(s => s.id === stopId);
+      const stop = getAllTourEntries().find(s => s.id === stopId);
       if (!stop) return;
 
       if (fromManualClick) {
         initAudio();
         tourState.queue = [];
-        if (tourState.map) {
+        if (tourState.map && typeof stop.triggerLat === 'number' && typeof stop.triggerLng === 'number') {
           tourState.map.panTo([stop.triggerLat, stop.triggerLng], { animate: true });
         }
       }
@@ -1659,6 +1674,11 @@
       }
       setTourStatus('GPS Active — Waiting for location lock...', 'live');
 
+      // Immediately greet the rider with the Welcome segment when starting the tour
+      if (tourState.data && tourState.data.welcome && !tourState.playedIds.has(tourState.data.welcome.id)) {
+        startStopPlayback(tourState.data.welcome);
+      }
+
       tourState.gpsWatchId = navigator.geolocation.watchPosition(
         pos => {
           const { latitude, longitude, accuracy, heading, speed } = pos.coords;
@@ -1726,6 +1746,10 @@
       tourState.simSpeed = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
       if (tourState.isSimRunning) {
         setTourStatus(`Simulated 15-Min Loop (${tourState.simSpeed}× speed)`, 'sim');
+
+      if (tourState.data && tourState.data.welcome) {
+        startStopPlayback(tourState.data.welcome);
+      }
       }
     }
 
@@ -1755,6 +1779,10 @@
         clockEl.classList.remove('hidden');
       }
       setTourStatus(`Simulated 15-Min Loop (${tourState.simSpeed}× speed)`, 'sim');
+
+      if (tourState.data && tourState.data.welcome) {
+        startStopPlayback(tourState.data.welcome);
+      }
 
       const tickMs = 500;
       const tick = () => {
