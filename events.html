@@ -477,7 +477,7 @@
           <div class="glass-card p-8 rounded-3xl shadow-xl space-y-6 max-w-xl mx-auto neon-border">
             <h3 class="text-display text-xl font-bold text-white text-center sm:text-left">Charter Reservation Request</h3>
             
-            <form onsubmit="event.preventDefault(); alert('Your Charter Request has been submitted! Our reservation team will reach out to you within 48 hours.')" class="space-y-4 text-xs sm:text-sm">
+            <form id="charter-form" onsubmit="submitCharterRequest(event)" class="space-y-4 text-xs sm:text-sm">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-1">
                   <label for="contact-name" class="font-bold text-retroCream/70">Full Name</label>
@@ -497,10 +497,10 @@
                 <div class="space-y-1">
                   <label for="charter-duration" class="font-bold text-retroCream/70">Rental Duration</label>
                   <select id="charter-duration" class="w-full bg-retroNavy border border-white/10 rounded-lg px-3.5 py-2 text-retroCream focus:border-retroOrange focus:ring-1 focus:ring-retroOrange outline-none transition duration-300">
-                    <option value="1">1 Hour ($150)</option>
-                    <option value="2">2 Hours ($300)</option>
-                    <option value="3">3 Hours ($450)</option>
-                    <option value="4">4+ Hours</option>
+                    <option value="1 Hour ($150)">1 Hour ($150)</option>
+                    <option value="2 Hours ($300)">2 Hours ($300)</option>
+                    <option value="3 Hours ($450)">3 Hours ($450)</option>
+                    <option value="4+ Hours">4+ Hours</option>
                   </select>
                 </div>
               </div>
@@ -508,13 +508,14 @@
               <div class="space-y-1">
                 <label for="preferred-car" class="font-bold text-retroCream/70">Preferred Streetcar Livery</label>
                 <select id="preferred-car" class="w-full bg-retroNavy border border-white/10 rounded-lg px-3.5 py-2 text-retroCream focus:border-retroOrange focus:ring-1 focus:ring-retroOrange outline-none transition duration-300">
-                  <option value="2185">PCC 2185 (Philadelphia SEPTA)</option>
-                  <option value="4606">PCC 4606 (Chicago Surface Lines)</option>
-                  <option value="4609">PCC 4609 (Pittsburgh Railways)</option>
-                  <option value="4610">PCC 4610 (Toronto Transit Commission)</option>
-                  <option value="4615">PCC 4615 (Johnstown Traction)</option>
-                  <option value="4616">PCC 4616 (Cincinnati Street Railway)</option>
-                  <option value="4617">PCC 4617 (San Francisco Muni)</option>
+                  <option value="No preference (First available PCC)">No Preference (First Available PCC)</option>
+                  <option value="PCC 2185 (Philadelphia SEPTA)">PCC 2185 (Philadelphia SEPTA)</option>
+                  <option value="PCC 4606 (Chicago Surface Lines)">PCC 4606 (Chicago Surface Lines)</option>
+                  <option value="PCC 4609 (Pittsburgh Railways)">PCC 4609 (Pittsburgh Railways)</option>
+                  <option value="PCC 4610 (Toronto Transit Commission)">PCC 4610 (Toronto Transit Commission)</option>
+                  <option value="PCC 4615 (Johnstown Traction)">PCC 4615 (Johnstown Traction)</option>
+                  <option value="PCC 4616 (Cincinnati Street Railway)">PCC 4616 (Cincinnati Street Railway)</option>
+                  <option value="PCC 4617 (San Francisco Muni)">PCC 4617 (San Francisco Muni)</option>
                 </select>
               </div>
 
@@ -524,9 +525,34 @@
               </div>
 
               <button type="submit" class="w-full bg-retroOrange hover:bg-retroOrange-dark text-white font-bold py-3.5 rounded-xl uppercase tracking-wider shadow hover:shadow-lg transition duration-300">
-                Submit Reservation Request
+                Prepare Charter Request Email
               </button>
+              <p class="text-[11px] text-retroCream/50 text-center">
+                Sends directly to <span class="text-retroAmber font-medium">kenoshastreetcarsociety@gmail.com</span> — no third-party fees.
+              </p>
             </form>
+
+            <!-- Inline confirmation + webmail copy fallback -->
+            <div id="charter-confirmation" class="hidden rounded-2xl bg-retroNavy/70 border border-retroAmber/35 p-5 space-y-3 text-xs font-sans">
+              <div class="flex items-start space-x-2.5">
+                <span class="text-retroAmber text-base leading-none">✉️</span>
+                <div class="space-y-1">
+                  <h4 class="font-bold text-white text-sm">Your Charter Email Is Ready to Send</h4>
+                  <p class="text-retroCream/75 leading-relaxed">
+                    Your email app should open with your details pre-filled for <strong>kenoshastreetcarsociety@gmail.com</strong>. Using webmail (like Gmail in your browser)? Just copy your summary below and email it directly.
+                  </p>
+                </div>
+              </div>
+              <pre id="charter-summary-text" class="bg-black/30 border border-white/10 rounded-xl p-3 text-[11px] text-retroCream/85 whitespace-pre-wrap font-mono overflow-x-auto"></pre>
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <a id="charter-mailto-link" href="mailto:kenoshastreetcarsociety@gmail.com" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-white font-bold transition-colors">
+                  Open in Email App
+                </a>
+                <button type="button" onclick="copyCharterSummary()" id="charter-copy-btn" class="flex-1 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-retroCream font-semibold transition-colors">
+                  Copy Request Details
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -607,6 +633,58 @@
         });
       } catch (err) {
         console.error('Error playing bell audio:', err);
+      }
+    }
+
+    // Real Private Charter Request Handler (pre-filled email + copyable summary fallback)
+    let latestCharterSummary = '';
+    function submitCharterRequest(event) {
+      event.preventDefault();
+      const name = (document.getElementById('contact-name')?.value || '').trim();
+      const email = (document.getElementById('contact-email')?.value || '').trim();
+      const eventDate = (document.getElementById('event-date')?.value || '').trim();
+      const duration = (document.getElementById('charter-duration')?.value || '').trim();
+      const preferredCar = (document.getElementById('preferred-car')?.value || '').trim();
+      const details = (document.getElementById('event-details')?.value || '').trim() || 'None provided';
+
+      const subject = `Streetcar Charter Request — ${eventDate || 'Upcoming Event'} (${name})`;
+      latestCharterSummary = [
+        'Kenosha Streetcar Society — Private Charter Request',
+        '--------------------------------------------------',
+        `Name: ${name}`,
+        `Reply Email: ${email}`,
+        `Proposed Event Date: ${eventDate}`,
+        `Rental Duration: ${duration}`,
+        `Preferred Streetcar: ${preferredCar}`,
+        `Event Details / Notes: ${details}`
+      ].join('\n');
+
+      const mailtoHref = `mailto:kenoshastreetcarsociety@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(latestCharterSummary)}`;
+
+      const summaryEl = document.getElementById('charter-summary-text');
+      const mailtoLink = document.getElementById('charter-mailto-link');
+      const confirmBox = document.getElementById('charter-confirmation');
+      if (summaryEl) summaryEl.textContent = latestCharterSummary;
+      if (mailtoLink) mailtoLink.setAttribute('href', mailtoHref);
+      if (confirmBox) {
+        confirmBox.classList.remove('hidden');
+        confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      window.location.href = mailtoHref;
+    }
+
+    async function copyCharterSummary() {
+      const btn = document.getElementById('charter-copy-btn');
+      if (!latestCharterSummary) return;
+      try {
+        await navigator.clipboard.writeText(latestCharterSummary);
+        if (btn) {
+          btn.textContent = '✓ Copied to Clipboard!';
+          setTimeout(() => { btn.textContent = 'Copy Request Details'; }, 2500);
+        }
+      } catch (e) {
+        if (btn) btn.textContent = 'Select & Copy Text Above';
       }
     }
   </script>

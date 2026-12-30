@@ -685,29 +685,34 @@
               Discover Kenosha in motion. Our audio navigation matches your physical location: as you pass historic districts and scenic landmarks on the loop, the tour narratives activate automatically in real time. We sync history to your viewport.
             </p>
             
-            <!-- Platform integration boxes -->
+            <!-- Launch Live Tour CTA boxes -->
             <div class="space-y-4 pt-2 font-sans">
-              <h4 class="text-xs uppercase tracking-widest font-extrabold text-retroCream/40">Launch On Locative Platforms</h4>
+              <h4 class="text-xs uppercase tracking-widest font-extrabold text-retroCream/40">Free In Your Browser · No App Needed</h4>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- VoiceMap Button -->
-                <a href="https://voicemap.me" target="_blank" class="glass-card rounded-2xl p-4 border border-white/5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex items-center space-x-4">
-                  <div class="w-12 h-12 rounded-xl bg-retroOrange/10 border border-retroOrange/20 text-retroOrange flex items-center justify-center font-bold text-lg font-serif group-hover:scale-105 transition-transform">
-                    <span class="font-bold text-lg font-serif">V</span>
+                <!-- Live GPS Tour Button -->
+                <a href="experience.html#live-audio-tour" class="glass-card rounded-2xl p-4 border border-retroOrange/30 shadow-md hover:shadow-xl hover:border-retroOrange hover:-translate-y-1 transition-all duration-300 group flex items-center space-x-4">
+                  <div class="w-12 h-12 rounded-xl bg-retroOrange/15 border border-retroOrange/30 text-retroOrange flex items-center justify-center font-bold text-lg group-hover:scale-105 transition-transform flex-shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+                    </svg>
                   </div>
                   <div>
-                    <h5 class="font-bold text-sm text-white">VoiceMap</h5>
-                    <p class="text-[10px] text-retroCream/50">GPS Auto-Playback</p>
+                    <h5 class="font-bold text-sm text-white group-hover:text-retroOrange transition-colors">Start Live GPS Tour</h5>
+                    <p class="text-[10px] text-retroCream/60">9 Stops · 1.73-Mile Rail Loop</p>
                   </div>
                 </a>
                 
-                <!-- Extranomical Button -->
-                <a href="https://extranomical.com" target="_blank" class="glass-card rounded-2xl p-4 border border-white/5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex items-center space-x-4">
-                  <div class="w-12 h-12 rounded-xl bg-retroAmber/10 border border-retroAmber/25 text-retroAmber flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <span class="font-bold text-lg font-serif text-retroAmber">E</span>
+                <!-- Seatback QR & Guestbook Button -->
+                <a href="experience.html" class="glass-card rounded-2xl p-4 border border-white/10 shadow-md hover:shadow-xl hover:border-retroAmber/40 hover:-translate-y-1 transition-all duration-300 group flex items-center space-x-4">
+                  <div class="w-12 h-12 rounded-xl bg-retroAmber/10 border border-retroAmber/25 text-retroAmber flex items-center justify-center group-hover:scale-105 transition-transform flex-shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 13.5h2.25v2.25H13.5V13.5zm3.75 3.75h2.25v2.25h-2.25v-2.25zm0-3.75h2.25v2.25h-2.25V13.5zm-3.75 3.75h2.25v2.25H13.5v-2.25z"/>
+                    </svg>
                   </div>
                   <div>
-                    <h5 class="font-bold text-sm text-white">Extranomical</h5>
-                    <p class="text-[10px] text-retroCream/50">Guided Transit Map</p>
+                    <h5 class="font-bold text-sm text-white group-hover:text-retroAmber transition-colors">Experience &amp; Map</h5>
+                    <p class="text-[10px] text-retroCream/60">QR Guestbook + Live Map</p>
                   </div>
                 </a>
               </div>
@@ -719,99 +724,85 @@
             <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/5 shadow-xl space-y-6 relative overflow-hidden neon-border">
               <div class="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-retroOrange/5 filter blur-3xl pointer-events-none"></div>
               
-              <h3 class="text-display text-sm font-bold text-white mb-8 flex items-center space-x-2">
-                <span>📍 Loop Audio Triggers</span>
-                <span class="text-xs font-sans font-normal uppercase tracking-widest text-retroAmber bg-retroAmber/10 px-2.5 py-1 rounded-full border border-retroAmber/20 animate-pulse">Live Tracking</span>
+              <h3 class="text-display text-sm font-bold text-white mb-6 flex items-center justify-between gap-2">
+                <span>📍 9-Stop HarborPark Highlights</span>
+                <span class="text-xs font-sans font-normal uppercase tracking-widest text-retroAmber bg-retroAmber/10 px-2.5 py-1 rounded-full border border-retroAmber/20">Live GPS</span>
               </h3>
               
-              <!-- Stops/Landmarks Timeline -->
-              <div class="space-y-6 relative font-sans text-left">
+              <!-- Real Loop Highlights Timeline -->
+              <div class="space-y-4 relative font-sans text-left">
                 <div class="absolute left-6 top-2 bottom-2 w-0.5 bg-gradient-to-b from-retroOrange via-retroNavy-light/45 to-retroAmber pointer-events-none"></div>
                 
-                <!-- Landmark 1 -->
-                <div class="flex items-start space-x-4 relative group cursor-pointer" onclick="toggleLandmark(1)">
-                  <div id="landmark-bullet-1" class="w-12 h-12 rounded-full border-2 border-white/10 bg-retroNavy text-retroCream/40 font-bold text-sm flex items-center justify-center z-10 transition-colors duration-300 group-hover:border-retroOrange group-hover:text-retroOrange">
+                <!-- Highlight 1 -->
+                <a href="experience.html#live-audio-tour" class="flex items-start space-x-4 relative group">
+                  <div class="w-12 h-12 rounded-full border-2 border-retroOrange/50 bg-retroNavy text-retroOrange font-bold text-sm flex items-center justify-center z-10 flex-shrink-0 transition-colors duration-300 group-hover:bg-retroOrange group-hover:text-retroNavy">
                     01
                   </div>
-                  <div class="flex-1 bg-retroNavy-light/40 hover:bg-retroOrange/5 border border-white/5 rounded-2xl p-4 transition-all duration-300">
+                  <div class="flex-1 bg-retroNavy-light/40 group-hover:bg-retroOrange/10 border border-white/5 group-hover:border-retroOrange/30 rounded-2xl p-4 transition-all duration-300">
                     <div class="flex items-center justify-between">
-                      <h4 class="font-bold text-white text-md">HarborPark Redevelopment</h4>
-                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroOrange font-sans">Zone A</span>
+                      <h4 class="font-bold text-white text-sm sm:text-base group-hover:text-retroOrange transition-colors">Joseph McCarthy Transit Center</h4>
+                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroOrange">Zone A</span>
                     </div>
-                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed font-sans">
-                      Hear how a historic industrial shipping dock transformed into a stunning modern lakeside park. Includes interview snippets with municipal preservation planners.
+                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed">
+                      Board downtown where Kenosha's historic 2000 streetcar revival began, with restored 1951 PCC cars rolling along Lake Michigan.
                     </p>
-                    <!-- Audio Preview Player -->
-                    <div id="preview-1" class="hidden mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
-                      <div class="flex items-center space-x-2">
-                        <button onclick="playPreview(1, event)" class="p-2 rounded-lg bg-retroOrange text-white hover:bg-retroOrange-dark transition-colors">
-                          <svg id="preview-play-icon-1" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                          </svg>
-                        </button>
-                        <span class="text-[10px] font-mono text-retroCream/50 font-bold">Preview (1:12)</span>
-                      </div>
-                      <span id="preview-status-1" class="text-[10px] text-retroAmber italic font-medium font-sans">Ready</span>
-                    </div>
                   </div>
-                </div>
+                </a>
                 
-                <!-- Landmark 2 -->
-                <div class="flex items-start space-x-4 relative group cursor-pointer" onclick="toggleLandmark(2)">
-                  <div id="landmark-bullet-2" class="w-12 h-12 rounded-full border-2 border-white/10 bg-retroNavy text-retroCream/40 font-bold text-sm flex items-center justify-center z-10 transition-colors duration-300 group-hover:border-retroOrange group-hover:text-retroOrange">
-                    02
-                  </div>
-                  <div class="flex-1 bg-retroNavy-light/40 hover:bg-retroOrange/5 border border-white/5 rounded-2xl p-4 transition-all duration-300">
-                    <div class="flex items-center justify-between">
-                      <h4 class="font-bold text-white text-md">Lake Michigan Lighthouses</h4>
-                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroCream/40 font-sans">Zone B</span>
-                    </div>
-                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed font-sans">
-                      Listen to seafaring tales from the 1866 Southport Light and the North Pierhead Light, accompanied by wind recording overlays.
-                    </p>
-                    <!-- Audio Preview Player -->
-                    <div id="preview-2" class="hidden mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
-                      <div class="flex items-center space-x-2">
-                        <button onclick="playPreview(2, event)" class="p-2 rounded-lg bg-retroOrange text-white hover:bg-retroOrange-dark transition-colors">
-                          <svg id="preview-play-icon-2" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                          </svg>
-                        </button>
-                        <span class="text-[10px] font-mono text-retroCream/50 font-bold">Preview (0:58)</span>
-                      </div>
-                      <span id="preview-status-2" class="text-[10px] text-retroAmber italic font-medium font-sans">Ready</span>
-                    </div>
-                  </div>
-                </div>
-                
-                <!-- Landmark 3 -->
-                <div class="flex items-start space-x-4 relative group cursor-pointer" onclick="toggleLandmark(3)">
-                  <div id="landmark-bullet-3" class="w-12 h-12 rounded-full border-2 border-white/10 bg-retroNavy text-retroCream/40 font-bold text-sm flex items-center justify-center z-10 transition-colors duration-300 group-hover:border-retroOrange group-hover:text-retroOrange">
+                <!-- Highlight 2 -->
+                <a href="experience.html#live-audio-tour" class="flex items-start space-x-4 relative group">
+                  <div class="w-12 h-12 rounded-full border-2 border-white/15 bg-retroNavy text-retroCream/70 font-bold text-sm flex items-center justify-center z-10 flex-shrink-0 transition-colors duration-300 group-hover:border-retroOrange group-hover:bg-retroOrange group-hover:text-retroNavy">
                     03
                   </div>
-                  <div class="flex-1 bg-retroNavy-light/40 hover:bg-retroOrange/5 border border-white/5 rounded-2xl p-4 transition-all duration-300">
+                  <div class="flex-1 bg-retroNavy-light/40 group-hover:bg-retroOrange/10 border border-white/5 group-hover:border-retroOrange/30 rounded-2xl p-4 transition-all duration-300">
                     <div class="flex items-center justify-between">
-                      <h4 class="font-bold text-white text-md">Historic Downtown District</h4>
-                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroCream/40 font-sans">Zone C</span>
+                      <h4 class="font-bold text-white text-sm sm:text-base group-hover:text-retroOrange transition-colors">Dinosaur Discovery Museum &amp; 1934 Move</h4>
+                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroCream/50">Zone C</span>
                     </div>
-                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed font-sans">
-                      Travel back to the peak of Midwest manufacturing, Kenosha's classic retail boom, and the return of trolley tracks to downtown avenues in 2000.
+                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed">
+                      Pass the Neoclassical post office famously rolled across Civic Center Park in 1934—now home to North America's largest meat-eating dinosaur exhibit.
                     </p>
-                    <!-- Audio Preview Player -->
-                    <div id="preview-3" class="hidden mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
-                      <div class="flex items-center space-x-2">
-                        <button onclick="playPreview(3, event)" class="p-2 rounded-lg bg-retroOrange text-white hover:bg-retroOrange-dark transition-colors">
-                          <svg id="preview-play-icon-3" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                          </svg>
-                        </button>
-                        <span class="text-[10px] font-mono text-retroCream/50 font-bold">Preview (1:35)</span>
-                      </div>
-                      <span id="preview-status-3" class="text-[10px] text-retroAmber italic font-medium font-sans">Ready</span>
-                    </div>
                   </div>
-                </div>
+                </a>
                 
+                <!-- Highlight 3 -->
+                <a href="experience.html#live-audio-tour" class="flex items-start space-x-4 relative group">
+                  <div class="w-12 h-12 rounded-full border-2 border-white/15 bg-retroNavy text-retroCream/70 font-bold text-sm flex items-center justify-center z-10 flex-shrink-0 transition-colors duration-300 group-hover:border-retroOrange group-hover:bg-retroOrange group-hover:text-retroNavy">
+                    06
+                  </div>
+                  <div class="flex-1 bg-retroNavy-light/40 group-hover:bg-retroOrange/10 border border-white/5 group-hover:border-retroOrange/30 rounded-2xl p-4 transition-all duration-300">
+                    <div class="flex items-center justify-between">
+                      <h4 class="font-bold text-white text-sm sm:text-base group-hover:text-retroOrange transition-colors">Southport Light Station &amp; Lakefront</h4>
+                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroCream/50">Zone F</span>
+                    </div>
+                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed">
+                      Glide past HarborPark's transformed industrial shoreline toward the 1866 Southport Light and iconic North Pierhead Lighthouse.
+                    </p>
+                  </div>
+                </a>
+
+                <!-- Highlight 4 -->
+                <a href="experience.html#live-audio-tour" class="flex items-start space-x-4 relative group">
+                  <div class="w-12 h-12 rounded-full border-2 border-retroAmber/50 bg-retroNavy text-retroAmber font-bold text-sm flex items-center justify-center z-10 flex-shrink-0 transition-colors duration-300 group-hover:bg-retroAmber group-hover:text-retroNavy">
+                    08
+                  </div>
+                  <div class="flex-1 bg-retroNavy-light/40 group-hover:bg-retroAmber/10 border border-white/5 group-hover:border-retroAmber/35 rounded-2xl p-4 transition-all duration-300">
+                    <div class="flex items-center justify-between">
+                      <h4 class="font-bold text-white text-sm sm:text-base group-hover:text-retroAmber transition-colors">2026–2028 Kenosha Sculpture Walk</h4>
+                      <span class="text-[9px] uppercase font-bold tracking-widest text-retroAmber">Zone H</span>
+                    </div>
+                    <p class="text-xs text-retroCream/70 mt-1 font-light leading-relaxed">
+                      Spot monumental outdoor artworks along HarborPark Promenade before rounding Navy Memorial Park back to the Transit Center.
+                    </p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="pt-2 border-t border-white/5 flex items-center justify-between text-xs font-sans">
+                <span class="text-retroCream/50">9 stops · ~15-minute scenic loop</span>
+                <a href="experience.html#live-audio-tour" class="text-retroAmber hover:text-retroOrange font-bold transition-colors">
+                  Explore all 9 stops on the live map →
+                </a>
               </div>
             </div>
           </div>
@@ -1082,37 +1073,39 @@
             
             <!-- QR Card & Interactive Triggers -->
             <div class="flex flex-col sm:flex-row items-stretch gap-6 pt-2">
-              <!-- QR Code Mockup Graphic -->
-              <div class="bg-white p-4 rounded-2xl flex flex-col items-center justify-center border border-retroAmber/30 shadow-2xl max-w-[160px] mx-auto sm:mx-0 group cursor-pointer" onclick="openPinModal()">
-                <div class="w-28 h-28 flex items-center justify-center relative">
-                  <svg class="w-full h-full text-retroNavy transition-transform duration-300 group-hover:scale-95" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <rect x="5" y="5" width="22" height="22" rx="2" stroke-width="4"/>
-                    <rect x="11" y="11" width="10" height="10" fill="currentColor"/>
-                    <rect x="73" y="5" width="22" height="22" rx="2" stroke-width="4"/>
-                    <rect x="79" y="11" width="10" height="10" fill="currentColor"/>
-                    <rect x="5" y="73" width="22" height="22" rx="2" stroke-width="4"/>
-                    <rect x="11" y="79" width="10" height="10" fill="currentColor"/>
-                    <path d="M38 10h10v5H38zm15 15h12v4H53zM10 38v10h5V38zm38 20h10v10H48zm12-10h8v8h-8zm18 10h12v5H78zm0 18v8h8v-8zm10 0h5v12h-5zm-30 0h12v4H58zm-15-5h8v8h-8zm15-18h4v12h-4zm20-15h4v12h-4z" fill="currentColor"/>
-                  </svg>
-                  <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-retroNavy/90 text-retroAmber font-bold text-xs rounded-lg text-center p-1">
-                    Scan / Click
+              <!-- Live Scannable QR Code -->
+              <div class="bg-white p-3.5 rounded-2xl flex flex-col items-center justify-center border border-retroAmber/30 shadow-2xl max-w-[164px] mx-auto sm:mx-0 group cursor-pointer" onclick="openPinModal()" title="Scan with your phone camera or click to check in">
+                <div class="w-32 h-32 flex items-center justify-center relative">
+                  <img src="Assets/qr-codes/guestbook-general.svg" alt="Scan QR Code to Drop a Pin on the Kenosha Streetcar Society Guestbook" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-95">
+                  <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-retroNavy/90 text-retroAmber font-bold text-xs rounded-lg text-center p-2">
+                    Scan on Phone<br>or Click Here
                   </div>
                 </div>
-                <div class="text-[9px] uppercase tracking-widest text-retroNavy/60 font-extrabold mt-3 text-center">
-                  Seat 14 Guestbook
+                <div class="text-[9px] uppercase tracking-widest text-retroNavy/70 font-extrabold mt-2 text-center">
+                  Scan to Check In
                 </div>
               </div>
               
-              <!-- Button Controls -->
+              <!-- Button Controls & Live Stats -->
               <div class="flex-1 flex flex-col justify-center space-y-3 font-sans">
-                <button onclick="openPinModal()" class="w-full px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-white rounded-xl font-bold shadow-lg shadow-retroOrange/20 hover:shadow-xl hover:shadow-retroOrange/45 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center space-x-2">
+                <button onclick="openPinModal()" class="w-full px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-retroNavy rounded-xl font-bold shadow-lg shadow-retroOrange/20 hover:shadow-xl hover:shadow-retroOrange/45 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center space-x-2">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
                   </svg>
                   <span>Drop Your Pin Digitally</span>
                 </button>
-                <div class="text-[11px] text-retroCream/50 italic text-center sm:text-left">
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                  <div class="bg-retroNavy/60 border border-white/10 rounded-xl px-3 py-2 text-center">
+                    <div id="guestbook-rider-count" class="text-lg font-extrabold text-retroAmber leading-tight">--</div>
+                    <div class="text-[10px] uppercase tracking-widest text-retroCream/50">Riders Pinned</div>
+                  </div>
+                  <div class="bg-retroNavy/60 border border-white/10 rounded-xl px-3 py-2 text-center">
+                    <div id="guestbook-country-count" class="text-lg font-extrabold text-retroOrange leading-tight">--</div>
+                    <div class="text-[10px] uppercase tracking-widest text-retroCream/50">Countries</div>
+                  </div>
+                </div>
+                <div id="guestbook-sync-note" class="text-[11px] text-retroCream/50 italic text-center sm:text-left">
                   Pins added are rendered live in gold on the globe.
                 </div>
               </div>
@@ -1893,69 +1886,251 @@
     })();
 
     // ----------------------------------------------------
-    // DIGITAL GUESTBOOK GLOBE & AUDIO TOUR PREVIEWS
+    // LIVE DIGITAL GUESTBOOK GLOBE (Google Sheets + Open-Meteo Geocoding)
     // ----------------------------------------------------
-    let globeInstance = null;
-    let visitorPins = [
-      { lat: 42.5847, lng: -87.8212, label: 'Eleanor V. - Kenosha, WI (Home Base)' },
-      { lat: 39.1031, lng: -84.5120, label: 'Thomas G. - Cincinnati, OH' },
-      { lat: 41.8781, lng: -87.6298, label: 'Sarah M. - Chicago, IL' },
-      { lat: 37.7749, lng: -122.4194, label: 'Marcus D. - San Francisco, CA' },
-      { lat: 51.5074, lng: -0.1278, label: 'Nico S. - London, United Kingdom' },
-      { lat: 35.6762, lng: 139.6503, label: 'Kenji Y. - Tokyo, Japan' },
-      { lat: -33.8688, lng: 151.2093, label: 'Olivia R. - Sydney, Australia' },
-      { lat: 48.1351, lng: 11.5820, label: 'Hans B. - Munich, Germany' },
-      { lat: 43.6532, lng: -79.3832, label: 'Aria P. - Toronto, Canada' }
+    const GUESTBOOK_API_URL = 'https://script.google.com/macros/s/AKfycbwJnZKmxRFYHU3IfGqR7yy2k0WV87EOg8Lqs3YxV0RUKPzU5xIEcgs-LEiSXalmtSRP/exec';
+    const LOCAL_CACHE_KEY = 'kss_guestbook_pins_v1';
+
+    const FLEET_LABELS = {
+      '2185': 'PCC 2185 — Philadelphia',
+      '4606': 'PCC 4606 — Chicago',
+      '4609': 'PCC 4609 — Pittsburgh',
+      '4610': 'PCC 4610 — Toronto',
+      '4615': 'PCC 4615 — Johnstown / Kenosha',
+      '4616': 'PCC 4616 — Cincinnati',
+      '4617': 'PCC 4617 — San Francisco'
+    };
+
+    const US_STATES = {
+      al: 'alabama', ak: 'alaska', az: 'arizona', ar: 'arkansas', ca: 'california',
+      co: 'colorado', ct: 'connecticut', de: 'delaware', fl: 'florida', ga: 'georgia',
+      hi: 'hawaii', id: 'idaho', il: 'illinois', in: 'indiana', ia: 'iowa',
+      ks: 'kansas', ky: 'kentucky', la: 'louisiana', me: 'maine', md: 'maryland',
+      ma: 'massachusetts', mi: 'michigan', mn: 'minnesota', ms: 'mississippi', mo: 'missouri',
+      mt: 'montana', ne: 'nebraska', nv: 'nevada', nh: 'new hampshire', nj: 'new jersey',
+      nm: 'new mexico', ny: 'new york', nc: 'north carolina', nd: 'north dakota', oh: 'ohio',
+      ok: 'oklahoma', or: 'oregon', pa: 'pennsylvania', ri: 'rhode island', sc: 'south carolina',
+      sd: 'south dakota', tn: 'tennessee', tx: 'texas', ut: 'utah', vt: 'vermont',
+      va: 'virginia', wa: 'washington', wv: 'west virginia', wi: 'wisconsin', wy: 'wyoming',
+      dc: 'district of columbia'
+    };
+
+    const SEED_PINS = [
+      { lat: 42.5847, lng: -87.8212, name: 'Kenosha Streetcar Society', location: 'Kenosha, Wisconsin, United States', country: 'United States', car: '4615', label: 'Kenosha Streetcar Society — Kenosha, WI (Home Base)' },
+      { lat: 39.1031, lng: -84.5120, name: 'Thomas G.', location: 'Cincinnati, Ohio, United States', country: 'United States', car: '4616', label: 'Thomas G. — Cincinnati, OH' },
+      { lat: 41.8781, lng: -87.6298, name: 'Sarah M.', location: 'Chicago, Illinois, United States', country: 'United States', car: '4606', label: 'Sarah M. — Chicago, IL' },
+      { lat: 37.7749, lng: -122.4194, name: 'Marcus D.', location: 'San Francisco, California, United States', country: 'United States', car: '4617', label: 'Marcus D. — San Francisco, CA' },
+      { lat: 51.5074, lng: -0.1278, name: 'Nico S.', location: 'London, United Kingdom', country: 'United Kingdom', car: '', label: 'Nico S. — London, United Kingdom' },
+      { lat: 35.6762, lng: 139.6503, name: 'Kenji Y.', location: 'Tokyo, Japan', country: 'Japan', car: '', label: 'Kenji Y. — Tokyo, Japan' },
+      { lat: -33.8688, lng: 151.2093, name: 'Olivia R.', location: 'Sydney, Australia', country: 'Australia', car: '', label: 'Olivia R. — Sydney, Australia' },
+      { lat: 48.1351, lng: 11.5820, name: 'Hans B.', location: 'Munich, Germany', country: 'Germany', car: '', label: 'Hans B. — Munich, Germany' },
+      { lat: 43.6532, lng: -79.3832, name: 'Aria P.', location: 'Toronto, Canada', country: 'Canada', car: '4610', label: 'Aria P. — Toronto, Canada' }
     ];
 
-    const citiesCoordinates = {
-      "melbourne": { lat: -37.8136, lng: 144.9631 },
-      "melbourne, australia": { lat: -37.8136, lng: 144.9631 },
-      "paris": { lat: 48.8566, lng: 2.3522 },
-      "paris, france": { lat: 48.8566, lng: 2.3522 },
-      "berlin": { lat: 52.5200, lng: 13.4050 },
-      "berlin, germany": { lat: 52.5200, lng: 13.4050 },
-      "rome": { lat: 41.9028, lng: 12.4964 },
-      "rome, italy": { lat: 41.9028, lng: 12.4964 },
-      "london": { lat: 51.5074, lng: -0.1278 },
-      "london, united kingdom": { lat: 51.5074, lng: -0.1278 },
-      "tokyo": { lat: 35.6762, lng: 139.6503 },
-      "tokyo, japan": { lat: 35.6762, lng: 139.6503 },
-      "toronto": { lat: 43.6532, lng: -79.3832 },
-      "toronto, canada": { lat: 43.6532, lng: -79.3832 },
-      "vancouver": { lat: 49.2827, lng: -123.1207 },
-      "vancouver, canada": { lat: 49.2827, lng: -123.1207 },
-      "new york": { lat: 40.7128, lng: -74.0060 },
-      "new york city": { lat: 40.7128, lng: -74.0060 },
-      "nyc": { lat: 40.7128, lng: -74.0060 },
-      "los angeles": { lat: 34.0522, lng: -118.2437 },
-      "los angeles, usa": { lat: 34.0522, lng: -118.2437 },
-      "la": { lat: 34.0522, lng: -118.2437 },
-      "miami": { lat: 25.7617, lng: -80.1918 },
-      "boston": { lat: 42.3601, lng: -71.0589 },
-      "seattle": { lat: 47.6062, lng: -122.3321 },
-      "chicago": { lat: 41.8781, lng: -87.6298 },
-      "cincinnati": { lat: 39.1031, lng: -84.5120 },
-      "kenosha": { lat: 42.5847, lng: -87.8212 },
-      "rio de janeiro": { lat: -22.9068, lng: -43.1729 },
-      "buenos aires": { lat: -34.6037, lng: -58.3816 },
-      "cape town": { lat: -33.9249, lng: 18.4241 },
-      "cairo": { lat: 30.0444, lng: 31.2357 },
-      "mumbai": { lat: 19.0760, lng: 72.8777 },
-      "delhi": { lat: 28.6139, lng: 77.2090 },
-      "shanghai": { lat: 31.2304, lng: 121.4737 },
-      "beijing": { lat: 39.9042, lng: 116.4074 },
-      "sydney": { lat: -33.8688, lng: 151.2093 },
-      "sydney, australia": { lat: -33.8688, lng: 151.2093 },
-      "auckland": { lat: -36.8485, lng: 174.7633 }
-    };
+    let globeInstance = null;
+    let visitorPins = [];
+    let selectedPlace = null;
+    let citySearchTimer = null;
+    let citySearchAbort = null;
+
+    function formatPinLabel(pin) {
+      const carSuffix = pin.car && FLEET_LABELS[pin.car] ? ` (PCC ${pin.car})` : '';
+      return pin.label || `${pin.name} — ${pin.location}${carSuffix}`;
+    }
+
+    function updateRidershipStats() {
+      const riderEl = document.getElementById('guestbook-rider-count');
+      const countryEl = document.getElementById('guestbook-country-count');
+      if (riderEl) riderEl.textContent = visitorPins.length.toLocaleString();
+      if (countryEl) {
+        const countries = new Set(
+          visitorPins
+            .map(p => (p.country || '').trim().toLowerCase())
+            .filter(Boolean)
+        );
+        countryEl.textContent = Math.max(1, countries.size).toLocaleString();
+      }
+    }
+
+    function loadLocalCachedPins() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalCachedPins(pins) {
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(pins.slice(-500)));
+      } catch (e) {}
+    }
+
+    function renderPinsOnGlobe() {
+      updateRidershipStats();
+      if (globeInstance) {
+        globeInstance.htmlElementsData(visitorPins);
+      }
+    }
+
+    async function loadLiveGuestbookPins() {
+      const noteEl = document.getElementById('guestbook-sync-note');
+      const cached = loadLocalCachedPins();
+
+      visitorPins = cached.length ? cached : [...SEED_PINS];
+      renderPinsOnGlobe();
+
+      try {
+        const resp = await fetch(GUESTBOOK_API_URL, { method: 'GET' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        const rows = Array.isArray(data.pins) ? data.pins : [];
+        const validRows = rows
+          .filter(r => Number.isFinite(Number(r.lat)) && Number.isFinite(Number(r.lng)))
+          .map(r => ({
+            lat: Number(r.lat),
+            lng: Number(r.lng),
+            name: String(r.name || 'Guest').slice(0, 60),
+            location: String(r.location || '').slice(0, 100),
+            country: String(r.country || '').slice(0, 60),
+            car: String(r.car || '').slice(0, 10),
+            label: formatPinLabel(r)
+          }));
+
+        visitorPins = validRows.length ? validRows : [...SEED_PINS];
+        saveLocalCachedPins(visitorPins);
+        renderPinsOnGlobe();
+        if (noteEl) noteEl.textContent = 'Synced live with the Kenosha Streetcar Society Guestbook.';
+      } catch (err) {
+        console.warn('Guestbook sync fallback:', err);
+      }
+    }
+
+    async function searchCities(rawQuery) {
+      const cleaned = rawQuery.trim();
+      if (cleaned.length < 2) return [];
+
+      const parts = cleaned.split(',').map(s => s.trim()).filter(Boolean);
+      const cityQuery = parts[0];
+      const filterTerms = parts.slice(1).map(t => {
+        const low = t.toLowerCase();
+        return US_STATES[low] || low;
+      });
+
+      if (citySearchAbort) citySearchAbort.abort();
+      citySearchAbort = new AbortController();
+
+      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityQuery)}&count=10&language=en&format=json`;
+      const resp = await fetch(url, { signal: citySearchAbort.signal });
+      if (!resp.ok) return [];
+      const data = await resp.json();
+      let results = Array.isArray(data.results) ? data.results : [];
+
+      if (filterTerms.length && results.length) {
+        const filtered = results.filter(r => {
+          const hay = [r.admin1, r.admin2, r.country, r.country_code].filter(Boolean).join(' ').toLowerCase();
+          return filterTerms.every(term => hay.includes(term));
+        });
+        if (filtered.length) results = filtered;
+      }
+
+      return results.slice(0, 6).map(r => {
+        const labelParts = [r.name, r.admin1, r.country].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
+        return {
+          city: r.name,
+          region: r.admin1 || '',
+          country: r.country || '',
+          lat: Number(r.latitude),
+          lng: Number(r.longitude),
+          display: labelParts.join(', ')
+        };
+      });
+    }
+
+    function handleCityInput(value) {
+      selectedPlace = null;
+      const hint = document.getElementById('city-selected-hint');
+      const list = document.getElementById('city-suggestions');
+      const errBox = document.getElementById('pin-form-error');
+      if (hint) hint.classList.add('hidden');
+      if (errBox) errBox.classList.add('hidden');
+
+      clearTimeout(citySearchTimer);
+      if (value.trim().length < 2) {
+        if (list) {
+          list.innerHTML = '';
+          list.classList.add('hidden');
+        }
+        return;
+      }
+
+      citySearchTimer = setTimeout(async () => {
+        try {
+          const matches = await searchCities(value);
+          renderCitySuggestions(matches);
+        } catch (err) {
+          if (err && err.name !== 'AbortError') console.warn('City lookup error:', err);
+        }
+      }, 220);
+    }
+
+    function renderCitySuggestions(matches) {
+      const list = document.getElementById('city-suggestions');
+      if (!list) return;
+      list.innerHTML = '';
+
+      if (!matches.length) {
+        const empty = document.createElement('div');
+        empty.className = 'px-4 py-3 text-xs text-retroCream/50 italic';
+        empty.textContent = 'No matching cities found — try typing just your city name.';
+        list.appendChild(empty);
+        list.classList.remove('hidden');
+        return;
+      }
+
+      matches.forEach(place => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-2.5 hover:bg-retroOrange/15 transition-colors flex items-center justify-between gap-2';
+
+        const left = document.createElement('span');
+        left.className = 'text-xs text-retroCream font-medium truncate';
+        left.textContent = place.display;
+
+        const right = document.createElement('span');
+        right.className = 'text-[10px] font-mono text-retroAmber/80 flex-shrink-0';
+        right.textContent = `${place.lat.toFixed(1)}°, ${place.lng.toFixed(1)}°`;
+
+        btn.appendChild(left);
+        btn.appendChild(right);
+        btn.addEventListener('click', () => selectCity(place));
+        list.appendChild(btn);
+      });
+
+      list.classList.remove('hidden');
+    }
+
+    function selectCity(place) {
+      selectedPlace = place;
+      const input = document.getElementById('user-location');
+      const list = document.getElementById('city-suggestions');
+      const hint = document.getElementById('city-selected-hint');
+      if (input) input.value = place.display;
+      if (list) list.classList.add('hidden');
+      if (hint) {
+        hint.textContent = `✓ Pinned to ${place.display} (${place.lat.toFixed(2)}°, ${place.lng.toFixed(2)}°)`;
+        hint.classList.remove('hidden');
+      }
+    }
 
     function initGlobe() {
       const container = document.getElementById('globeViz');
       const loader = document.getElementById('globe-loader');
       if (!container) return;
       
-      // Delay initialization to let Tailwind CDN compile styles and lay out elements correctly
       setTimeout(() => {
         const width = container.clientWidth || container.parentElement.clientWidth || 500;
         const height = container.clientHeight || container.parentElement.clientHeight || 450;
@@ -1974,10 +2149,13 @@
           .htmlElement(d => {
             const el = document.createElement('div');
             el.className = 'pin-wrapper';
-            el.innerHTML = `
-              <div class="glowing-pin"></div>
-              <div class="pin-tooltip font-sans">${d.label}</div>
-            `;
+            const dot = document.createElement('div');
+            dot.className = 'glowing-pin';
+            const tip = document.createElement('div');
+            tip.className = 'pin-tooltip font-sans';
+            tip.textContent = formatPinLabel(d);
+            el.appendChild(dot);
+            el.appendChild(tip);
             return el;
           })
           .htmlElementVisibilityModifier((el, isVisible) => {
@@ -1988,7 +2166,7 @@
         globeInstance.controls().autoRotateSpeed = 0.6;
         globeInstance.controls().enableZoom = false; 
         
-        globeInstance.pointOfView({ altitude: 2.2 });
+        globeInstance.pointOfView({ lat: 42.58, lng: -87.82, altitude: 2.2 });
         
         if (loader) {
           loader.classList.add('opacity-0');
@@ -2020,59 +2198,117 @@
     // Modal Control Functions
     function openPinModal() {
       const modal = document.getElementById('pin-modal');
+      const formStep = document.getElementById('pin-modal-step-form');
+      const successStep = document.getElementById('pin-modal-step-success');
+      if (formStep) formStep.classList.remove('hidden');
+      if (successStep) successStep.classList.add('hidden');
       if (modal) modal.classList.remove('hidden');
     }
     
     function closePinModal() {
       const modal = document.getElementById('pin-modal');
       if (modal) modal.classList.add('hidden');
+      const list = document.getElementById('city-suggestions');
+      if (list) list.classList.add('hidden');
     }
     
-    function submitPin(event) {
+    async function submitPin(event) {
       event.preventDefault();
       
       const nameInput = document.getElementById('user-name');
       const locationInput = document.getElementById('user-location');
+      const carInput = document.getElementById('user-car');
+      const submitBtn = document.getElementById('pin-submit-btn');
+      const submitLabel = document.getElementById('pin-submit-label');
+      const errBox = document.getElementById('pin-form-error');
       if (!nameInput || !locationInput) return;
-      
+
       const name = nameInput.value.trim();
       const locationText = locationInput.value.trim();
-      const searchKey = locationText.toLowerCase();
-      
-      let lat, lng;
-      
-      if (citiesCoordinates[searchKey]) {
-        lat = citiesCoordinates[searchKey].lat;
-        lng = citiesCoordinates[searchKey].lng;
-      } else {
-        lat = Math.random() * 100 - 50; 
-        lng = Math.random() * 260 - 130; 
-      }
-      
-      const newPin = {
-        lat,
-        lng,
-        label: `${name} - ${locationText}`
-      };
-      
-      visitorPins.push(newPin);
-      globeInstance.controls().autoRotate = false;
-      globeInstance.htmlElementsData(visitorPins);
-      
-      closePinModal();
-      globeInstance.pointOfView({ lat, lng, altitude: 1.8 }, 2000);
-      
-      showToast(`${name} registered from ${locationText}!`);
-      
-      nameInput.value = '';
-      locationInput.value = '';
-      
-      setTimeout(() => {
-        globeInstance.pointOfView({ altitude: 2.2 }, 2000);
+      const car = carInput ? carInput.value : '';
+
+      if (errBox) errBox.classList.add('hidden');
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Finding your city...';
+
+      try {
+        let place = selectedPlace;
+        if (!place) {
+          const matches = await searchCities(locationText);
+          if (!matches.length) {
+            throw new Error('Could not find that city. Please type a city name (for example, "Kenosha, WI" or "London") and choose from the dropdown.');
+          }
+          place = matches[0];
+        }
+
+        const newPin = {
+          name,
+          location: place.display,
+          city: place.city,
+          region: place.region,
+          country: place.country,
+          lat: place.lat,
+          lng: place.lng,
+          car,
+          label: formatPinLabel({ name, location: place.display, car })
+        };
+
+        if (GUESTBOOK_API_URL) {
+          if (submitLabel) submitLabel.textContent = 'Saving pin...';
+          await fetch(GUESTBOOK_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(newPin)
+          });
+        }
+
+        visitorPins.push(newPin);
+        saveLocalCachedPins(visitorPins);
+        renderPinsOnGlobe();
+
+        if (globeInstance) {
+          globeInstance.controls().autoRotate = false;
+          globeInstance.pointOfView({ lat: newPin.lat, lng: newPin.lng, altitude: 1.75 }, 1800);
+        }
+
+        const formStep = document.getElementById('pin-modal-step-form');
+        const successStep = document.getElementById('pin-modal-step-success');
+        const successSummary = document.getElementById('pin-success-summary');
+        if (successSummary) {
+          successSummary.textContent = `${name} from ${place.display} has been added to our live global ridership map!`;
+        }
+        if (formStep && successStep) {
+          formStep.classList.add('hidden');
+          successStep.classList.remove('hidden');
+        } else {
+          closePinModal();
+        }
+
+        showToast(`${name} checked in from ${place.display}!`);
+
+        nameInput.value = '';
+        locationInput.value = '';
+        selectedPlace = null;
+        const hint = document.getElementById('city-selected-hint');
+        if (hint) hint.classList.add('hidden');
+
         setTimeout(() => {
-          globeInstance.controls().autoRotate = true;
-        }, 2000);
-      }, 6000);
+          if (globeInstance) {
+            globeInstance.pointOfView({ altitude: 2.2 }, 1800);
+            setTimeout(() => {
+              if (globeInstance) globeInstance.controls().autoRotate = true;
+            }, 1800);
+          }
+        }, 5500);
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err.message || 'Could not save your pin right now. Please try again.';
+          errBox.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Drop Pin on Global Globe';
+      }
     }
     
     function showToast(text) {
@@ -2116,110 +2352,10 @@
       }, 4500);
     }
 
-    // GPS-Triggered Audio Tour Landmark Previews
-    let activeOscillators = {};
-    
-    function toggleLandmark(id) {
-      const drawer = document.getElementById(`preview-${id}`);
-      const bullet = document.getElementById(`landmark-bullet-${id}`);
-      if (!drawer || !bullet) return;
-      
-      // Close all other drawers
-      for (let i = 1; i <= 3; i++) {
-        if (i !== id) {
-          const d = document.getElementById(`preview-${i}`);
-          const b = document.getElementById(`landmark-bullet-${i}`);
-          if (d) d.classList.add('hidden');
-          if (b) {
-            b.classList.remove('bg-retroOrange', 'text-white', 'border-retroOrange');
-            b.classList.add('border-white/10', 'text-retroCream/40');
-          }
-          stopPreviewSound(i);
-        }
-      }
-      
-      drawer.classList.toggle('hidden');
-      if (!drawer.classList.contains('hidden')) {
-        bullet.classList.add('bg-retroOrange', 'text-white', 'border-retroOrange');
-        bullet.classList.remove('border-white/10', 'text-retroCream/40');
-      } else {
-        bullet.classList.remove('bg-retroOrange', 'text-white', 'border-retroOrange');
-        bullet.classList.add('border-white/10', 'text-retroCream/40');
-        stopPreviewSound(id);
-      }
-    }
-
-    function playPreview(id, event) {
-      event.stopPropagation(); // Avoid closing drawer
-      initAudio();
-      
-      const statusLabel = document.getElementById(`preview-status-${id}`);
-      const playIcon = document.getElementById(`preview-play-icon-${id}`);
-      if (!statusLabel || !playIcon) return;
-      
-      if (activeOscillators[id]) {
-        stopPreviewSound(id);
-        statusLabel.innerText = "Paused";
-        playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
-      } else {
-        statusLabel.innerText = "Playing narrative...";
-        playIcon.innerHTML = `<rect x="6" y="6" width="12" height="12" fill="currentColor" />`;
-        
-        try {
-          if (!audioCtx) return;
-          const osc = audioCtx.createOscillator();
-          const rumbleOsc = audioCtx.createOscillator();
-          const filter = audioCtx.createBiquadFilter();
-          const gainNode = audioCtx.createGain();
-          
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(140 + (id * 20), audioCtx.currentTime);
-          
-          rumbleOsc.type = 'sine';
-          rumbleOsc.frequency.setValueAtTime(65, audioCtx.currentTime); 
-
-          filter.type = 'bandpass';
-          filter.frequency.setValueAtTime(1000, audioCtx.currentTime);
-          filter.Q.setValueAtTime(1.5, audioCtx.currentTime);
-          
-          gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
-          
-          osc.connect(filter);
-          rumbleOsc.connect(gainNode);
-          filter.connect(gainNode);
-          gainNode.connect(audioCtx.destination);
-          
-          osc.start();
-          rumbleOsc.start();
-          
-          activeOscillators[id] = { osc, rumbleOsc, gainNode };
-        } catch (e) {
-          console.warn('Audio synthesis failed:', e);
-        }
-        
-        setTimeout(() => {
-          if (activeOscillators[id]) {
-            stopPreviewSound(id);
-            statusLabel.innerText = "Preview Completed";
-            playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
-          }
-        }, 5000);
-      }
-    }
-    
-    function stopPreviewSound(id) {
-      if (activeOscillators[id]) {
-        try {
-          activeOscillators[id].osc.stop();
-          activeOscillators[id].rumbleOsc.stop();
-        } catch(e) {}
-        delete activeOscillators[id];
-      }
-    }
-
-    // Call initGlobe inside DOMContentLoaded
+    // Call initGlobe & load live Google Sheets pins on load
     window.addEventListener('DOMContentLoaded', () => {
       initGlobe();
+      loadLiveGuestbookPins();
     });
   </script>
 
@@ -2229,14 +2365,14 @@
     <div class="absolute inset-0 bg-retroNavy/85 backdrop-blur-md" onclick="closePinModal()"></div>
     
     <!-- Modal content container -->
-    <div class="glass-card text-retroCream rounded-3xl p-8 border border-retroOrange/30 shadow-2xl relative max-w-md w-full mx-6 z-10 animate-float neon-border" style="animation-duration: 10s">
-      <button onclick="closePinModal()" class="absolute right-6 top-6 text-retroCream/50 hover:text-white transition-colors">
+    <div class="glass-card text-retroCream rounded-3xl p-7 sm:p-8 border border-retroOrange/30 shadow-2xl relative max-w-md w-full mx-4 sm:mx-6 z-10 neon-border max-h-[90vh] overflow-y-auto">
+      <button onclick="closePinModal()" class="absolute right-6 top-6 text-retroCream/50 hover:text-white transition-colors" aria-label="Close check-in dialog">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
         </svg>
       </button>
       
-      <div class="space-y-4">
+      <div id="pin-modal-step-form" class="space-y-4">
         <div class="w-12 h-12 rounded-full bg-retroOrange/10 flex items-center justify-center text-retroOrange">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -2244,45 +2380,79 @@
           </svg>
         </div>
         
-        <h3 class="text-display text-2xl font-bold text-white">
-          Register Your <span class="text-retroAmber italic">Journey</span>
+        <h3 class="text-display text-2xl font-bold text-white text-left">
+          Welcome Aboard! <span class="text-retroAmber italic">Drop Your Pin</span>
         </h3>
         
-        <p class="text-xs text-retroCream/60 leading-relaxed font-light font-sans text-left">
-          Let us know where you are visiting from. Submitting the form will immediately drop a custom glowing gold pin at your location on the ridership globe.
+        <p class="text-xs text-retroCream/65 leading-relaxed font-light font-sans text-left">
+          Add your hometown to our live ridership globe — your pin saves permanently and you can jump straight into the free GPS Audio Tour right after.
         </p>
         
-        <form id="pin-form" onsubmit="submitPin(event)" class="space-y-4 pt-2 font-sans text-left">
+        <form id="pin-form" onsubmit="submitPin(event)" class="space-y-4 pt-1 font-sans text-left">
           <div>
-            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-name">Your Name</label>
-            <input required id="user-name" placeholder="e.g. Eleanor Vance" class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors" type="text">
+            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-name">Your Name (or First Name)</label>
+            <input required maxlength="60" id="user-name" placeholder="e.g. Eleanor V." class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors" type="text" autocomplete="given-name">
           </div>
           
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-location">Origin City & Country</label>
-            <input required id="user-location" placeholder="e.g. Melbourne, Australia" class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors" type="text" list="popular-cities">
-            <!-- Autocomplete datalist helper -->
-            <datalist id="popular-cities">
-              <option value="Melbourne, Australia"></option>
-              <option value="London, United Kingdom"></option>
-              <option value="Paris, France"></option>
-              <option value="Tokyo, Japan"></option>
-              <option value="San Francisco, USA"></option>
-              <option value="Cincinnati, USA"></option>
-              <option value="Chicago, USA"></option>
-              <option value="Munich, Germany"></option>
-              <option value="Toronto, Canada"></option>
-              <option value="Sydney, Australia"></option>
-            </datalist>
+          <div class="relative">
+            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-location">Hometown (City, State / Country)</label>
+            <input required maxlength="100" id="user-location" placeholder="Start typing any city (e.g. Racine, WI)" class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors" type="text" autocomplete="off" oninput="handleCityInput(this.value)">
+            <div id="city-suggestions" class="hidden absolute left-0 right-0 mt-1.5 bg-[#0a1d16] border border-retroOrange/30 rounded-xl shadow-2xl overflow-hidden z-30 max-h-52 overflow-y-auto divide-y divide-white/5"></div>
+            <p id="city-selected-hint" class="hidden text-[11px] text-retroOrange mt-1.5 font-medium"></p>
           </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-extrabold text-retroCream/80 mb-1" for="user-car">Streetcar You Rode <span class="text-retroCream/40 font-normal normal-case">(optional)</span></label>
+            <select id="user-car" class="w-full px-4 py-3 bg-retroNavy border border-white/10 rounded-xl text-sm text-retroCream focus:outline-none focus:border-retroOrange transition-colors">
+              <option value="">Not sure / General visit</option>
+              <option value="2185">PCC 2185 — Philadelphia (SEPTA)</option>
+              <option value="4606">PCC 4606 — Chicago (Green Hornet)</option>
+              <option value="4609">PCC 4609 — Pittsburgh</option>
+              <option value="4610">PCC 4610 — Toronto (TTC)</option>
+              <option value="4615">PCC 4615 — Johnstown / Kenosha</option>
+              <option value="4616">PCC 4616 — Cincinnati (Ohio Queen)</option>
+              <option value="4617">PCC 4617 — San Francisco (Muni)</option>
+            </select>
+          </div>
+
+          <p id="pin-form-error" class="hidden text-xs text-red-400 bg-red-950/50 border border-red-400/30 rounded-xl px-3.5 py-2.5"></p>
           
-          <button type="submit" class="w-full mt-4 px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-white rounded-xl font-bold transition-all shadow-md hover:shadow-xl flex items-center justify-center space-x-2">
-            <span>Drop Pin & Navigate Globe</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button id="pin-submit-btn" type="submit" class="w-full mt-2 px-6 py-3.5 bg-retroOrange hover:bg-retroOrange-dark text-retroNavy rounded-xl font-bold transition-all shadow-md hover:shadow-xl flex items-center justify-center space-x-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="pin-submit-label">Drop Pin on Global Globe</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
             </svg>
           </button>
+
+          <a href="experience.html#live-audio-tour" class="block w-full pt-1 text-center text-xs text-retroAmber/90 hover:text-retroAmber underline underline-offset-4 transition-colors">
+            Already checked in? Jump straight to the Free GPS Audio Tour →
+          </a>
         </form>
+      </div>
+
+      <!-- Step 2: Post-Check-In Handoff to Live GPS Audio Tour -->
+      <div id="pin-modal-step-success" class="hidden space-y-5 text-center py-2 font-sans">
+        <div class="w-16 h-16 mx-auto rounded-full bg-retroAmber/15 border border-retroAmber/40 flex items-center justify-center text-3xl shadow-lg">
+          🎉
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-display text-2xl font-bold text-white">You're on the <span class="text-retroAmber italic">Globe!</span></h3>
+          <p id="pin-success-summary" class="text-xs text-retroCream/75 leading-relaxed"></p>
+        </div>
+        <div class="bg-retroNavy/70 border border-retroOrange/25 rounded-2xl p-4 text-left space-y-1.5">
+          <div class="text-[11px] uppercase tracking-widest font-bold text-retroOrange">Next Stop: Free Audio Tour</div>
+          <p class="text-xs text-retroCream/75 leading-relaxed">
+            Turn your phone into a live GPS streetcar guide — 9 landmarks along the 1.73-mile HarborPark loop right in your browser!
+          </p>
+        </div>
+        <div class="space-y-2.5 pt-1">
+          <a href="experience.html#live-audio-tour" class="w-full px-6 py-4 bg-retroAmber hover:bg-retroAmber-dark text-retroNavy rounded-xl font-bold text-sm shadow-lg shadow-retroAmber/25 transition-all flex items-center justify-center space-x-2">
+            <span>🎧 Start Live GPS Audio Tour</span>
+          </a>
+          <button type="button" onclick="closePinModal()" class="w-full px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-retroCream/80 font-semibold transition-colors">
+            Stay Here &amp; Watch My Pin on the Globe
+          </button>
+        </div>
       </div>
     </div>
   </div>

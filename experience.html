@@ -659,10 +659,10 @@
           <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-4"></div>
         </div>
 
-        <!-- Custom Audio Player Cards -->
+        <!-- Fleet Audio Profiles (Ready for Studio Recordings) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
           
-          <!-- Player Card 1: PCC Car 4606 -->
+          <!-- Profile Card 1: PCC Car 4606 -->
           <div class="glass-card rounded-3xl p-8 border border-white/5 shadow-2xl flex flex-col justify-between relative group hover:border-retroOrange/30 transition-all duration-300 neon-border" data-aos="fade-right">
             <div class="absolute right-6 top-6 w-20 h-20 bg-retroOrange/5 rounded-full filter blur-xl"></div>
             
@@ -671,7 +671,7 @@
               <div class="flex justify-between items-start">
                 <div>
                   <div class="inline-block px-3 py-1 bg-retroOrange/10 border border-retroOrange/20 text-retroOrange text-[10px] uppercase tracking-widest font-bold rounded-full mb-2">
-                    Car 4606 Specifications
+                    Car 4606 Audio Profile
                   </div>
                   <h3 class="text-display text-2xl font-bold text-white leading-tight">
                     Chicago Surface Lines
@@ -680,10 +680,9 @@
                     "The Green Hornet"
                   </p>
                 </div>
-                <!-- Vinyl Disc graphic rotating on hover or playing -->
+                <!-- Vinyl Disc graphic -->
                 <div class="w-16 h-16 rounded-full bg-zinc-900 border-2 border-zinc-700 flex items-center justify-center relative shadow-inner overflow-hidden flex-shrink-0">
-                  <div id="vinyl-disc-1" class="absolute inset-1 rounded-full border border-zinc-800 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-700 via-zinc-900 to-black flex items-center justify-center">
-                    <!-- Retro Vinyl Grooves -->
+                  <div class="absolute inset-1 rounded-full border border-zinc-800 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-700 via-zinc-900 to-black flex items-center justify-center">
                     <div class="w-10 h-10 rounded-full border border-zinc-700/50 flex items-center justify-center">
                       <div class="w-6 h-6 rounded-full bg-retroAmber text-retroNavy flex items-center justify-center font-bold text-[8px] tracking-tighter">
                         4606
@@ -694,72 +693,26 @@
               </div>
 
               <p class="text-retroCream/80 text-sm font-light leading-relaxed">
-                Detailing the historic PCC manufacturing lines of Chicago Surface Lines. This audio track guides you through its design pedigree complete with mid-century jazz soundtracks and archival sound effects of 1950s Chicago transit routes.
+                Built in 1951 for the Toronto Transit Commission and painted in the iconic 1940s Chicago Surface Lines "Green Hornet" livery. Our volunteer historians are preparing a studio-recorded oral history covering Car 4606's restoration and Midwest streetcar heritage.
               </p>
               
-              <!-- Custom Audio Controller -->
-              <div class="bg-black/40 border border-white/5 rounded-2xl p-5 space-y-4 font-sans">
-                
-                <!-- Time details & Track labels -->
-                <div class="flex justify-between items-center text-xs">
-                  <div>
-                    <h5 id="track-name-1" class="font-bold text-white">Chicago "Green Hornet" History Tour</h5>
-                    <p class="text-[10px] text-retroCream/50">Vintage Swing & Soundscapes</p>
+              <!-- Status Bar -->
+              <div class="bg-black/40 border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 font-sans">
+                <div>
+                  <div class="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest font-bold text-retroAmber">
+                    <span class="w-2 h-2 rounded-full bg-retroAmber"></span>
+                    <span>Studio Narration In Production</span>
                   </div>
-                  <span id="time-display-1" class="font-mono text-retroAmber text-[11px]">0:00 / 0:00</span>
+                  <p class="text-xs text-retroCream/60 mt-1">Archival volunteer recording coming soon.</p>
                 </div>
-                
-                <!-- Custom timeline slider range -->
-                <div class="flex items-center space-x-2">
-                  <input type="range" id="timeline-1" value="0" max="100" class="audio-timeline flex-grow" oninput="seekAudio(1)">
-                </div>
-
-                <!-- Custom Player Controls -->
-                <div class="flex items-center justify-between">
-                  <!-- Sound bars visualizer element -->
-                  <div id="visualizer-1" class="flex items-end space-x-1 w-16 h-6 opacity-40 transition-opacity">
-                    <div class="w-1 bg-retroOrange"></div>
-                    <div class="w-1 bg-retroOrange"></div>
-                    <div class="w-1 bg-retroOrange"></div>
-                    <div class="w-1 bg-retroOrange"></div>
-                  </div>
-                  
-                  <!-- Main Controls -->
-                  <div class="flex items-center space-x-6">
-                    <button onclick="rewindAudio(1)" class="text-retroCream/60 hover:text-retroAmber transition-colors" title="Rewind 10s">
-                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                        <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/>
-                      </svg>
-                    </button>
-                    <!-- Play button -->
-                    <button onclick="toggleAudio(1)" id="play-btn-1" class="w-12 h-12 rounded-full bg-retroOrange hover:bg-retroOrange-dark text-white flex items-center justify-center shadow-lg shadow-retroOrange/20 hover:shadow-retroOrange/45 hover:scale-105 active:scale-95 transition-all" title="Play Track">
-                      <svg id="play-icon-1" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                      </svg>
-                    </button>
-                    <button onclick="forwardAudio(1)" class="text-retroCream/60 hover:text-retroAmber transition-colors" title="Forward 10s">
-                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                        <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/>
-                      </svg>
-                    </button>
-                  </div>
-
-                  <!-- Volume details -->
-                  <div class="flex items-center space-x-2 w-20">
-                    <svg class="w-4 h-4 text-retroCream/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-                    </svg>
-                    <input type="range" id="volume-1" value="80" max="100" class="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-retroOrange" oninput="setVolume(1)">
-                  </div>
-                </div>
+                <a href="fleet.html" class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-retroOrange/15 hover:bg-retroOrange/25 border border-retroOrange/35 text-retroOrange text-xs font-bold transition-colors flex-shrink-0">
+                  Car 4606 History →
+                </a>
               </div>
             </div>
-            
-            <!-- Hidden Audio Element -->
-            <audio id="audio-file-1" preload="metadata" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
           </div>
 
-          <!-- Player Card 2: PCC Car 4616 -->
+          <!-- Profile Card 2: PCC Car 4616 -->
           <div class="glass-card rounded-3xl p-8 border border-white/5 shadow-2xl flex flex-col justify-between relative group hover:border-retroOrange/30 transition-all duration-300 neon-border" data-aos="fade-left" data-aos-delay="150">
             <div class="absolute right-6 top-6 w-20 h-20 bg-retroAmber/5 rounded-full filter blur-xl"></div>
             
@@ -768,7 +721,7 @@
               <div class="flex justify-between items-start">
                 <div>
                   <div class="inline-block px-3 py-1 bg-retroOrange/10 border border-retroOrange/20 text-retroOrange text-[10px] uppercase tracking-widest font-bold rounded-full mb-2">
-                    Car 4616 Specifications
+                    Car 4616 Audio Profile
                   </div>
                   <h3 class="text-display text-2xl font-bold text-white leading-tight">
                     Cincinnati Street Railway
@@ -777,10 +730,9 @@
                     "Ohio Queen"
                   </p>
                 </div>
-                <!-- Vinyl Disc graphic rotating on hover or playing -->
+                <!-- Vinyl Disc graphic -->
                 <div class="w-16 h-16 rounded-full bg-zinc-900 border-2 border-zinc-700 flex items-center justify-center relative shadow-inner overflow-hidden flex-shrink-0">
-                  <div id="vinyl-disc-2" class="absolute inset-1 rounded-full border border-zinc-800 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-700 via-zinc-900 to-black flex items-center justify-center">
-                    <!-- Retro Vinyl Grooves -->
+                  <div class="absolute inset-1 rounded-full border border-zinc-800 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-700 via-zinc-900 to-black flex items-center justify-center">
                     <div class="w-10 h-10 rounded-full border border-zinc-700/50 flex items-center justify-center">
                       <div class="w-6 h-6 rounded-full bg-retroAmber text-retroNavy flex items-center justify-center font-bold text-[8px] tracking-tighter">
                         4616
@@ -791,71 +743,43 @@
               </div>
 
               <p class="text-retroCream/80 text-sm font-light leading-relaxed">
-                Exploring the legendary Ohio transit system. Built in 1947 by the St. Louis Car Company, this PCC represents Cincinnati's golden streetcar era. Listen to organ jazz backgrounds, bell ding soundscapes, and engineering profiles.
+                Honoring the legendary Cincinnati Street Railway in crisp cream and yellow trim. Our volunteer audio archive is recording dedicated stories on Car 4616's 1951 engineering, Ohio transit pedigree, and journey to Kenosha's lakefront.
               </p>
               
-              <!-- Custom Audio Controller -->
-              <div class="bg-black/40 border border-white/5 rounded-2xl p-5 space-y-4 font-sans">
-                
-                <!-- Time details & Track labels -->
-                <div class="flex justify-between items-center text-xs">
-                  <div>
-                    <h5 id="track-name-2" class="font-bold text-white">Cincinnati Streetway History Tour</h5>
-                    <p class="text-[10px] text-retroCream/50">Ohio Classic Organ Jazz & Engineering</p>
+              <!-- Status Bar -->
+              <div class="bg-black/40 border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 font-sans">
+                <div>
+                  <div class="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest font-bold text-retroAmber">
+                    <span class="w-2 h-2 rounded-full bg-retroAmber"></span>
+                    <span>Studio Narration In Production</span>
                   </div>
-                  <span id="time-display-2" class="font-mono text-retroAmber text-[11px]">0:00 / 0:00</span>
+                  <p class="text-xs text-retroCream/60 mt-1">Archival volunteer recording coming soon.</p>
                 </div>
-                
-                <!-- Custom timeline slider range -->
-                <div class="flex items-center space-x-2">
-                  <input type="range" id="timeline-2" value="0" max="100" class="audio-timeline flex-grow" oninput="seekAudio(2)">
-                </div>
-
-                <!-- Custom Player Controls -->
-                <div class="flex items-center justify-between">
-                  <!-- Sound bars visualizer element -->
-                  <div id="visualizer-2" class="flex items-end space-x-1 w-16 h-6 opacity-40 transition-opacity">
-                    <div class="w-1 bg-retroAmber"></div>
-                    <div class="w-1 bg-retroAmber"></div>
-                    <div class="w-1 bg-retroAmber"></div>
-                    <div class="w-1 bg-retroAmber"></div>
-                  </div>
-                  
-                  <!-- Main Controls -->
-                  <div class="flex items-center space-x-6">
-                    <button onclick="rewindAudio(2)" class="text-retroCream/60 hover:text-retroAmber transition-colors" title="Rewind 10s">
-                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                        <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/>
-                      </svg>
-                    </button>
-                    <!-- Play button -->
-                    <button onclick="toggleAudio(2)" id="play-btn-2" class="w-12 h-12 rounded-full bg-retroAmber hover:bg-retroAmber-dark text-retroNavy flex items-center justify-center shadow-lg shadow-retroAmber/20 hover:shadow-retroAmber/45 hover:scale-105 active:scale-95 transition-all" title="Play Track">
-                      <svg id="play-icon-2" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                      </svg>
-                    </button>
-                    <button onclick="forwardAudio(2)" class="text-retroCream/60 hover:text-retroAmber transition-colors" title="Forward 10s">
-                      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                        <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/>
-                      </svg>
-                    </button>
-                  </div>
-
-                  <!-- Volume details -->
-                  <div class="flex items-center space-x-2 w-20">
-                    <svg class="w-4 h-4 text-retroCream/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-                    </svg>
-                    <input type="range" id="volume-2" value="80" max="100" class="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-retroAmber" oninput="setVolume(2)">
-                  </div>
-                </div>
+                <a href="fleet.html" class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-retroAmber/15 hover:bg-retroAmber/25 border border-retroAmber/35 text-retroAmber text-xs font-bold transition-colors flex-shrink-0">
+                  Car 4616 History →
+                </a>
               </div>
             </div>
-            
-            <!-- Hidden Audio Element -->
-            <audio id="audio-file-2" preload="metadata" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
           </div>
 
+        </div>
+
+        <!-- Authentic PCC Trolley Bell Sound Showcase -->
+        <div class="mt-10 glass-card rounded-3xl p-6 sm:p-8 border border-retroAmber/25 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 font-sans" data-aos="fade-up">
+          <div class="flex items-center space-x-4 text-center md:text-left">
+            <div class="w-14 h-14 rounded-2xl bg-retroAmber/15 border border-retroAmber/35 text-retroAmber flex items-center justify-center text-2xl flex-shrink-0">
+              🔔
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-widest font-extrabold text-retroOrange">Authentic Field Recording</span>
+              <h4 class="text-display text-xl font-bold text-white">Hear the Real PCC Foot-Gong Bell</h4>
+              <p class="text-xs text-retroCream/70 font-light mt-0.5">Recorded directly from Kenosha's historic electric streetcars.</p>
+            </div>
+          </div>
+          <button type="button" onclick="ringTrolleyBell()" class="px-6 py-3.5 rounded-xl bg-retroAmber hover:bg-retroAmber-dark text-retroNavy font-bold text-sm shadow-lg shadow-retroAmber/20 hover:-translate-y-0.5 transition-all flex items-center space-x-2 flex-shrink-0">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span>Ring Authentic Trolley Bell</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1875,147 +1799,7 @@
       }
     }
 
-    // 3. Section C: Onboard Custom Audio Players
-    const audioPlayers = {};
-
-    function setupPlayers() {
-      [1, 2].forEach(id => {
-        const audio = document.getElementById(`audio-file-${id}`);
-        const timeline = document.getElementById(`timeline-${id}`);
-        const timeDisplay = document.getElementById(`time-display-${id}`);
-        
-        audioPlayers[id] = {
-          audio,
-          timeline,
-          timeDisplay,
-          isPlaying: false
-        };
-
-        // Metadata load updates total time duration
-        audio.addEventListener('loadedmetadata', () => {
-          updateTimeLabel(id);
-        });
-
-        // Time updates as play moves forward
-        audio.addEventListener('timeupdate', () => {
-          if (!audioPlayers[id].isSeeking) {
-            const progress = (audio.currentTime / audio.duration) * 100;
-            timeline.value = progress || 0;
-            updateTimeLabel(id);
-          }
-        });
-
-        // Track ended resets player
-        audio.addEventListener('ended', () => {
-          resetPlayerUI(id);
-        });
-      });
-    }
-
-    function toggleAudio(id) {
-      const player = audioPlayers[id];
-      const otherId = id === 1 ? 2 : 1;
-      
-      // Stop the other player if it is currently playing (single track focus)
-      if (audioPlayers[otherId].isPlaying) {
-        toggleAudio(otherId);
-      }
-
-      const playIcon = document.getElementById(`play-icon-${id}`);
-      const vinylDisc = document.getElementById(`vinyl-disc-${id}`);
-      const visualizer = document.getElementById(`visualizer-${id}`);
-
-      if (player.isPlaying) {
-        // Pause track
-        player.audio.pause();
-        player.isPlaying = false;
-        playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
-        vinylDisc.classList.remove('vinyl-active');
-        visualizer.classList.remove('opacity-100');
-        visualizer.classList.add('opacity-40');
-        // Toggle bouncing visualizer classes on bars
-        Array.from(visualizer.children).forEach(bar => {
-          bar.classList.remove('animate-bounce-bar-1', 'animate-bounce-bar-2', 'animate-bounce-bar-3', 'animate-bounce-bar-4');
-        });
-      } else {
-        // Play track
-        initAudio(); // Resume audio contexts if needed
-        player.audio.play();
-        player.isPlaying = true;
-        playIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
-        vinylDisc.classList.add('vinyl-active');
-        visualizer.classList.remove('opacity-40');
-        visualizer.classList.add('opacity-100');
-        // Add bouncing visualizer classes to children bars
-        const bars = Array.from(visualizer.children);
-        bars[0].classList.add('animate-bounce-bar-1');
-        bars[1].classList.add('animate-bounce-bar-2');
-        bars[2].classList.add('animate-bounce-bar-3');
-        bars[3].classList.add('animate-bounce-bar-4');
-      }
-    }
-
-    function resetPlayerUI(id) {
-      const player = audioPlayers[id];
-      player.isPlaying = false;
-      const playIcon = document.getElementById(`play-icon-${id}`);
-      const vinylDisc = document.getElementById(`vinyl-disc-${id}`);
-      const visualizer = document.getElementById(`visualizer-${id}`);
-      
-      playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
-      vinylDisc.classList.remove('vinyl-active');
-      visualizer.classList.remove('opacity-100');
-      visualizer.classList.add('opacity-40');
-      Array.from(visualizer.children).forEach(bar => {
-        bar.classList.remove('animate-bounce-bar-1', 'animate-bounce-bar-2', 'animate-bounce-bar-3', 'animate-bounce-bar-4');
-      });
-      player.timeline.value = 0;
-      updateTimeLabel(id);
-    }
-
-    function updateTimeLabel(id) {
-      const player = audioPlayers[id];
-      const current = formatTime(player.audio.currentTime);
-      const total = formatTime(player.audio.duration || 0);
-      player.timeDisplay.innerText = `${current} / ${total}`;
-    }
-
-    function formatTime(secs) {
-      const mins = Math.floor(secs / 60);
-      const remainingSecs = Math.floor(secs % 60);
-      return `${mins}:${remainingSecs < 10 ? '0' : ''}${remainingSecs}`;
-    }
-
-    // Seek track timeline position
-    function seekAudio(id) {
-      const player = audioPlayers[id];
-      player.isSeeking = true;
-      const pct = player.timeline.value;
-      player.audio.currentTime = (pct / 100) * player.audio.duration;
-      updateTimeLabel(id);
-      player.isSeeking = false;
-    }
-
-    // Set volume level
-    function setVolume(id) {
-      const audio = audioPlayers[id].audio;
-      const volSlider = document.getElementById(`volume-${id}`);
-      audio.volume = volSlider.value / 100;
-    }
-
-    // Skip backward 10s
-    function rewindAudio(id) {
-      const audio = audioPlayers[id].audio;
-      audio.currentTime = Math.max(0, audio.currentTime - 10);
-    }
-
-    // Skip forward 10s
-    function forwardAudio(id) {
-      const audio = audioPlayers[id].audio;
-      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
-    }
-
-    // 4. Section A: Live Global Ridership Guestbook (Google Sheets + Open-Meteo Geocoding)
+    // 3. Section A: Live Global Ridership Guestbook (Google Sheets + Open-Meteo Geocoding)
     const GUESTBOOK_API_URL = 'https://script.google.com/macros/s/AKfycbwJnZKmxRFYHU3IfGqR7yy2k0WV87EOg8Lqs3YxV0RUKPzU5xIEcgs-LEiSXalmtSRP/exec';
     const LOCAL_CACHE_KEY = 'kss_guestbook_pins_v1';
 
@@ -2577,7 +2361,6 @@
       initGlobe();
       loadLiveGuestbookPins();
       initGpsRouteTour();
-      setupPlayers();
       handleCheckinUrlParams();
     });
   </script>
