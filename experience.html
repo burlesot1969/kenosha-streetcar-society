@@ -590,7 +590,7 @@
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
                   <span id="tour-np-badge" class="text-[10px] uppercase tracking-widest font-bold text-retroAmber">Active Stop</span>
-                  <span id="tour-np-engine" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-retroCream/70 font-mono">Read-Along Script · MP3 Coming Soon</span>
+                  <span id="tour-np-engine" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-retroCream/70 font-mono">Landmark Story · Read-Along</span>
                 </div>
                 <h4 id="tour-np-title" class="font-bold text-white text-sm sm:text-base mt-1">—</h4>
                 <p id="tour-np-caption" class="text-xs sm:text-sm text-retroCream/85 font-light mt-1.5 leading-relaxed"></p>
@@ -693,17 +693,14 @@
               </div>
 
               <p class="text-retroCream/80 text-sm font-light leading-relaxed">
-                Built in 1951 for the Toronto Transit Commission and painted in the iconic 1940s Chicago Surface Lines "Green Hornet" livery. Our volunteer historians are preparing a studio-recorded oral history covering Car 4606's restoration and Midwest streetcar heritage.
+                Built in 1951 for the Toronto Transit Commission and painted in the iconic 1940s Chicago Surface Lines "Green Hornet" livery — green, cream, and orange-red trim honoring Kenosha's neighbor to the south.
               </p>
               
-              <!-- Status Bar -->
-              <div class="bg-black/40 border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 font-sans">
-                <div>
-                  <div class="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest font-bold text-retroAmber">
-                    <span class="w-2 h-2 rounded-full bg-retroAmber"></span>
-                    <span>Studio Narration In Production</span>
-                  </div>
-                  <p class="text-xs text-retroCream/60 mt-1">Archival volunteer recording coming soon.</p>
+              <!-- Profile Footer -->
+              <div class="bg-black/40 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 font-sans">
+                <div class="text-xs text-retroCream/75">
+                  <span class="font-bold text-white block">1951 CCF / St. Louis Car Co.</span>
+                  <span class="text-retroCream/55">Acquired by Kenosha in 1995</span>
                 </div>
                 <a href="fleet.html" class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-retroOrange/15 hover:bg-retroOrange/25 border border-retroOrange/35 text-retroOrange text-xs font-bold transition-colors flex-shrink-0">
                   Car 4606 History →
@@ -743,17 +740,14 @@
               </div>
 
               <p class="text-retroCream/80 text-sm font-light leading-relaxed">
-                Honoring the legendary Cincinnati Street Railway in crisp cream and yellow trim. Our volunteer audio archive is recording dedicated stories on Car 4616's 1951 engineering, Ohio transit pedigree, and journey to Kenosha's lakefront.
+                Honoring the legendary Cincinnati Street Railway in sunny golden yellow with crisp forest-green stripes — a bright tribute to Ohio's golden streetcar era gliding along Lake Michigan.
               </p>
               
-              <!-- Status Bar -->
-              <div class="bg-black/40 border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 font-sans">
-                <div>
-                  <div class="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest font-bold text-retroAmber">
-                    <span class="w-2 h-2 rounded-full bg-retroAmber"></span>
-                    <span>Studio Narration In Production</span>
-                  </div>
-                  <p class="text-xs text-retroCream/60 mt-1">Archival volunteer recording coming soon.</p>
+              <!-- Profile Footer -->
+              <div class="bg-black/40 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 font-sans">
+                <div class="text-xs text-retroCream/75">
+                  <span class="font-bold text-white block">1951 CCF / St. Louis Car Co.</span>
+                  <span class="text-retroCream/55">Acquired by Kenosha in 1995</span>
                 </div>
                 <a href="fleet.html" class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-retroAmber/15 hover:bg-retroAmber/25 border border-retroAmber/35 text-retroAmber text-xs font-bold transition-colors flex-shrink-0">
                   Car 4616 History →
@@ -1548,7 +1542,7 @@
       const engineEl = document.getElementById('tour-np-engine');
       const npBadge = document.getElementById('tour-np-badge');
       if (ppBtn) ppBtn.classList.add('hidden');
-      if (engineEl) engineEl.textContent = 'Read-Along Script · Studio MP3 Coming Soon';
+      if (engineEl) engineEl.textContent = 'Landmark Story · Read-Along';
       if (npBadge) npBadge.textContent = `Zone Triggered · ${stop.zone}`;
       updateStopVisualStates();
     }
