@@ -211,23 +211,15 @@
             Conceived at the dawn of the Great Depression by a coalition of North American transit executives and engineers, the Presidents&rsquo; Conference Committee (PCC) streetcar was designed from the rails up to answer the rapid rise of the private automobile. Combining scientific acoustic research, automotive-inspired propulsion, and sleek Art Deco streamlining into a single standardized design, the PCC transformed electric street railways across North America and Europe—and remains the living mechanical heart of Kenosha&rsquo;s lakefront line nearly a century later.
           </p>
 
-          <!--
-            LOCAL IMAGE PLACEHOLDER — HERO EXHIBIT PHOTO
-            Replace this placeholder block with a photo from Assets/ when ready.
-            Example:
-            <img src="Assets/fleet-photos/pcc-4609-pittsburgh.jpg"
-                 alt="Streamlined mid-century PCC electric streetcar in classic livery"
-                 class="w-full h-full object-cover">
-          -->
           <figure class="pt-4">
-            <div class="rounded-2xl aspect-[16/8] bg-retroNavy-dark/80 border border-dashed border-retroOrange/35 flex flex-col items-center justify-center text-center p-8 space-y-2">
-              <span class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Exhibit Plate 01 • Hero Photograph Placeholder</span>
-              <p class="text-base text-retroCream/80 max-w-lg">
-                Drop a wide archival or fleet PCC photograph from <code class="text-retroOrange font-mono text-sm">Assets/</code> here (recommended 16:9 horizontal framing).
-              </p>
+            <div onclick="openExhibitLightbox('Assets/pcc-history/pcc-3007-historic.webp', 'Historic Los Angeles Railway PCC #3007 in Classic Revenue Service')" class="rounded-2xl overflow-hidden bg-retroNavy-dark border border-white/15 shadow-2xl cursor-zoom-in relative group">
+              <img src="Assets/pcc-history/pcc-3007-historic.webp"
+                   alt="Vintage black-and-white photograph of streamlined PCC streetcar #3007 in classic city service"
+                   class="w-full h-auto max-h-[520px] object-cover block group-hover:scale-[1.01] transition-transform duration-500">
+              <span class="absolute right-3 bottom-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[11px] font-sans font-semibold text-white/90">Click to zoom</span>
             </div>
             <figcaption class="mt-3 text-sm text-retroCream/75 font-serif italic">
-              The streamlined steel silhouette, wraparound windshield, and standee windows defined the PCC streetcar across two generations of urban transit.
+              Archival photograph of streamlined PCC streetcar #3007 in service—showcasing the signature wraparound windshield, standee windows, and bi-fold doors that defined mid-century electric transit.
             </figcaption>
           </figure>
         </div>
@@ -271,23 +263,16 @@
           </div>
         </div>
 
-        <!--
-          LOCAL IMAGE PLACEHOLDER — MECHANICAL / TRUCK DETAIL
-          Replace this placeholder block with a photo or diagram from Assets/ when ready.
-          Example:
-          <img src="Assets/blueprints/pcc-4616-undercarriage.webp"
-               alt="Underbody diagram showing Clark B2 trucks, hypoid drive, and rotary accelerator"
-               class="w-full h-full object-cover">
-        -->
         <figure>
-          <div class="rounded-2xl aspect-[16/7] bg-retroNavy-light/60 border border-dashed border-retroAmber/35 flex flex-col items-center justify-center text-center p-6 space-y-2">
-            <span class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Exhibit Plate 02 • Mechanical Detail Placeholder</span>
-            <p class="text-base text-retroCream/80 max-w-xl">
-              Optional spot for a truck, wheelset, or car-barn mechanical photograph from <code class="text-retroOrange font-mono text-sm">Assets/</code> (e.g., <code class="text-retroOrange font-mono text-sm">Assets/blueprints/pcc-4616-undercarriage.webp</code>).
-            </p>
+          <div onclick="openExhibitLightbox('Assets/pcc-history/kenosha-car-barn.webp', 'Inside the Kenosha Streetcar Maintenance Barn — PCC #4606 & #4615')" class="rounded-2xl overflow-hidden bg-retroNavy-dark border border-white/15 shadow-2xl cursor-zoom-in relative group">
+            <img src="Assets/pcc-history/kenosha-car-barn.webp"
+                 alt="Overhead view inside the Kenosha Streetcar Car Barn showing PCC #4606 and #4615 over the maintenance pit"
+                 loading="lazy"
+                 class="w-full h-auto max-h-[540px] object-cover block group-hover:scale-[1.01] transition-transform duration-500">
+            <span class="absolute right-3 bottom-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[11px] font-sans font-semibold text-white/90">Click to zoom</span>
           </div>
           <figcaption class="mt-3 text-sm text-retroCream/75 font-serif italic">
-            Beneath the passenger floor, rubber-sprung trucks, hypoid axles, and a multi-step rotary accelerator turned 600V DC overhead power into effortless urban speed.
+            Inside Kenosha&rsquo;s Joseph McCarthy Transit Center Car Barn: standardized PCC engineering lets modern technicians service 1951 streetcars #4606 and #4615 side-by-side over the inspection pit.
           </figcaption>
         </figure>
       </section>
@@ -361,6 +346,45 @@
               </div>
             </li>
           </ol>
+
+          <!-- Original 1940s Promotional Ephemera Vitrine -->
+          <div class="pt-6 space-y-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-serif text-2xl font-semibold text-white">From the Archives: 1940s PCC Promotional Brochures</h3>
+              <span class="text-xs font-mono uppercase tracking-wider text-retroAmber">Click any plate to inspect</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <figure class="glass-card rounded-2xl p-4 border border-white/10 flex flex-col justify-between space-y-3">
+                <div onclick="openExhibitLightbox('Assets/pcc-history/promo-patronage-cover.webp', '1940s Brochure Cover — P.C.C. Cars: The Newest Force in Building Transit Patronage')" class="rounded-xl overflow-hidden bg-retroNavy-dark border border-white/10 aspect-[4/3] flex items-center justify-center cursor-zoom-in">
+                  <img src="Assets/pcc-history/promo-patronage-cover.webp" alt="1940s Art Deco promotional cover titled P.C.C. Cars: The Newest Force in Building Transit Patronage" loading="lazy" class="w-full h-full object-contain p-1">
+                </div>
+                <figcaption class="text-sm text-retroCream/85 leading-snug">
+                  <strong class="text-white block">Building Transit Patronage</strong>
+                  Art Deco promotional cover pitching the streamlined PCC as the modern answer to urban congestion.
+                </figcaption>
+              </figure>
+
+              <figure class="glass-card rounded-2xl p-4 border border-white/10 flex flex-col justify-between space-y-3">
+                <div onclick="openExhibitLightbox('Assets/pcc-history/promo-westinghouse-all-electric.webp', 'Westinghouse Promotional Plate — The New Model All-Electric P.C.C. Car')" class="rounded-xl overflow-hidden bg-white/95 border border-white/10 aspect-[4/3] flex items-center justify-center cursor-zoom-in">
+                  <img src="Assets/pcc-history/promo-westinghouse-all-electric.webp" alt="Period brochure page showing The New Model All-Electric P.C.C. Car equipped by Westinghouse with 1432J motors and 220 HP specs" loading="lazy" class="w-full h-full object-contain">
+                </div>
+                <figcaption class="text-sm text-retroCream/85 leading-snug">
+                  <strong class="text-white block">All-Electric by Westinghouse</strong>
+                  Period spec plate detailing four Westinghouse 1432J motors (220 HP), 58 seats, and foot-operated accelerator.
+                </figcaption>
+              </figure>
+
+              <figure class="glass-card rounded-2xl p-4 border border-white/10 flex flex-col justify-between space-y-3">
+                <div onclick="openExhibitLightbox('Assets/pcc-history/promo-please-the-public.webp', '1940s Brochure Spread — P.C.C. Cars Please the Public')" class="rounded-xl overflow-hidden bg-white/95 border border-white/10 aspect-[4/3] flex items-center justify-center cursor-zoom-in">
+                  <img src="Assets/pcc-history/promo-please-the-public.webp" alt="Vintage PCC brochure spread illustrating standee windows, seating comfort, and safety-first steps" loading="lazy" class="w-full h-full object-contain">
+                </div>
+                <figcaption class="text-sm text-retroCream/85 leading-snug">
+                  <strong class="text-white block">&ldquo;Please the Public&rdquo;</strong>
+                  Highlighting passenger-centered details: eye-level standee windows, cushioned seats, and low illuminated steps.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -416,44 +440,54 @@
           </dl>
         </div>
 
-        <!--
-          LOCAL IMAGE PLACEHOLDER — ARCHIVAL ELEVATION OR HISTORIC LINE PHOTO
-          Replace this placeholder block with a photo or plate from Assets/ when ready.
-          Example:
-          <img src="Assets/blueprints/pcc-4616-side-plan.webp"
-               alt="Side elevation and interior floor plan of a Kenosha PCC streetcar"
-               class="w-full h-full object-cover">
-        -->
         <figure>
-          <div class="rounded-2xl aspect-[16/7] bg-retroNavy-light/60 border border-dashed border-retroOrange/35 flex flex-col items-center justify-center text-center p-6 space-y-2">
-            <span class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Exhibit Plate 03 • Archival Elevation Placeholder</span>
-            <p class="text-base text-retroCream/80 max-w-xl">
-              Drop a side-profile photo or technical blueprint from <code class="text-retroOrange font-mono text-sm">Assets/</code> here (e.g., <code class="text-retroOrange font-mono text-sm">Assets/blueprints/pcc-4616-side-plan.webp</code>).
-            </p>
+          <div onclick="openExhibitLightbox('Assets/pcc-history/pcc-factory-blueprint.webp', 'Original PCC Side Elevation & Floor Plan Blueprint (46\'-0&quot; Over Anti-Climbers)')" class="rounded-2xl overflow-hidden bg-[#163464] border border-retroOrange/30 shadow-2xl cursor-zoom-in relative group">
+            <img src="Assets/pcc-history/pcc-factory-blueprint.webp"
+                 alt="Original cobalt-blue white-line PCC factory blueprint showing side elevation, 46-foot overall length, 22-foot-9-inch truck centers, and passenger seating plan"
+                 loading="lazy"
+                 class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-500">
+            <span class="absolute right-3 bottom-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[11px] font-sans font-semibold text-white/90">Click to zoom</span>
           </div>
+          <figcaption class="mt-3 text-sm text-retroCream/75 font-serif italic">
+            Period white-on-blue PCC general arrangement blueprint illustrating the 46&prime;-0&Prime; body over anti-climbers, 22&prime;-9&Prime; truck centers, center exit doors, and transverse interior seating plan.
+          </figcaption>
         </figure>
       </section>
 
       <!-- 5. "From Global Standard to Kenosha" Closing Card -->
       <section aria-labelledby="kenosha-bridge-heading" class="pb-20 max-w-5xl mx-auto px-6 lg:px-8">
         <div class="glass-card rounded-3xl p-8 sm:p-10 border border-retroAmber/30 shadow-2xl space-y-6">
-          <div class="space-y-3">
-            <p class="text-xs uppercase tracking-[0.25em] text-retroAmber font-bold">Living History on Lake Michigan</p>
-            <h2 id="kenosha-bridge-heading" class="text-serif text-3xl sm:text-4xl font-semibold text-white">
-              From Global Standard to Kenosha
-            </h2>
-            <p class="text-base text-retroCream/90 leading-relaxed max-w-3xl">
-              Kenosha&rsquo;s 1.73-mile lakefront loop keeps this landmark chapter of transit engineering in everyday motion. Our seven operating PCC streetcars—six 1950&ndash;1951 Canadian Car &amp; Foundry / St. Louis Car Co. ex-Toronto Class A-8 cars and one 1948 St. Louis Car Co. ex-Philadelphia SEPTA car—wear classic North American city liveries and carry riders year-round along HarborPark.
-            </p>
-          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <p class="text-xs uppercase tracking-[0.25em] text-retroAmber font-bold">Living History on Lake Michigan</p>
+              <h2 id="kenosha-bridge-heading" class="text-serif text-3xl sm:text-4xl font-semibold text-white">
+                From Global Standard to Kenosha
+              </h2>
+              <p class="text-base text-retroCream/90 leading-relaxed">
+                Kenosha&rsquo;s 1.73-mile lakefront loop keeps this landmark chapter of transit engineering in everyday motion. Our seven operating PCC streetcars—six 1950&ndash;1951 Canadian Car &amp; Foundry / St. Louis Car Co. ex-Toronto Class A-8 cars and one 1948 St. Louis Car Co. ex-Philadelphia SEPTA car (Car #2185, from the exact 2091&ndash;2200 series shown at right)—wear classic North American city liveries and carry riders year-round along HarborPark.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="index.html#fleet" class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-retroNavy font-bold text-sm uppercase tracking-wider shadow-lg transition-colors">
+                  <span>&larr; Back to Kenosha&rsquo;s Fleet</span>
+                </a>
+                <a href="fleet.html#blueprints" class="inline-flex items-center space-x-2 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-retroCream hover:text-white font-semibold text-sm transition-colors">
+                  <span>Explore PCC #4616 Blueprints &rarr;</span>
+                </a>
+              </div>
+            </div>
 
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="index.html#fleet" class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-retroNavy font-bold text-sm uppercase tracking-wider shadow-lg transition-colors">
-              <span>&larr; Back to Kenosha&rsquo;s Fleet</span>
-            </a>
-            <a href="fleet.html#blueprints" class="inline-flex items-center space-x-2 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-retroCream hover:text-white font-semibold text-sm transition-colors">
-              <span>Explore PCC #4616 Blueprints &rarr;</span>
-            </a>
+            <figure class="lg:col-span-5 space-y-2">
+              <div onclick="openExhibitLightbox('Assets/pcc-history/septa-1948-blueprint.webp', '1948 Philadelphia SEPTA PCC Series 2091–2200 Scale Drawing (Class of Kenosha Car #2185)')" class="rounded-2xl overflow-hidden bg-[#F5E7C6] border border-retroAmber/35 shadow-xl cursor-zoom-in relative group">
+                <img src="Assets/pcc-history/septa-1948-blueprint.webp"
+                     alt="1948 vintage engineering drawing of Philadelphia SEPTA PCC Series 2091 to 2200, the exact class of Kenosha Car 2185"
+                     loading="lazy"
+                     class="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500">
+                <span class="absolute right-2.5 bottom-2.5 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-sans font-semibold text-white">Click to zoom</span>
+              </div>
+              <figcaption class="text-xs text-retroCream/75 font-serif italic">
+                1948 Philadelphia SEPTA Series 2091&ndash;2200 scale drawing by John T. Derr&mdash;the exact St. Louis Car Co. series that built Kenosha&rsquo;s Car #2185.
+              </figcaption>
+            </figure>
           </div>
 
           <p class="pt-6 border-t border-white/10 text-sm text-retroCream/70 leading-relaxed">
@@ -465,6 +499,20 @@
       </section>
 
     </article>
+
+    <!-- Archival Plate Zoom Lightbox -->
+    <div id="exhibit-lightbox" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="exhibit-lb-title">
+      <div class="absolute inset-0 bg-black/92 backdrop-blur-md" onclick="closeExhibitLightbox()"></div>
+      <div class="relative max-w-6xl w-full z-10 flex flex-col gap-3 max-h-[92vh]">
+        <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-retroNavy/95 border border-white/15">
+          <div id="exhibit-lb-title" class="text-sm font-bold text-white truncate">Archival Plate</div>
+          <button type="button" onclick="closeExhibitLightbox()" aria-label="Close zoom viewer" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-retroOrange text-white hover:text-retroNavy flex items-center justify-center transition-colors font-bold shrink-0">&times;</button>
+        </div>
+        <div class="overflow-auto rounded-2xl bg-retroNavy-dark border border-white/15 shadow-2xl flex items-center justify-center">
+          <img id="exhibit-lb-img" src="" alt="" class="max-w-full max-h-[82vh] w-auto h-auto block">
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- Neo-Retro Footer -->
@@ -538,6 +586,32 @@
         console.error('Error playing bell audio:', err);
       }
     }
+
+    function openExhibitLightbox(src, title) {
+      const lb = document.getElementById('exhibit-lightbox');
+      const img = document.getElementById('exhibit-lb-img');
+      const titleEl = document.getElementById('exhibit-lb-title');
+      if (img) {
+        img.src = src;
+        img.alt = title || 'Archival Plate';
+      }
+      if (titleEl) titleEl.textContent = title || 'Archival Plate';
+      if (lb) lb.classList.remove('hidden');
+    }
+
+    function closeExhibitLightbox() {
+      const lb = document.getElementById('exhibit-lightbox');
+      const img = document.getElementById('exhibit-lb-img');
+      if (img) img.src = '';
+      if (lb) lb.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('exhibit-lightbox');
+        if (lb && !lb.classList.contains('hidden')) closeExhibitLightbox();
+      }
+    });
   </script>
 
 </body>
