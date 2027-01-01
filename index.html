@@ -957,9 +957,9 @@
                 </div>
               </div>
 
-              <!-- Direct Link to Full Fleet Guide & PCC #4616 Technical Blueprints -->
+              <!-- Direct Link to Full Fleet Guide (& PCC #4616 Blueprints when 4616 is selected) -->
               <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a href="fleet.html#blueprints" class="inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-retroNavy font-bold text-xs uppercase tracking-wider shadow-lg shadow-retroOrange/20 hover:-translate-y-0.5 transition-all">
+                <a id="showcase-blueprints-btn" href="fleet.html#blueprints" class="hidden inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-retroNavy font-bold text-xs uppercase tracking-wider shadow-lg shadow-retroOrange/20 hover:-translate-y-0.5 transition-all">
                   <span>📐 Explore PCC #4616 Blueprints</span>
                   <span>→</span>
                 </a>
@@ -2135,6 +2135,15 @@
           if (built) built.innerText = data.yearBuilt;
           if (acquired) acquired.innerText = data.acquired;
           if (route) route.innerText = data.originalRoute;
+
+          const bpBtn = document.getElementById('showcase-blueprints-btn');
+          if (bpBtn) {
+            if (data.number === '4616') {
+              bpBtn.classList.remove('hidden');
+            } else {
+              bpBtn.classList.add('hidden');
+            }
+          }
           
           if (carImg) {
             carImg.src = data.image;
