@@ -550,6 +550,116 @@
       </div>
     </section>
 
+    <!-- Inside a PCC Streetcar: #4616 Technical Blueprint Gallery -->
+    <section id="blueprints" class="py-20 bg-retroNavy-dark/55 border-t border-white/5 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8 space-y-10">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <span class="text-xs uppercase tracking-[0.25em] text-retroAmber font-extrabold">Technical Anatomy • PCC #4616 Archival Plates</span>
+          <h2 class="text-display text-3xl sm:text-4xl font-extrabold text-white">Inside a PCC Streetcar</h2>
+          <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-2"></div>
+          <p class="text-sm text-retroCream/75 font-light leading-relaxed">
+            Explore eight custom-labeled technical blueprints of <strong class="text-white font-semibold">Kenosha PCC #4616</strong> (Cincinnati Street Railway livery)—from its 99-step XD473 rotary accelerator and Clark B2 trucks to full elevations, interior seating, and provenance.
+          </p>
+        </div>
+
+        <!-- View Selector Tabs -->
+        <div id="blueprint-tabs" class="flex flex-wrap items-center justify-center gap-2 font-sans" role="tablist" aria-label="PCC 4616 Blueprint Plates">
+          <button type="button" onclick="selectBlueprint(0)" data-bp-tab="0" class="bp-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-retroOrange text-retroNavy shadow">3/4 Cutaway</button>
+          <button type="button" onclick="selectBlueprint(1)" data-bp-tab="1" class="bp-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10">Fact Sheet</button>
+          <button type="button" onclick="selectBlueprint(2)" data-bp-tab="2" class="bp-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10">Side &amp; Floor Plan</button>
+          <button type="button" onclick="selectBlueprint(3)" data-bp-tab="3" class="bp-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10">Underbody &amp; Propulsion</button>
+          <button type="button" onclick="selectBlueprint(4)" data-bp-tab="4" class="bp-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10">Front Elevation</button>
+          <button type="button" onclick="selectBlueprint(5)" data-bp-tab="5" class="bp-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10">Rear Elevation</button>
+          <button type="button" onclick="selectBlueprint(6)" data-bp-tab="6" class="bp-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10">Rear 3/4 Exterior</button>
+          <button type="button" onclick="selectBlueprint(7)" data-bp-tab="7" class="bp-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10">Overhead Top View</button>
+        </div>
+
+        <!-- Main Blueprint Stage -->
+        <div class="glass-card rounded-3xl p-4 sm:p-6 border border-white/10 shadow-2xl space-y-5">
+          <!-- Stage Header Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <span id="bp-counter" class="text-[10px] font-mono uppercase tracking-widest text-retroAmber font-bold">Plate 1 of 8</span>
+              <h3 id="bp-title" class="text-serif text-xl sm:text-2xl font-bold text-white leading-tight">3/4 Cutaway Overview</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="stepBlueprint(-1)" aria-label="Previous blueprint" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-retroCream hover:text-white flex items-center justify-center transition-colors">←</button>
+              <button type="button" onclick="stepBlueprint(1)" aria-label="Next blueprint" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-retroCream hover:text-white flex items-center justify-center transition-colors">→</button>
+              <button type="button" onclick="openBlueprintLightbox()" class="px-3.5 py-2 rounded-xl bg-retroOrange/15 hover:bg-retroOrange/25 border border-retroOrange/40 text-retroOrange text-xs font-bold uppercase tracking-wider transition-colors">
+                Zoom Fullscreen
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Blueprint Plate -->
+          <div onclick="openBlueprintLightbox()" class="rounded-2xl overflow-hidden bg-[#F5EFE0] border border-retroAmber/25 shadow-inner cursor-zoom-in relative group">
+            <img id="bp-main-img"
+                 src="Assets/blueprints/pcc-4616-cutaway.webp"
+                 alt="Kenosha PCC Streetcar #4616 — 3/4 Cutaway Overview"
+                 class="w-full h-auto block transition-opacity duration-300">
+            <span class="absolute right-3 bottom-3 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-sm text-[10px] font-sans font-semibold text-white/90 opacity-85 group-hover:opacity-100 transition-opacity">
+              Click to zoom
+            </span>
+          </div>
+
+          <!-- Caption & Thumbnail Filmstrip -->
+          <p id="bp-caption" class="text-xs sm:text-sm text-retroCream/75 font-light leading-relaxed">
+            Three-quarter interior and mechanical cutaway highlighting the XD473 rotary accelerator, Clark B2 trucks, standee windows, electric bi-fold doors, farebox, and 13-ft trolley pole.
+          </p>
+
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2 pt-2 border-t border-white/5">
+            <button type="button" onclick="selectBlueprint(0)" data-bp-thumb="0" class="bp-thumb rounded-lg overflow-hidden border-2 border-retroOrange opacity-100 transition-all aspect-[4/3] bg-[#F5EFE0]" title="3/4 Cutaway Overview">
+              <img src="Assets/blueprints/pcc-4616-cutaway.webp" alt="3/4 Cutaway thumbnail" loading="lazy" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="selectBlueprint(1)" data-bp-thumb="1" class="bp-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 transition-all aspect-[4/3] bg-[#F5EFE0]" title="Fact Sheet &amp; Provenance">
+              <img src="Assets/blueprints/pcc-4616-fact-sheet.webp" alt="Fact Sheet thumbnail" loading="lazy" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="selectBlueprint(2)" data-bp-thumb="2" class="bp-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 transition-all aspect-[4/3] bg-[#F5EFE0]" title="Side Elevation &amp; Floor Plan">
+              <img src="Assets/blueprints/pcc-4616-side-plan.webp" alt="Side &amp; Floor Plan thumbnail" loading="lazy" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="selectBlueprint(3)" data-bp-thumb="3" class="bp-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 transition-all aspect-[4/3] bg-[#F5EFE0]" title="Underbody &amp; Propulsion">
+              <img src="Assets/blueprints/pcc-4616-undercarriage.webp" alt="Underbody thumbnail" loading="lazy" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="selectBlueprint(4)" data-bp-thumb="4" class="bp-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 transition-all aspect-[4/3] bg-[#F5EFE0]" title="Front Elevation">
+              <img src="Assets/blueprints/pcc-4616-front.webp" alt="Front Elevation thumbnail" loading="lazy" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="selectBlueprint(5)" data-bp-thumb="5" class="bp-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 transition-all aspect-[4/3] bg-[#F5EFE0]" title="Rear Elevation">
+              <img src="Assets/blueprints/pcc-4616-rear.webp" alt="Rear Elevation thumbnail" loading="lazy" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="selectBlueprint(6)" data-bp-thumb="6" class="bp-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 transition-all aspect-[4/3] bg-[#F5EFE0]" title="Rear 3/4 Exterior">
+              <img src="Assets/blueprints/pcc-4616-rear-three-quarter.webp" alt="Rear 3/4 thumbnail" loading="lazy" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="selectBlueprint(7)" data-bp-thumb="7" class="bp-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 transition-all aspect-[4/3] bg-[#F5EFE0]" title="Overhead Top View">
+              <img src="Assets/blueprints/pcc-4616-overhead.webp" alt="Overhead Top View thumbnail" loading="lazy" class="w-full h-full object-cover">
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blueprint Fullscreen Lightbox -->
+    <div id="blueprint-lightbox" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+      <div class="absolute inset-0 bg-black/92 backdrop-blur-md" onclick="closeBlueprintLightbox()"></div>
+      <div class="relative max-w-6xl w-full z-10 flex flex-col gap-3 max-h-[92vh]">
+        <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-retroNavy/95 border border-white/15">
+          <div class="min-w-0">
+            <span id="bp-lb-counter" class="text-[10px] font-mono uppercase tracking-widest text-retroAmber block">Plate 1 of 8</span>
+            <div id="bp-lb-title" class="text-sm font-bold text-white truncate">3/4 Cutaway Overview</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="stepBlueprint(-1)" aria-label="Previous plate" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">←</button>
+            <button type="button" onclick="stepBlueprint(1)" aria-label="Next plate" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">→</button>
+            <button type="button" onclick="closeBlueprintLightbox()" aria-label="Close fullscreen blueprint" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-retroOrange text-white hover:text-retroNavy flex items-center justify-center transition-colors font-bold">✕</button>
+          </div>
+        </div>
+        <div class="overflow-auto rounded-2xl bg-[#F5EFE0] border border-white/15 shadow-2xl">
+          <img id="bp-lb-img" src="Assets/blueprints/pcc-4616-cutaway.webp" alt="Kenosha PCC #4616 Blueprint" class="w-full h-auto block">
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- Neo-Retro Footer -->
@@ -631,6 +741,114 @@
         console.error('Error playing bell audio:', err);
       }
     }
+
+    // PCC #4616 Blueprint Gallery Controller
+    const blueprintPlates = [
+      {
+        src: 'Assets/blueprints/pcc-4616-cutaway.webp',
+        title: '3/4 Cutaway Overview',
+        caption: 'Three-quarter interior and mechanical cutaway highlighting the XD473 rotary accelerator, Clark B2 trucks, standee windows, electric bi-fold doors, farebox, and 13-ft trolley pole.'
+      },
+      {
+        src: 'Assets/blueprints/pcc-4616-fact-sheet.webp',
+        title: 'Fact Sheet & Provenance',
+        caption: 'Complete 1950–2000 provenance from Toronto Class A-8 #4515 to Kenosha #4616, key dimensions and weights, and "nerd notes" explaining how the 100% all-electric PCC operates.'
+      },
+      {
+        src: 'Assets/blueprints/pcc-4616-side-plan.webp',
+        title: 'Side Elevation & Floor Plan',
+        caption: 'Full 46\'-6" side elevation paired with the 45-seat passenger floor plan showing front entrance and center exit bi-fold doors, operator\'s station, dashboard, and farebox.'
+      },
+      {
+        src: 'Assets/blueprints/pcc-4616-undercarriage.webp',
+        title: 'Underbody & Propulsion',
+        caption: 'A mechanic\'s-eye view under the floorboards showing resilient wheelsets, Clark B2 trucks, magnetic track brakes, Westinghouse 1432J traction motors, hypoid drive, XD473 rotary accelerator, and resistor grids.'
+      },
+      {
+        src: 'Assets/blueprints/pcc-4616-front.webp',
+        title: 'Front Elevation',
+        caption: 'Front profile (8\'-4" wide × 10\'-3" tall) highlighting the destination rollsign, twin-pane windshield, headlight & wing emblem, wraparound bumper, and AR roof shroud.'
+      },
+      {
+        src: 'Assets/blueprints/pcc-4616-rear.webp',
+        title: 'Rear Elevation',
+        caption: 'Rear view showcasing the trolley retriever reel, dual rear windows, marker and tail lights, trolley pole & harp, and roof trolley spring base.'
+      },
+      {
+        src: 'Assets/blueprints/pcc-4616-rear-three-quarter.webp',
+        title: 'Rear 3/4 Exterior & Overhead',
+        caption: 'Rear three-quarter perspective detailing the 13-ft trolley pole, shoe & harp on the 600V DC overhead wire, AR roof shroud, standee windows, and bi-fold doors.'
+      },
+      {
+        src: 'Assets/blueprints/pcc-4616-overhead.webp',
+        title: 'Overhead Top View',
+        caption: 'Bird\'s-eye roof plan mapping the full 46\'-6" × 8\'-4" envelope, 13-ft trolley pole geometry, spring base, AR roof shroud, and rear trolley retriever.'
+      }
+    ];
+
+    let activeBlueprintIdx = 0;
+
+    function selectBlueprint(index) {
+      activeBlueprintIdx = (index + blueprintPlates.length) % blueprintPlates.length;
+      const plate = blueprintPlates[activeBlueprintIdx];
+      const label = `Plate ${activeBlueprintIdx + 1} of ${blueprintPlates.length}`;
+
+      const mainImg = document.getElementById('bp-main-img');
+      const lbImg = document.getElementById('bp-lb-img');
+      if (mainImg) { mainImg.src = plate.src; mainImg.alt = `Kenosha PCC Streetcar #4616 — ${plate.title}`; }
+      if (lbImg) { lbImg.src = plate.src; lbImg.alt = `Kenosha PCC Streetcar #4616 — ${plate.title}`; }
+
+      const counterEl = document.getElementById('bp-counter');
+      const titleEl = document.getElementById('bp-title');
+      const captionEl = document.getElementById('bp-caption');
+      const lbCounterEl = document.getElementById('bp-lb-counter');
+      const lbTitleEl = document.getElementById('bp-lb-title');
+
+      if (counterEl) counterEl.textContent = label;
+      if (titleEl) titleEl.textContent = plate.title;
+      if (captionEl) captionEl.textContent = plate.caption;
+      if (lbCounterEl) lbCounterEl.textContent = label;
+      if (lbTitleEl) lbTitleEl.textContent = plate.title;
+
+      document.querySelectorAll('.bp-tab').forEach((btn) => {
+        const isCurrent = Number(btn.dataset.bpTab) === activeBlueprintIdx;
+        if (isCurrent) {
+          btn.className = 'bp-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-retroOrange text-retroNavy shadow';
+        } else {
+          btn.className = 'bp-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10';
+        }
+      });
+
+      document.querySelectorAll('.bp-thumb').forEach((btn) => {
+        const isCurrent = Number(btn.dataset.bpThumb) === activeBlueprintIdx;
+        btn.classList.toggle('border-retroOrange', isCurrent);
+        btn.classList.toggle('opacity-100', isCurrent);
+        btn.classList.toggle('border-transparent', !isCurrent);
+        btn.classList.toggle('opacity-65', !isCurrent);
+      });
+    }
+
+    function stepBlueprint(delta) {
+      selectBlueprint(activeBlueprintIdx + delta);
+    }
+
+    function openBlueprintLightbox() {
+      const lb = document.getElementById('blueprint-lightbox');
+      if (lb) lb.classList.remove('hidden');
+    }
+
+    function closeBlueprintLightbox() {
+      const lb = document.getElementById('blueprint-lightbox');
+      if (lb) lb.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('blueprint-lightbox');
+      if (!lb || lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeBlueprintLightbox();
+      if (e.key === 'ArrowRight') stepBlueprint(1);
+      if (e.key === 'ArrowLeft') stepBlueprint(-1);
+    });
   </script>
 
 </body>
