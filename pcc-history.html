@@ -163,10 +163,11 @@
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-7">
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-5 lg:space-x-6">
           <a class="text-retroCream/80 hover:text-retroOrange transition-colors font-medium tracking-wide text-sm" href="index.html">Home</a>
           <a class="text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm" href="ride.html">Ride &amp; Map</a>
-          <a class="text-retroOrange font-semibold tracking-wide text-sm border-b-2 border-retroOrange pb-1" href="fleet.html">The Fleet</a>
+          <a class="text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm" href="fleet.html">The Fleet</a>
+          <a class="text-retroOrange font-semibold tracking-wide text-sm border-b-2 border-retroOrange pb-1" href="pcc-history.html">PCC History</a>
           <a class="text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm" href="experience.html">Tour &amp; Gallery</a>
           <a class="text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm" href="events.html">Events</a>
         </nav>
@@ -195,7 +196,8 @@
     <div id="mobile-menu" class="hidden md:hidden glass-card border-b border-white/10 px-6 py-4 space-y-3">
       <a class="block text-retroCream/80 hover:text-white py-1" href="index.html">Home</a>
       <a class="block text-retroCream/80 hover:text-white py-1" href="ride.html">Ride &amp; Map</a>
-      <a class="block text-retroOrange font-bold py-1" href="fleet.html">The Fleet</a>
+      <a class="block text-retroCream/80 hover:text-white py-1" href="fleet.html">The Fleet</a>
+      <a class="block text-retroOrange font-bold py-1" href="pcc-history.html">PCC History &amp; Brochures</a>
       <a class="block text-retroCream/80 hover:text-white py-1" href="experience.html">Tour &amp; Gallery</a>
       <a class="block text-retroAmber hover:text-white py-1 pl-3 text-sm" href="experience.html#history-wall">&rarr; Photo Gallery (24)</a>
       <a class="block text-retroCream/80 hover:text-white py-1" href="events.html">Events</a>
@@ -204,6 +206,31 @@
   </header>
 
   <main class="flex-grow">
+
+    <!-- Quick-Jump Sub-Bar: Makes Engineering, Timeline, Both 1940s Booklets, and Blueprints 1 Click Away -->
+    <div class="bg-retroNavy-dark/80 border-b border-white/10 py-3.5">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-wrap items-center justify-center sm:justify-between gap-3 font-sans">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-retroCream/60 hidden sm:inline">On This Page:</span>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <a href="#engineering" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-retroOrange/15 border border-white/10 hover:border-retroOrange/40 text-xs font-semibold text-retroCream hover:text-retroOrange transition-colors">
+            ⚙️ Engineering
+          </a>
+          <a href="#timeline" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-retroOrange/15 border border-white/10 hover:border-retroOrange/40 text-xs font-semibold text-retroCream hover:text-retroOrange transition-colors">
+            🕰️ Timeline
+          </a>
+          <a href="#vintage-brochure" class="px-3 py-1.5 rounded-full bg-retroAmber/15 hover:bg-retroAmber/25 border border-retroAmber/40 text-xs font-bold text-retroAmber transition-colors">
+            📖 Westinghouse Booklet
+          </a>
+          <a href="#philadelphia-1947-brochure" class="px-3 py-1.5 rounded-full bg-retroAmber/15 hover:bg-retroAmber/25 border border-retroAmber/40 text-xs font-bold text-retroAmber transition-colors">
+            🚋 1947 Philly Booklet
+          </a>
+          <a href="#specs" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-retroOrange/15 border border-white/10 hover:border-retroOrange/40 text-xs font-semibold text-retroCream hover:text-retroOrange transition-colors">
+            📐 Blueprints &amp; Specs
+          </a>
+        </div>
+      </div>
+    </div>
+
     <article>
 
       <!-- 1. Restrained Editorial Hero & One-Paragraph Lede -->
@@ -245,7 +272,7 @@
       </section>
 
       <!-- 2. Three Concise Engineering Highlights -->
-      <section aria-labelledby="engineering-heading" class="py-16 sm:py-20 max-w-5xl mx-auto px-6 lg:px-8 space-y-10">
+      <section id="engineering" aria-labelledby="engineering-heading" class="py-16 sm:py-20 max-w-5xl mx-auto px-6 lg:px-8 space-y-10 scroll-mt-20">
         <div class="max-w-3xl space-y-3">
           <p class="text-xs uppercase tracking-[0.25em] text-retroOrange font-bold">Engineering Breakthroughs</p>
           <h2 id="engineering-heading" class="text-serif text-3xl sm:text-4xl font-semibold text-white">
@@ -297,7 +324,7 @@
       </section>
 
       <!-- 3. Five-Stage Editorial Timeline -->
-      <section aria-labelledby="timeline-heading" class="py-16 sm:py-20 bg-retroNavy-dark/50 border-y border-white/10">
+      <section id="timeline" aria-labelledby="timeline-heading" class="py-16 sm:py-20 bg-retroNavy-dark/50 border-y border-white/10 scroll-mt-20">
         <div class="max-w-5xl mx-auto px-6 lg:px-8 space-y-10">
           <div class="max-w-3xl space-y-3">
             <p class="text-xs uppercase tracking-[0.25em] text-retroAmber font-bold">Chronology</p>
@@ -367,7 +394,7 @@
           </ol>
 
           <!-- Interactive Flipping 1940s PCC Promotional Brochure -->
-          <div id="vintage-brochure" class="pt-8 space-y-4">
+          <div id="vintage-brochure" class="pt-8 space-y-4 scroll-mt-24">
             <div class="glass-card rounded-3xl p-5 sm:p-8 border border-retroAmber/30 shadow-2xl space-y-5">
               <!-- Brochure Header & Page Controls -->
               <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
@@ -455,7 +482,7 @@
           </div>
 
           <!-- Booklet 2: 1947 Philadelphia Transportation Company PCC Streamliner Booklet (Official Flickr Interactive Embed) -->
-          <div id="philadelphia-1947-brochure" class="pt-6 space-y-4">
+          <div id="philadelphia-1947-brochure" class="pt-6 space-y-4 scroll-mt-24">
             <div class="glass-card rounded-3xl p-5 sm:p-8 border border-retroOrange/25 shadow-2xl space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
                 <div class="space-y-1">
@@ -491,7 +518,7 @@
       </section>
 
       <!-- 4. Clean Specification Card -->
-      <section aria-labelledby="specs-heading" class="py-16 sm:py-20 max-w-5xl mx-auto px-6 lg:px-8 space-y-8">
+      <section id="specs" aria-labelledby="specs-heading" class="py-16 sm:py-20 max-w-5xl mx-auto px-6 lg:px-8 space-y-8 scroll-mt-20">
         <div class="max-w-3xl space-y-3">
           <p class="text-xs uppercase tracking-[0.25em] text-retroOrange font-bold">Reference Sheet</p>
           <h2 id="specs-heading" class="text-serif text-3xl sm:text-4xl font-semibold text-white">
