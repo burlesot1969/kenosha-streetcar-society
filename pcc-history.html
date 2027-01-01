@@ -108,6 +108,24 @@
       border: 1px solid rgba(163, 228, 215, 0.2);
     }
 
+    /* Interactive Vintage Brochure Page-Flip Transition */
+    .brochure-stage {
+      perspective: 1400px;
+    }
+    .brochure-sheet {
+      transform-origin: left center;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      will-change: transform, opacity;
+    }
+    .brochure-sheet.flip-next {
+      transform: rotateY(-14deg) scale(0.985);
+      opacity: 0;
+    }
+    .brochure-sheet.flip-prev {
+      transform: rotateY(14deg) scale(0.985);
+      opacity: 0;
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
@@ -347,42 +365,80 @@
             </li>
           </ol>
 
-          <!-- Original 1940s Promotional Ephemera Vitrine -->
-          <div class="pt-6 space-y-4">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-serif text-2xl font-semibold text-white">From the Archives: 1940s PCC Promotional Brochures</h3>
-              <span class="text-xs font-mono uppercase tracking-wider text-retroAmber">Click any plate to inspect</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <figure class="glass-card rounded-2xl p-4 border border-white/10 flex flex-col justify-between space-y-3">
-                <div onclick="openExhibitLightbox('Assets/pcc-history/promo-patronage-cover.webp', '1940s Brochure Cover — P.C.C. Cars: The Newest Force in Building Transit Patronage')" class="rounded-xl overflow-hidden bg-retroNavy-dark border border-white/10 aspect-[4/3] flex items-center justify-center cursor-zoom-in">
-                  <img src="Assets/pcc-history/promo-patronage-cover.webp" alt="1940s Art Deco promotional cover titled P.C.C. Cars: The Newest Force in Building Transit Patronage" loading="lazy" class="w-full h-full object-contain p-1">
+          <!-- Interactive Flipping 1940s PCC Promotional Brochure -->
+          <div id="vintage-brochure" class="pt-8 space-y-4">
+            <div class="glass-card rounded-3xl p-5 sm:p-8 border border-retroAmber/30 shadow-2xl space-y-5">
+              <!-- Brochure Header & Page Controls -->
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                <div class="space-y-1">
+                  <p class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">From the Archives &bull; Vintage 1940s Booklet</p>
+                  <h3 class="text-serif text-2xl sm:text-3xl font-semibold text-white leading-tight">
+                    &ldquo;P.C.C. Cars: The Newest Force in Building Transit Patronage&rdquo;
+                  </h3>
                 </div>
-                <figcaption class="text-sm text-retroCream/85 leading-snug">
-                  <strong class="text-white block">Building Transit Patronage</strong>
-                  Art Deco promotional cover pitching the streamlined PCC as the modern answer to urban congestion.
-                </figcaption>
-              </figure>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="flipBrochure(-1)" aria-label="Previous brochure page" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-retroCream hover:text-white text-xs font-bold transition-colors">
+                    &larr; Prev
+                  </button>
+                  <span id="brochure-counter" class="px-3 py-2 rounded-xl bg-retroNavy/80 border border-white/10 font-mono text-xs text-retroAmber font-bold">
+                    Page 1 / 6
+                  </span>
+                  <button type="button" onclick="flipBrochure(1)" aria-label="Next brochure page" class="px-3.5 py-2 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-retroNavy text-xs font-bold transition-colors shadow">
+                    Next &rarr;
+                  </button>
+                </div>
+              </div>
 
-              <figure class="glass-card rounded-2xl p-4 border border-white/10 flex flex-col justify-between space-y-3">
-                <div onclick="openExhibitLightbox('Assets/pcc-history/promo-westinghouse-all-electric.webp', 'Westinghouse Promotional Plate — The New Model All-Electric P.C.C. Car')" class="rounded-xl overflow-hidden bg-white/95 border border-white/10 aspect-[4/3] flex items-center justify-center cursor-zoom-in">
-                  <img src="Assets/pcc-history/promo-westinghouse-all-electric.webp" alt="Period brochure page showing The New Model All-Electric P.C.C. Car equipped by Westinghouse with 1432J motors and 220 HP specs" loading="lazy" class="w-full h-full object-contain">
+              <!-- Flippable Booklet Stage -->
+              <div class="brochure-stage relative rounded-2xl bg-retroNavy-dark/90 border border-white/10 p-3 sm:p-6 flex items-center justify-center min-h-[340px] sm:min-h-[480px]">
+                <div id="brochure-sheet" class="brochure-sheet relative max-w-2xl w-full flex flex-col items-center">
+                  <img id="brochure-img"
+                       src="Assets/pcc-history/promo-patronage-cover.webp"
+                       alt="1940s vintage brochure cover: P.C.C. Cars — The Newest Force in Building Transit Patronage"
+                       onclick="openCurrentBrochureZoom()"
+                       class="max-h-[440px] sm:max-h-[520px] w-auto max-w-full rounded-lg shadow-2xl border border-white/15 cursor-zoom-in object-contain">
                 </div>
-                <figcaption class="text-sm text-retroCream/85 leading-snug">
-                  <strong class="text-white block">All-Electric by Westinghouse</strong>
-                  Period spec plate detailing four Westinghouse 1432J motors (220 HP), 58 seats, and foot-operated accelerator.
-                </figcaption>
-              </figure>
+                <button type="button" onclick="openCurrentBrochureZoom()" class="absolute right-3 bottom-3 px-3 py-1.5 rounded-full bg-black/75 hover:bg-retroAmber text-white hover:text-retroNavy text-xs font-semibold border border-white/15 transition-colors">
+                  Zoom Full Page
+                </button>
+              </div>
 
-              <figure class="glass-card rounded-2xl p-4 border border-white/10 flex flex-col justify-between space-y-3">
-                <div onclick="openExhibitLightbox('Assets/pcc-history/promo-please-the-public.webp', '1940s Brochure Spread — P.C.C. Cars Please the Public')" class="rounded-xl overflow-hidden bg-white/95 border border-white/10 aspect-[4/3] flex items-center justify-center cursor-zoom-in">
-                  <img src="Assets/pcc-history/promo-please-the-public.webp" alt="Vintage PCC brochure spread illustrating standee windows, seating comfort, and safety-first steps" loading="lazy" class="w-full h-full object-contain">
+              <!-- Current Page Caption -->
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h4 id="brochure-page-title" class="text-display text-lg font-bold text-white">Front Cover &mdash; Building Transit Patronage</h4>
+                  <p id="brochure-page-caption" class="text-base text-retroCream/85 leading-relaxed">
+                    Art Deco cover of the original 1940s promotional booklet introducing the streamlined all-electric PCC streetcar to municipal transit operators across North America.
+                  </p>
                 </div>
-                <figcaption class="text-sm text-retroCream/85 leading-snug">
-                  <strong class="text-white block">&ldquo;Please the Public&rdquo;</strong>
-                  Highlighting passenger-centered details: eye-level standee windows, cushioned seats, and low illuminated steps.
-                </figcaption>
-              </figure>
+              </div>
+
+              <!-- 6-Page Thumbnail Strip -->
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 pt-3 border-t border-white/10" role="tablist" aria-label="Brochure pages">
+                <button type="button" onclick="goToBrochurePage(0)" data-br-thumb="0" class="br-thumb rounded-xl overflow-hidden border-2 border-retroAmber opacity-100 bg-retroNavy-dark aspect-[4/3] p-1 transition-all" title="Page 1: Front Cover">
+                  <img src="Assets/pcc-history/promo-patronage-cover.webp" alt="Page 1 thumbnail" loading="lazy" class="w-full h-full object-contain">
+                </button>
+                <button type="button" onclick="goToBrochurePage(1)" data-br-thumb="1" class="br-thumb rounded-xl overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 bg-white/95 aspect-[4/3] p-1 transition-all" title="Page 2: P.C.C. Cars Please the Public">
+                  <img src="Assets/pcc-history/promo-please-the-public.webp" alt="Page 2 thumbnail" loading="lazy" class="w-full h-full object-contain">
+                </button>
+                <button type="button" onclick="goToBrochurePage(2)" data-br-thumb="2" class="br-thumb rounded-xl overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 bg-white/95 aspect-[4/3] p-1 transition-all" title="Page 3: All-Electric by Westinghouse">
+                  <img src="Assets/pcc-history/promo-westinghouse-all-electric.webp" alt="Page 3 thumbnail" loading="lazy" class="w-full h-full object-contain">
+                </button>
+                <button type="button" onclick="goToBrochurePage(3)" data-br-thumb="3" class="br-thumb rounded-xl overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 bg-white/95 aspect-[4/3] p-1 transition-all" title="Page 4: Dash Lights & Night Visibility">
+                  <img src="Assets/pcc-history/promo-dash-lights.webp" alt="Page 4 thumbnail" loading="lazy" class="w-full h-full object-contain">
+                </button>
+                <button type="button" onclick="goToBrochurePage(4)" data-br-thumb="4" class="br-thumb rounded-xl overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 bg-white/95 aspect-[4/3] p-1 transition-all" title="Page 5: P.C.C. Car Operation">
+                  <img src="Assets/pcc-history/promo-car-operation.webp" alt="Page 5 thumbnail" loading="lazy" class="w-full h-full object-contain">
+                </button>
+                <button type="button" onclick="goToBrochurePage(5)" data-br-thumb="5" class="br-thumb rounded-xl overflow-hidden border-2 border-transparent opacity-65 hover:opacity-100 bg-[#1B3A70] aspect-[4/3] p-1 transition-all" title="Page 6: Car 1600 Side View & Seating Outline">
+                  <img src="Assets/pcc-history/promo-car-1600-outline.webp" alt="Page 6 thumbnail" loading="lazy" class="w-full h-full object-contain">
+                </button>
+              </div>
+
+              <!-- Brochure Source Attribution -->
+              <p id="brochure-source-note" class="text-xs text-retroCream/65 font-sans">
+                Selected pages from a single period Westinghouse / P.C.C. promotional brochure.
+              </p>
             </div>
           </div>
         </div>
@@ -585,6 +641,96 @@
       } catch (err) {
         console.error('Error playing bell audio:', err);
       }
+    }
+
+    // Interactive Vintage PCC Brochure Flipper
+    const brochurePages = [
+      {
+        src: 'Assets/pcc-history/promo-patronage-cover.webp',
+        title: 'Front Cover — Building Transit Patronage',
+        caption: 'Art Deco cover of the original 1940s promotional booklet introducing the streamlined all-electric PCC streetcar to municipal transit operators across North America.'
+      },
+      {
+        src: 'Assets/pcc-history/promo-please-the-public.webp',
+        title: 'P.C.C. Cars Please the Public',
+        caption: 'Passenger-focused highlights from inside the brochure: eye-level standee windows for spotting street signs, cushioned transverse seats, and low illuminated safety-first steps.'
+      },
+      {
+        src: 'Assets/pcc-history/promo-westinghouse-all-electric.webp',
+        title: 'The New Model All-Electric P.C.C. Car (Westinghouse)',
+        caption: 'Full specification spread featuring four Westinghouse 1432J traction motors (220 HP total), 58-seat layout, 46\'-5¾" body length, and foot-operated Westinghouse accelerator.'
+      },
+      {
+        src: 'Assets/pcc-history/promo-dash-lights.webp',
+        title: 'Dash Lights & Nighttime Visibility',
+        caption: 'Detail plate explaining how recessed dash lights flanking the center headlight improved night visibility around the front corners for both operators and approaching drivers.'
+      },
+      {
+        src: 'Assets/pcc-history/promo-car-operation.webp',
+        title: 'P.C.C. Car Operation & Auxiliary Controls',
+        caption: 'Technical overview of the motor-generator set (32V DC control power), heater contactor, auxiliary switch panel, and standardized car floor plan.'
+      },
+      {
+        src: 'Assets/pcc-history/promo-car-1600-outline.webp',
+        title: 'Side View & Seating Arrangement — P.C.C. Car 1600',
+        caption: 'Fold-out drafting plate showing exterior side dimensions and transverse seating spacing for the classic post-war PCC 1600-series layout.'
+      }
+    ];
+
+    let activeBrochureIdx = 0;
+
+    function renderBrochurePage(index, direction) {
+      const sheet = document.getElementById('brochure-sheet');
+      const img = document.getElementById('brochure-img');
+      const counter = document.getElementById('brochure-counter');
+      const titleEl = document.getElementById('brochure-page-title');
+      const captionEl = document.getElementById('brochure-page-caption');
+
+      activeBrochureIdx = (index + brochurePages.length) % brochurePages.length;
+      const page = brochurePages[activeBrochureIdx];
+
+      const applyContent = () => {
+        if (img) {
+          img.src = page.src;
+          img.alt = page.title;
+        }
+        if (counter) counter.textContent = `Page ${activeBrochureIdx + 1} / ${brochurePages.length}`;
+        if (titleEl) titleEl.textContent = page.title;
+        if (captionEl) captionEl.textContent = page.caption;
+
+        document.querySelectorAll('.br-thumb').forEach((btn) => {
+          const isCurrent = Number(btn.dataset.brThumb) === activeBrochureIdx;
+          btn.classList.toggle('border-retroAmber', isCurrent);
+          btn.classList.toggle('opacity-100', isCurrent);
+          btn.classList.toggle('border-transparent', !isCurrent);
+          btn.classList.toggle('opacity-65', !isCurrent);
+        });
+      };
+
+      if (sheet && direction) {
+        const cls = direction > 0 ? 'flip-next' : 'flip-prev';
+        sheet.classList.add(cls);
+        setTimeout(() => {
+          applyContent();
+          sheet.classList.remove(cls);
+        }, 180);
+      } else {
+        applyContent();
+      }
+    }
+
+    function flipBrochure(delta) {
+      renderBrochurePage(activeBrochureIdx + delta, delta);
+    }
+
+    function goToBrochurePage(index) {
+      if (index === activeBrochureIdx) return;
+      renderBrochurePage(index, index > activeBrochureIdx ? 1 : -1);
+    }
+
+    function openCurrentBrochureZoom() {
+      const page = brochurePages[activeBrochureIdx];
+      openExhibitLightbox(page.src, `Vintage P.C.C. Brochure (${activeBrochureIdx + 1}/${brochurePages.length}) — ${page.title}`);
     }
 
     function openExhibitLightbox(src, title) {
