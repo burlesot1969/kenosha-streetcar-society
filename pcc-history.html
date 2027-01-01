@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    localStorage.removeItem('theme');
+    document.documentElement.classList.remove('light');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenosha Streetcar Society | PCC Streetcar History</title>
+  <!-- Favicon & App Icons -->
+  <link rel="icon" href="favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="Assets/favicon-192x192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="Assets/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#081711">
+
+  <!-- Open Graph / iMessage & Social Rich Link Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kenosha Streetcar Society">
+  <meta property="og:title" content="The Presidents' Conference Committee (PCC) Streetcar | Kenosha Streetcar Society">
+  <meta property="og:description" content="How North American transit leaders engineered the quiet, streamlined PCC streetcar—from 1929 research to 20,000+ cars worldwide and Kenosha's lakefront fleet.">
+  <meta property="og:url" content="https://kenoshastreetcarsociety.com/pcc-history.html">
+  <meta property="og:image" content="https://kenoshastreetcarsociety.com/Assets/social-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Presidents' Conference Committee (PCC) Streetcar | Kenosha Streetcar Society">
+  <meta name="twitter:description" content="How North American transit leaders engineered the quiet, streamlined PCC streetcar—from 1929 research to 20,000+ cars worldwide and Kenosha's lakefront fleet.">
+  <meta name="twitter:image" content="https://kenoshastreetcarsociety.com/Assets/social-share.jpg">
+
+  <meta name="description" content="Editorial museum exhibit on the engineering, timeline, and specifications of the Presidents' Conference Committee (PCC) electric streetcar.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Josefin Sans, Jost, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Jost:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            retroOrange: { DEFAULT: '#A3E4D7', light: '#C8F2EA', dark: '#6AAB9E' },
+            retroAmber: { DEFAULT: '#F39C12', light: '#F9D178', dark: '#A76900' },
+            retroNavy: { DEFAULT: '#081711', light: '#12261E', dark: '#040A07' },
+            retroCream: '#FAF6EE',
+            retroTeal: '#0E2C22',
+            glassBg: 'rgba(8, 23, 17, 0.65)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Jost"', 'sans-serif'],
+            display: ['"Josefin Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/css">
+    body {
+      background-color: #081711;
+      color: #FAF6EE;
+      font-family: 'Jost', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(163, 228, 215, 0.035) 1.5px, transparent 0);
+      background-size: 32px 32px;
+    }
+    .text-display { font-family: 'Josefin Sans', sans-serif; }
+    .text-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* Film Grain Effect */
+    .film-grain {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Neon border */
+    .neon-border {
+      position: relative;
+    }
+    .neon-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, #A3E4D7, #F39C12, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism styling */
+    .glass-card {
+      background: rgba(22, 54, 43, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(163, 228, 215, 0.2);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #081711;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #16362b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A3E4D7;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-retroOrange selection:text-retroNavy">
+
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Colorful Heritage Header Stripe -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-yellow-500 via-green-600 to-blue-600 z-50"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full transition-all duration-300 glass-card border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a class="flex items-center space-x-3 group" href="index.html">
+          <img src="Assets/kss-logo.png" alt="Kenosha Streetcar Society Logo" class="w-12 h-12 rounded-full object-contain drop-shadow-md transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105 shrink-0">
+          <div class="flex flex-col">
+            <span class="text-lg leading-none font-bold tracking-tight text-white font-sans group-hover:text-retroOrange transition-colors">Kenosha Streetcar</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-retroAmber font-extrabold">Society</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-8">
+          <a class="text-retroCream/80 hover:text-retroOrange transition-colors font-medium tracking-wide text-sm" href="index.html">Home</a>
+          <a class="text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm" href="ride.html">Ride &amp; Schedule</a>
+          <a class="text-retroOrange font-semibold tracking-wide text-sm border-b-2 border-retroOrange pb-1" href="fleet.html">The Fleet</a>
+          <a class="text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm" href="experience.html">Experience</a>
+          <a class="text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm" href="events.html">Events &amp; Charters</a>
+        </nav>
+
+        <!-- Right Side Desktop Actions (Support Button + Bell) -->
+        <div class="flex items-center space-x-4">
+          <a class="hidden md:inline-flex px-5 py-2 rounded-full bg-[#D4AF37] text-white hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-md shadow-[#D4AF37]/15 hover:shadow-lg hover:shadow-[#D4AF37]/30 border border-[#D4AF37]/30" href="support.html" style="font-family: 'Jost', sans-serif;">
+            Support &amp; Shop
+          </a>
+
+          <button type="button" onclick="ringTrolleyBell()" id="bell-btn" class="p-2.5 rounded-xl bg-white/5 hover:bg-retroOrange/10 border border-white/10 hover:border-retroOrange/30 text-retroAmber hover:text-retroOrange transition-all duration-300" title="Ring the Trolley Bell!" aria-label="Ring the Trolley Bell">
+            <svg class="w-5 h-5 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </button>
+
+          <!-- Mobile Menu Toggle Button -->
+          <button type="button" id="mobile-toggle" class="md:hidden p-2 text-retroCream/80 hover:text-white" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-card border-b border-white/10 px-6 py-4 space-y-3">
+      <a class="block text-retroCream/80 hover:text-white py-1" href="index.html">Home</a>
+      <a class="block text-retroCream/80 hover:text-white py-1" href="ride.html">Ride &amp; Schedule</a>
+      <a class="block text-retroOrange font-bold py-1" href="fleet.html">The Fleet</a>
+      <a class="block text-retroCream/80 hover:text-white py-1" href="experience.html">Experience</a>
+      <a class="block text-retroCream/80 hover:text-white py-1" href="support.html">Support &amp; Shop</a>
+      <a class="block text-retroCream/80 hover:text-white py-1" href="events.html">Events &amp; Charters</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <article>
+
+      <!-- 1. Restrained Editorial Hero & One-Paragraph Lede -->
+      <section aria-labelledby="exhibit-title" class="relative bg-retroNavy-light/40 border-b border-white/10 py-16 sm:py-20">
+        <div class="absolute inset-0 bg-gradient-to-b from-retroAmber/5 to-transparent pointer-events-none" aria-hidden="true"></div>
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 relative space-y-6">
+          <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-retroCream/70">
+            <a href="index.html" class="hover:text-retroOrange transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#fleet" class="hover:text-retroOrange transition-colors">The Fleet</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-retroAmber">PCC History</span>
+          </nav>
+
+          <div class="space-y-4">
+            <p class="text-xs uppercase tracking-[0.25em] text-retroAmber font-bold">Archival Exhibit • Electric Rail Heritage</p>
+            <h1 id="exhibit-title" class="text-display text-3xl sm:text-5xl font-bold text-white leading-tight">
+              The Presidents&rsquo; Conference Committee Streetcar
+            </h1>
+            <div class="w-16 h-1 bg-retroOrange rounded-full"></div>
+          </div>
+
+          <p class="text-base sm:text-lg text-retroCream/90 font-normal leading-relaxed">
+            Conceived at the dawn of the Great Depression by a coalition of North American transit executives and engineers, the Presidents&rsquo; Conference Committee (PCC) streetcar was designed from the rails up to answer the rapid rise of the private automobile. Combining scientific acoustic research, automotive-inspired propulsion, and sleek Art Deco streamlining into a single standardized design, the PCC transformed electric street railways across North America and Europe—and remains the living mechanical heart of Kenosha&rsquo;s lakefront line nearly a century later.
+          </p>
+
+          <!--
+            LOCAL IMAGE PLACEHOLDER — HERO EXHIBIT PHOTO
+            Replace this placeholder block with a photo from Assets/ when ready.
+            Example:
+            <img src="Assets/fleet-photos/pcc-4609-pittsburgh.jpg"
+                 alt="Streamlined mid-century PCC electric streetcar in classic livery"
+                 class="w-full h-full object-cover">
+          -->
+          <figure class="pt-4">
+            <div class="rounded-2xl aspect-[16/8] bg-retroNavy-dark/80 border border-dashed border-retroOrange/35 flex flex-col items-center justify-center text-center p-8 space-y-2">
+              <span class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Exhibit Plate 01 • Hero Photograph Placeholder</span>
+              <p class="text-base text-retroCream/80 max-w-lg">
+                Drop a wide archival or fleet PCC photograph from <code class="text-retroOrange font-mono text-sm">Assets/</code> here (recommended 16:9 horizontal framing).
+              </p>
+            </div>
+            <figcaption class="mt-3 text-sm text-retroCream/75 font-serif italic">
+              The streamlined steel silhouette, wraparound windshield, and standee windows defined the PCC streetcar across two generations of urban transit.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2. Three Concise Engineering Highlights -->
+      <section aria-labelledby="engineering-heading" class="py-16 sm:py-20 max-w-5xl mx-auto px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl space-y-3">
+          <p class="text-xs uppercase tracking-[0.25em] text-retroOrange font-bold">Engineering Breakthroughs</p>
+          <h2 id="engineering-heading" class="text-serif text-3xl sm:text-4xl font-semibold text-white">
+            Built to Outpace &amp; Out-Quiet the Automobile
+          </h2>
+          <p class="text-base text-retroCream/85 leading-relaxed">
+            Earlier wooden and heavy-steel trolleys were loud, stiff, and slow to accelerate. Rather than patching old designs, the committee engineered three foundational innovations that redefined electric rail comfort.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-3">
+            <span class="inline-block font-mono text-xs uppercase tracking-widest text-retroAmber font-bold">01 · Acoustics</span>
+            <h3 class="text-display text-xl font-bold text-white">Resilient Rubber Wheels</h3>
+            <p class="text-base text-retroCream/90 leading-relaxed">
+              Layered rubber-and-steel &ldquo;sandwich&rdquo; wheels—paired with rubber-cushioned Clark trucks—absorbed rail-joint impacts and suppressed flange squeal on tight city curves, earning the PCC its reputation for a hushed, gliding ride.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-3">
+            <span class="inline-block font-mono text-xs uppercase tracking-widest text-retroAmber font-bold">02 · Drivetrain</span>
+            <h3 class="text-display text-xl font-bold text-white">Hypoid Automotive Gearing</h3>
+            <p class="text-base text-retroCream/90 leading-relaxed">
+              Swapping heavy, whining spur gears for compact automotive-style hypoid right-angle gear drives let lightweight high-speed motors deliver brisk, smooth acceleration capable of keeping pace with modern street traffic.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-3">
+            <span class="inline-block font-mono text-xs uppercase tracking-widest text-retroAmber font-bold">03 · Manufacturing</span>
+            <h3 class="text-display text-xl font-bold text-white">Standardized Modular Build</h3>
+            <p class="text-base text-retroCream/90 leading-relaxed">
+              Shared committee blueprints—welded steel framing, multi-notch rotary accelerators, and foot-pedal controls—allowed multiple builders to manufacture interchangeable fleets, slashing per-car costs and simplifying decades of maintenance.
+            </p>
+          </div>
+        </div>
+
+        <!--
+          LOCAL IMAGE PLACEHOLDER — MECHANICAL / TRUCK DETAIL
+          Replace this placeholder block with a photo or diagram from Assets/ when ready.
+          Example:
+          <img src="Assets/blueprints/pcc-4616-undercarriage.webp"
+               alt="Underbody diagram showing Clark B2 trucks, hypoid drive, and rotary accelerator"
+               class="w-full h-full object-cover">
+        -->
+        <figure>
+          <div class="rounded-2xl aspect-[16/7] bg-retroNavy-light/60 border border-dashed border-retroAmber/35 flex flex-col items-center justify-center text-center p-6 space-y-2">
+            <span class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Exhibit Plate 02 • Mechanical Detail Placeholder</span>
+            <p class="text-base text-retroCream/80 max-w-xl">
+              Optional spot for a truck, wheelset, or car-barn mechanical photograph from <code class="text-retroOrange font-mono text-sm">Assets/</code> (e.g., <code class="text-retroOrange font-mono text-sm">Assets/blueprints/pcc-4616-undercarriage.webp</code>).
+            </p>
+          </div>
+          <figcaption class="mt-3 text-sm text-retroCream/75 font-serif italic">
+            Beneath the passenger floor, rubber-sprung trucks, hypoid axles, and a multi-step rotary accelerator turned 600V DC overhead power into effortless urban speed.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 3. Five-Stage Editorial Timeline -->
+      <section aria-labelledby="timeline-heading" class="py-16 sm:py-20 bg-retroNavy-dark/50 border-y border-white/10">
+        <div class="max-w-5xl mx-auto px-6 lg:px-8 space-y-10">
+          <div class="max-w-3xl space-y-3">
+            <p class="text-xs uppercase tracking-[0.25em] text-retroAmber font-bold">Chronology</p>
+            <h2 id="timeline-heading" class="text-serif text-3xl sm:text-4xl font-semibold text-white">
+              From Depression-Era Research to Global Standard
+            </h2>
+            <p class="text-base text-retroCream/85 leading-relaxed">
+              Across five distinct chapters, a single North American engineering study grew into a fleet of more than twenty thousand electric streetcars worldwide.
+            </p>
+          </div>
+
+          <ol class="relative border-l-2 border-retroAmber/40 ml-3 sm:ml-4 space-y-8 pl-7 sm:pl-10">
+            <li class="relative">
+              <span class="absolute -left-[2.2rem] sm:-left-[2.95rem] top-1.5 w-4 h-4 rounded-full bg-retroAmber border-4 border-retroNavy shadow" aria-hidden="true"></span>
+              <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-2">
+                <p class="font-mono text-sm uppercase tracking-wider text-retroAmber font-bold">1929–1931</p>
+                <h3 class="text-display text-xl font-bold text-white">The Committee Forms &amp; Research Begins</h3>
+                <p class="text-base text-retroCream/90 leading-relaxed">
+                  Transit presidents from major North American rail operators organize the Electric Railway Presidents&rsquo; Conference Committee under Dr. Thomas Conway Jr. and hire chief engineer C.F. Hirshfeld. Operating out of a Brooklyn testing laboratory, the team measures noise, vibration, and braking physics before drafting a single production car.
+                </p>
+              </div>
+            </li>
+
+            <li class="relative">
+              <span class="absolute -left-[2.2rem] sm:-left-[2.95rem] top-1.5 w-4 h-4 rounded-full bg-retroOrange border-4 border-retroNavy shadow" aria-hidden="true"></span>
+              <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-2">
+                <p class="font-mono text-sm uppercase tracking-wider text-retroOrange font-bold">1936</p>
+                <h3 class="text-display text-xl font-bold text-white">First Revenue Service</h3>
+                <p class="text-base text-retroCream/90 leading-relaxed">
+                  Following experimental Model A and Model B prototypes, the first production PCC streetcars enter regular passenger service—debuting in Brooklyn, Baltimore, Chicago, and Pittsburgh. Riders immediately embrace the smooth foot-pedal control, plush seating, and quiet glide.
+                </p>
+              </div>
+            </li>
+
+            <li class="relative">
+              <span class="absolute -left-[2.2rem] sm:-left-[2.95rem] top-1.5 w-4 h-4 rounded-full bg-retroAmber border-4 border-retroNavy shadow" aria-hidden="true"></span>
+              <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-2">
+                <p class="font-mono text-sm uppercase tracking-wider text-retroAmber font-bold">1935–1952</p>
+                <h3 class="text-display text-xl font-bold text-white">The North American Production Era (~5,000 Built)</h3>
+                <p class="text-base text-retroCream/90 leading-relaxed">
+                  St. Louis Car Company, Pullman-Standard, and Canadian Car &amp; Foundry (assembling St. Louis shells for Toronto and Canadian cities) build <strong class="text-white font-semibold">roughly 5,000 PCC streetcars</strong> across North America, evolving through wartime &ldquo;air-electric&rdquo; and post-war &ldquo;all-electric&rdquo; standee-window models.
+                </p>
+              </div>
+            </li>
+
+            <li class="relative">
+              <span class="absolute -left-[2.2rem] sm:-left-[2.95rem] top-1.5 w-4 h-4 rounded-full bg-retroOrange border-4 border-retroNavy shadow" aria-hidden="true"></span>
+              <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-2">
+                <p class="font-mono text-sm uppercase tracking-wider text-retroOrange font-bold">Post-WWII–1978</p>
+                <h3 class="text-display text-xl font-bold text-white">European Expansion (15,000+ PCC-Derived Cars)</h3>
+                <p class="text-base text-retroCream/90 leading-relaxed">
+                  Even as U.S. streetcar lines contract, PCC licenses reshape urban rail across Europe. Builders including Belgium&rsquo;s La Brugeoise et Nivelles and Czechoslovakia&rsquo;s ČKD Tatra (notably the iconic T3) construct <strong class="text-white font-semibold">over 15,000 PCC-derived trams</strong> that serve cities from Brussels and The Hague to Prague and beyond.
+                </p>
+              </div>
+            </li>
+
+            <li class="relative">
+              <span class="absolute -left-[2.2rem] sm:-left-[2.95rem] top-1.5 w-4 h-4 rounded-full bg-retroAmber border-4 border-retroNavy shadow" aria-hidden="true"></span>
+              <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-2">
+                <p class="font-mono text-sm uppercase tracking-wider text-retroAmber font-bold">Today</p>
+                <h3 class="text-display text-xl font-bold text-white">Living Heritage (328+ Preserved Worldwide)</h3>
+                <p class="text-base text-retroCream/90 leading-relaxed">
+                  Thanks to their rugged steel framing and modular engineering, <strong class="text-white font-semibold">more than 328 PCC streetcars</strong> survive today in museums and daily heritage service—continuing to carry riders in cities such as San Francisco, Philadelphia, Boston, and Kenosha, Wisconsin.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 4. Clean Specification Card -->
+      <section aria-labelledby="specs-heading" class="py-16 sm:py-20 max-w-5xl mx-auto px-6 lg:px-8 space-y-8">
+        <div class="max-w-3xl space-y-3">
+          <p class="text-xs uppercase tracking-[0.25em] text-retroOrange font-bold">Reference Sheet</p>
+          <h2 id="specs-heading" class="text-serif text-3xl sm:text-4xl font-semibold text-white">
+            Standard PCC Technical Specifications
+          </h2>
+          <p class="text-base text-retroCream/85 leading-relaxed">
+            While individual transit agencies customized widths, door placements, and track gauges, North American PCC streetcars shared a remarkably consistent mechanical envelope.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 neon-border">
+          <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="p-4 rounded-2xl bg-retroNavy/65 border border-white/10 space-y-1.5">
+              <dt class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Primary Builders</dt>
+              <dd class="text-base text-white font-medium leading-snug">St. Louis Car Co. &amp; Pullman-Standard</dd>
+              <p class="text-sm text-retroCream/75">Plus Canadian Car &amp; Foundry assembly for Canadian orders.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-retroNavy/65 border border-white/10 space-y-1.5">
+              <dt class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Overall Length</dt>
+              <dd class="text-base text-white font-medium leading-snug">46 &ndash; 50.5 ft (14.0 &ndash; 15.4 m)</dd>
+              <p class="text-sm text-retroCream/75">Compact single-unit body engineered for tight city corners.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-retroNavy/65 border border-white/10 space-y-1.5">
+              <dt class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Seating Capacity</dt>
+              <dd class="text-base text-white font-medium leading-snug">52 &ndash; 61 passengers</dd>
+              <p class="text-sm text-retroCream/75">Standard transverse seating; varies with door &amp; lift layouts.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-retroNavy/65 border border-white/10 space-y-1.5">
+              <dt class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Top Speed</dt>
+              <dd class="text-base text-white font-medium leading-snug">~50 mph (~80 km/h)</dd>
+              <p class="text-sm text-retroCream/75">Paired with rapid, jerk-free multi-step acceleration.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-retroNavy/65 border border-white/10 space-y-1.5">
+              <dt class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Power Supply</dt>
+              <dd class="text-base text-white font-medium leading-snug">600V DC Overhead Wire</dd>
+              <p class="text-sm text-retroCream/75">Collected via roof-mounted trolley pole and carbon shoe.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-retroNavy/65 border border-white/10 space-y-1.5">
+              <dt class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Braking System</dt>
+              <dd class="text-base text-white font-medium leading-snug">Dynamic, Friction &amp; Magnetic</dd>
+              <p class="text-sm text-retroCream/75">Three-stage blended stopping: motor resistance, mechanical brakes, and electromagnetic rail shoes.</p>
+            </div>
+          </dl>
+        </div>
+
+        <!--
+          LOCAL IMAGE PLACEHOLDER — ARCHIVAL ELEVATION OR HISTORIC LINE PHOTO
+          Replace this placeholder block with a photo or plate from Assets/ when ready.
+          Example:
+          <img src="Assets/blueprints/pcc-4616-side-plan.webp"
+               alt="Side elevation and interior floor plan of a Kenosha PCC streetcar"
+               class="w-full h-full object-cover">
+        -->
+        <figure>
+          <div class="rounded-2xl aspect-[16/7] bg-retroNavy-light/60 border border-dashed border-retroOrange/35 flex flex-col items-center justify-center text-center p-6 space-y-2">
+            <span class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">Exhibit Plate 03 • Archival Elevation Placeholder</span>
+            <p class="text-base text-retroCream/80 max-w-xl">
+              Drop a side-profile photo or technical blueprint from <code class="text-retroOrange font-mono text-sm">Assets/</code> here (e.g., <code class="text-retroOrange font-mono text-sm">Assets/blueprints/pcc-4616-side-plan.webp</code>).
+            </p>
+          </div>
+        </figure>
+      </section>
+
+      <!-- 5. "From Global Standard to Kenosha" Closing Card -->
+      <section aria-labelledby="kenosha-bridge-heading" class="pb-20 max-w-5xl mx-auto px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-8 sm:p-10 border border-retroAmber/30 shadow-2xl space-y-6">
+          <div class="space-y-3">
+            <p class="text-xs uppercase tracking-[0.25em] text-retroAmber font-bold">Living History on Lake Michigan</p>
+            <h2 id="kenosha-bridge-heading" class="text-serif text-3xl sm:text-4xl font-semibold text-white">
+              From Global Standard to Kenosha
+            </h2>
+            <p class="text-base text-retroCream/90 leading-relaxed max-w-3xl">
+              Kenosha&rsquo;s 1.73-mile lakefront loop keeps this landmark chapter of transit engineering in everyday motion. Our seven operating PCC streetcars—six 1950&ndash;1951 Canadian Car &amp; Foundry / St. Louis Car Co. ex-Toronto Class A-8 cars and one 1948 St. Louis Car Co. ex-Philadelphia SEPTA car—wear classic North American city liveries and carry riders year-round along HarborPark.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="index.html#fleet" class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-retroNavy font-bold text-sm uppercase tracking-wider shadow-lg transition-colors">
+              <span>&larr; Back to Kenosha&rsquo;s Fleet</span>
+            </a>
+            <a href="fleet.html#blueprints" class="inline-flex items-center space-x-2 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-retroCream hover:text-white font-semibold text-sm transition-colors">
+              <span>Explore PCC #4616 Blueprints &rarr;</span>
+            </a>
+          </div>
+
+          <p class="pt-6 border-t border-white/10 text-sm text-retroCream/70 leading-relaxed">
+            Historical summary compiled from Kenosha Streetcar Society archives and informed by the
+            <a href="https://en.wikipedia.org/wiki/PCC_streetcar" target="_blank" rel="noopener noreferrer" class="text-retroOrange hover:text-retroAmber underline underline-offset-2 transition-colors">Wikipedia article on the PCC streetcar</a>
+            (CC BY-SA 4.0).
+          </p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Neo-Retro Footer -->
+  <footer class="bg-retroNavy-dark border-t-2 border-retroOrange pt-16 pb-8 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-12">
+
+      <!-- Footer Top Split -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-b border-white/5 pb-12">
+        <div class="text-center md:text-left space-y-3">
+          <div class="flex items-center justify-center md:justify-start space-x-3">
+            <img src="Assets/kss-logo.png" alt="Kenosha Streetcar Society Logo" class="w-10 h-10 rounded-full object-contain drop-shadow shrink-0">
+            <span class="text-md font-bold tracking-tight text-white font-sans">Kenosha Streetcar Society</span>
+          </div>
+          <p class="text-sm text-retroCream/70 font-light max-w-md">Preserving Kenosha&rsquo;s historic electric streetcar heritage along Lake Michigan.</p>
+          <p class="text-xs text-retroCream/60 font-sans leading-relaxed">
+            P.O. Box 2263, Kenosha, WI 53141 &nbsp;&bull;&nbsp;
+            <a href="mailto:kenoshastreetcarsociety@gmail.com" class="text-retroAmber hover:underline">kenoshastreetcarsociety@gmail.com</a><br>
+            Monthly board meeting venues rotate &mdash; email a board member for the next location.
+          </p>
+        </div>
+
+        <!-- Social & Action links -->
+        <div class="flex flex-wrap justify-center md:justify-end gap-6 text-sm text-retroCream/70">
+          <a class="hover:text-retroOrange transition-colors" href="ride.html">Timetables</a>
+          <a class="hover:text-retroOrange transition-colors" href="fleet.html">Fleet Guide</a>
+          <a class="hover:text-retroOrange transition-colors" href="experience.html">Experience</a>
+          <a class="hover:text-retroOrange transition-colors" href="support.html">Shop</a>
+          <a class="hover:text-retroOrange transition-colors" href="events.html">Charters</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Copyright -->
+      <div class="flex flex-col sm:flex-row justify-between items-center text-xs text-retroCream/40">
+        <span>&copy; 2026 Kenosha Streetcar Society. All Rights Reserved.</span>
+        <span class="mt-2 sm:mt-0 font-mono tracking-widest uppercase">Built with Heritage</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toggle Menu & Sound Script -->
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const toggle = document.getElementById('mobile-toggle');
+      if (!menu) return;
+      menu.classList.toggle('hidden');
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', String(!menu.classList.contains('hidden')));
+      }
+    }
+
+    let trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+    function ringTrolleyBell() {
+      const btn = document.getElementById('bell-btn');
+      if (btn) {
+        btn.classList.add('scale-90', 'rotate-6');
+        setTimeout(() => btn.classList.remove('scale-90', 'rotate-6'), 150);
+      }
+
+      try {
+        if (!trolleyBellAudio) {
+          trolleyBellAudio = new Audio('Assets/audio%20assets/Authentic%20Trolley%20Bell.mp3');
+        }
+        trolleyBellAudio.currentTime = 0;
+        trolleyBellAudio.play().catch(function() {
+          const fallback = new Audio('Assets/audio assets/Authentic Trolley Bell.mp3');
+          fallback.play().catch(function(err) { console.log('Audio playback error:', err); });
+        });
+      } catch (err) {
+        console.error('Error playing bell audio:', err);
+      }
+    }
+  </script>
+
+</body>
+</html>
