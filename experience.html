@@ -430,7 +430,7 @@
       <a class='block text-retroCream/80 hover:text-white py-1' href='fleet.html'>The Fleet</a>
       <a class='block text-retroCream/80 hover:text-white py-1' href='pcc-history.html'>PCC History &amp; Brochures</a>
       <a class='block text-retroOrange font-bold py-1' href='experience.html'>Tour &amp; Gallery</a>
-      <a class='block text-retroAmber hover:text-white py-1 pl-3 text-sm' href='#history-wall' onclick='toggleMobileMenu()'>&rarr; Photo Gallery (24)</a>
+      <a class='block text-retroAmber hover:text-white py-1 pl-3 text-sm' href='#history-wall' onclick='toggleMobileMenu()'>&rarr; Photo Gallery</a>
       <a class='block text-retroCream/80 hover:text-white py-1' href='events.html'>Events</a>
       <a class='block text-retroCream/80 hover:text-white py-1' href='support.html'>Support &amp; Shop</a>
     </div>
@@ -450,7 +450,7 @@
             🎧 Live GPS Audio Tour
           </a>
           <a href="#history-wall" class="px-3.5 py-1.5 rounded-full bg-retroAmber/15 hover:bg-retroAmber/25 border border-retroAmber/40 text-xs font-bold text-retroAmber transition-colors">
-            📸 Photo Gallery (24)
+            📸 Photo Gallery (26)
           </a>
         </div>
       </div>
@@ -843,11 +843,11 @@
 
         <!-- Category Filter Pills -->
         <div class="flex flex-wrap items-center justify-center gap-2 mb-10 font-sans" role="tablist" aria-label="Filter gallery photos">
-          <button type="button" onclick="filterHistoryWall('all')" data-gal-cat="all" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-retroOrange text-retroNavy shadow transition-all">All Photos (24)</button>
+          <button type="button" onclick="filterHistoryWall('all')" data-gal-cat="all" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-retroOrange text-retroNavy shadow transition-all">All Photos (26)</button>
           <button type="button" onclick="filterHistoryWall('lakefront')" data-gal-cat="lakefront" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Lakefront &amp; Loop</button>
-          <button type="button" onclick="filterHistoryWall('fleet')" data-gal-cat="fleet" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Fleet &amp; Details</button>
-          <button type="button" onclick="filterHistoryWall('barn')" data-gal-cat="barn" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Car Barn &amp; Seasons</button>
-          <button type="button" onclick="filterHistoryWall('art')" data-gal-cat="art" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Fine Art &amp; Motion</button>
+          <button type="button" onclick="filterHistoryWall('fleet')" data-gal-cat="fleet" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Fleet &amp; Emblems</button>
+          <button type="button" onclick="filterHistoryWall('barn')" data-gal-cat="barn" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Car Barn &amp; People</button>
+          <button type="button" onclick="filterHistoryWall('seasons')" data-gal-cat="seasons" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Seasons &amp; Press</button>
         </div>
 
         <!-- Real Photography Grid (Populated Dynamically) -->
@@ -856,7 +856,7 @@
         <!-- Expand / Collapse Toggle -->
         <div id="history-wall-more-wrap" class="mt-10 text-center">
           <button type="button" id="history-wall-more-btn" onclick="toggleShowAllGallery()" class="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-retroOrange/15 border border-white/15 hover:border-retroOrange/40 text-retroCream hover:text-retroOrange font-bold text-xs uppercase tracking-wider transition-all">
-            <span>View All 24 Photographs</span>
+            <span>View All 26 Photographs</span>
             <span>↓</span>
           </button>
         </div>
@@ -2352,174 +2352,193 @@
       }, 4500);
     }
 
-    // Southport History Wall — Curated Real Photography Gallery (24 Photos)
+    // Southport History Wall — Curated Real Photography Gallery (26 Hand-Selected Photos)
     const galleryItems = [
       {
-        src: "Assets/gallery/01-lakefront-cincinnati-4616.webp",
+        src: "Assets/gallery/kss-gallery-24.webp",
         title: "Cincinnati #4616 Along Lake Michigan",
-        desc: "Yellow PCC #4616 gliding past lush lakeside trees with Lake Michigan and the Kenosha pier sparkling in the background.",
+        desc: "Bright yellow PCC #4616 curving past lush HarborPark trees with sparkling Lake Michigan and the pier right behind it.",
         cat: "lakefront",
         credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/gallery/02-lighthouse-corridor.webp",
-        title: "Southport Lighthouse & Tree-Lined Corridor",
-        desc: "Looking straight down the grass-lined HarborPark trackway with the historic red Kenosha North Pierhead Lighthouse visible to the left.",
+        src: "Assets/gallery/kss-gallery-22.webp",
+        title: "Southport Lighthouse & Tree-Lined Trackway",
+        desc: "Toronto #4610 gliding down Kenosha's grass-lined lakefront corridor with the red North Pierhead Lighthouse visible to the left.",
         cat: "lakefront",
         credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/gallery/03-downtown-toronto-4610.webp",
-        title: "Toronto \"Red Rocket\" #4610 Downtown",
-        desc: "Classic maroon-and-cream PCC #4610 curving past downtown Kenosha storefronts on a bright summer afternoon.",
-        cat: "lakefront",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/04-harborpark-marina-panorama.webp",
-        title: "HarborPark Marina Panorama",
-        desc: "Elevated harbor view capturing a green PCC rolling along the waterfront beside moored sailboats.",
-        cat: "lakefront",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/05-harbor-twilight-4615.webp",
+        src: "Assets/gallery/kss-gallery-01.webp",
         title: "Blue Hour at HarborPark (#4615)",
-        desc: "Orange Johnstown PCC #4615 illuminated at dusk against calm evening reflections in the Kenosha harbor.",
-        cat: "art",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/06-station-stop-pittsburgh-4609.webp",
-        title: "Pittsburgh #4609 at the Boarding Platform",
-        desc: "Crisp red-and-white PCC #4609 paused at a brick HarborPark station stop under clear blue skies.",
-        cat: "fleet",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/07-sculpture-walk-muni-4617.webp",
-        title: "Sculpture Walk & San Francisco #4617",
-        desc: "HarborPark's steel lakefront sculpture framing green San Francisco Muni \"Wings\" PCC #4617.",
+        desc: "Johnstown orange PCC #4615 glowing at twilight along calm evening reflections in Kenosha's harbor.",
         cat: "lakefront",
         credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/gallery/08-bw-motion-study.webp",
-        title: "Streamlined Motion (Monochrome Study)",
-        desc: "Fine-art black-and-white panning photograph capturing the timeless Art Deco speed of a PCC in motion.",
-        cat: "art",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/09-car-barn-trio-2185-4616.webp",
-        title: "Inside the Car Barn: Three Liveries Side-by-Side",
-        desc: "Behind the scenes inside the Joseph McCarthy Transit Center featuring Philadelphia SEPTA #2185, green PCC #4617, and Cincinnati #4616.",
-        cat: "barn",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/10-winter-snow-4609.webp",
-        title: "Wisconsin Winter Service (#4609)",
-        desc: "Pittsburgh #4609 faithfully rolling through fresh winter snow along Kenosha's year-round streetcar loop.",
-        cat: "barn",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/11-harbor-curve-4610.webp",
-        title: "Harbor Waterfront Curve (#4610)",
-        desc: "Wide scenic shot of Toronto #4610 curving along the grassy harbor promenade under summer skies.",
+        src: "Assets/gallery/kss-gallery-18.webp",
+        title: "Departing the Joseph McCarthy Transit Center (#4616)",
+        desc: "Golden afternoon light on yellow PCC #4616 rolling past the historic brick transit center onto the 1.73-mile loop.",
         cat: "lakefront",
         credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/gallery/12-streetcar-day-4609.webp",
-        title: "Streetcar Day Celebration",
-        desc: "PCC #4609 gleaming in red and white as visitors and Society volunteers gather for Kenosha's annual Streetcar Day.",
+        src: "Assets/gallery/kss-gallery-02.webp",
+        title: "San Francisco Muni \"Wings\" #4617",
+        desc: "Head-on portrait of green-and-cream PCC #4617 gliding down the lush green lawn right-of-way framed by classic streetlamps.",
         cat: "fleet",
         credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/gallery/13-red-rocket-4610-portrait.webp",
-        title: "Portrait of \"Red Rocket\" #4610",
-        desc: "Sunlit front three-quarter view of ex-TTC Class A-8 streetcar #4610 rolling along the grass trackway.",
+        src: "Assets/gallery/kss-gallery-23.webp",
+        title: "Toronto \"Red Rocket\" #4610 in Summer Sun",
+        desc: "Crisp front three-quarter view of maroon-and-cream ex-TTC Class A-8 streetcar #4610 along HarborPark.",
         cat: "fleet",
         credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/gallery/14-cabin-sunbeams-interior.webp",
-        title: "Afternoon Sunbeams Inside the Cabin",
-        desc: "Warm Lake Michigan sunlight pouring through standee windows onto classic mid-century seats and chrome stanchions.",
+        src: "Assets/gallery/kss-gallery-12.webp",
+        title: "Car Barn Open House",
+        desc: "Visitors exploring inside Kenosha's streetcar maintenance barn between SEPTA #2185 and Cincinnati #4616.",
+        cat: "barn",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-10.webp",
+        title: "Inside the Maintenance Barn: #4606 & #4615",
+        desc: "Elevated overhead view inside the Joseph McCarthy Transit Center showing Chicago #4606 and Johnstown #4615 over the service pit.",
+        cat: "barn",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-19.webp",
+        title: "Halloween Jack-o'-Lantern Streetcar (#4615)",
+        desc: "Festive autumn spirit as orange Johnstown #4615 wears its classic pumpkin smile for October riders.",
+        cat: "seasons",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-20.webp",
+        title: "Holiday Wreath Service (#4609)",
+        desc: "Red-and-white Pittsburgh #4609 dressed with a seasonal evergreen wreath for Kenosha's winter riders.",
+        cat: "seasons",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-13.webp",
+        title: "At the Controls",
+        desc: "Inside the PCC operator's cab—foot-pedal controls, vintage gauges, farebox, and a welcoming smile for Kenosha riders.",
+        cat: "barn",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-09.webp",
+        title: "Step Aboard: Classic 1950s Interior",
+        desc: "Symmetrical view down the bright passenger aisle showcasing maroon cushioned seats, chrome stanchions, and standee windows.",
         cat: "fleet",
         credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/gallery/15-maintenance-pit-4615.webp",
+        src: "Assets/gallery/kss-gallery-04.webp",
+        title: "Chicago \"Green Hornet\" #4606 — Front View",
+        desc: "Head-on portrait of PCC #4606 in Chicago Surface Lines green, cream, and orange-red trim with doors open for boarding.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-05.webp",
+        title: "Cincinnati #4616 — Front View",
+        desc: "Bright yellow PCC #4616 sporting its green belt stripes and classic winged front headlight emblem.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-06.webp",
+        title: "San Francisco #4617 — Front View",
+        desc: "Close-up of PCC #4617's iconic San Francisco Municipal Railway \"Wings\" nose and City Hall Kenosha rollsign.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-07.webp",
+        title: "San Francisco #4617 — Rear View",
+        desc: "Rear elevation of PCC #4617 highlighting its trolley retriever reel, dual rear windows, and 13-ft trolley pole.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-08.webp",
+        title: "Chicago \"Green Hornet\" #4606 — Rear View",
+        desc: "Classic tail-end symmetry of PCC #4606 parked in the sun outside the car barn.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-03.webp",
         title: "Over the Inspection Pit (#4615)",
-        desc: "Johnstown #4615 positioned over the car barn maintenance pit where Kenosha's streetcar mechanics keep 1951 hardware rolling.",
+        desc: "Johnstown #4615 perched directly above the maintenance pit where mechanics inspect trucks, motors, and brakes.",
         cat: "barn",
         credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/gallery/16-downtown-monochrome-4610.webp",
-        title: "Downtown Corner in Black & White",
-        desc: "Timeless monochrome architectural portrait of PCC #4610 rounding the downtown Kenosha loop.",
-        cat: "art",
+        src: "Assets/gallery/kss-gallery-11.webp",
+        title: "Joseph McCarthy Transit Center",
+        desc: "The arched clock window and stone facade of Kenosha's transit center, named for the visionary director behind the 2000 streetcar revival.",
+        cat: "barn",
         credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/gallery/17-brick-promenade-approach.webp",
-        title: "Approaching Along the Brick Promenade",
-        desc: "Sweeping perspective of Pittsburgh #4609 arriving down the brick HarborPark walkway.",
+        src: "Assets/gallery/kss-gallery-17.webp",
+        title: "Spare Bi-Fold Doors in the Rafters",
+        desc: "A colorful rack of painted PCC bi-fold doors stored high in the car barn—ready whenever a historic car needs bodywork.",
+        cat: "barn",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-14.webp",
+        title: "Historic Emblem: Chicago Surface Lines",
+        desc: "Close-up of the interlocking orange-and-white CSL monogram painted on PCC #4606.",
+        cat: "fleet",
+        fit: "contain",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-15.webp",
+        title: "Historic Emblem: San Francisco Municipal Railway",
+        desc: "Classic green-and-cream S.F. Municipal Railway roundel adorning PCC #4617.",
+        cat: "fleet",
+        fit: "contain",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-16.webp",
+        title: "Historic Emblem: Pittsburgh Railways",
+        desc: "Winged red-and-white Pittsburgh Railways Company crest painted on PCC #4609.",
+        cat: "fleet",
+        fit: "contain",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/kss-gallery-21.webp",
+        title: "Cincinnati #4616 in Motion",
+        desc: "Dynamic panning shot capturing the smooth electric glide of yellow PCC #4616 along the loop.",
         cat: "lakefront",
         credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/gallery/18-museum-motion-4616.webp",
-        title: "Golden Blur Past the Museum (#4616)",
-        desc: "Slow-shutter panning study of yellow Cincinnati #4616 gliding past Kenosha's Civil War Museum.",
-        cat: "art",
-        credit: "Photo: Todd Burleson"
+        src: "Assets/gallery/kss-gallery-25.webp",
+        title: "Kenosha News Front Page: \"Hundreds Turn Out to Ride\"",
+        desc: "Front-page local press coverage of Kenosha Streetcar Day featuring PCC #4609 and the KLUG LEGO Transit Center display.",
+        cat: "seasons",
+        fit: "contain",
+        credit: "Archive: Kenosha News / Todd Burleson"
       },
       {
-        src: "Assets/gallery/19-sunlit-profile-4610.webp",
-        title: "Low-Angle Profile of PCC #4610",
-        desc: "Dramatic sunlit profile showcasing the streamlined cream roofline and maroon beltline of #4610.",
-        cat: "fleet",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/20-ttc-wing-crest-detail.webp",
-        title: "Heritage Craftsmanship: TTC Wing Crest",
-        desc: "Close-up detail of the classic gold Toronto Transit Commission wing emblem and gleaming enamel finish on #4610.",
-        cat: "fleet",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/21-summer-tracks-4609.webp",
-        title: "Summer Green & Pittsburgh Red (#4609)",
-        desc: "Vertical portrait of PCC #4609 gliding down the lush green lawn right-of-way.",
-        cat: "fleet",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/22-neighborhood-trees-4617.webp",
-        title: "Shady Trees & Historic Architecture (#4617)",
-        desc: "San Francisco #4617 rolling quietly past mature summer trees and historic downtown Kenosha landmarks.",
-        cat: "lakefront",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/23-fifth-avenue-crossing-4609.webp",
-        title: "5th Avenue Streetcar Crossing",
-        desc: "Classic mixed-traffic urban transit moment as PCC #4609 shares 5th Avenue in downtown Kenosha.",
-        cat: "lakefront",
-        credit: "Photo: Todd Burleson"
-      },
-      {
-        src: "Assets/gallery/24-winter-motion-4609.webp",
-        title: "Winter Panning Blur (#4609)",
-        desc: "Dynamic motion study of red-and-white PCC #4609 slicing past snow-dusted harbor tracks.",
-        cat: "art",
+        src: "Assets/gallery/kss-gallery-26.webp",
+        title: "Red Rocket in Three Beats (Triptych)",
+        desc: "Three-frame visual sequence capturing PCC #4610 from stillness to smooth departure past downtown Kenosha.",
+        cat: "seasons",
+        fit: "contain",
         credit: "Photo: Todd Burleson"
       }
     ];
@@ -2550,9 +2569,12 @@
 
       grid.innerHTML = toRender.map((idx) => {
         const item = galleryItems[idx];
+        const imgFitClass = item.fit === 'contain'
+          ? 'w-full h-full object-contain p-2 bg-retroNavy-dark opacity-95 group-hover:scale-[1.03] group-hover:opacity-100 transition duration-500'
+          : 'w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition duration-700';
         return `
           <div onclick="openGalleryLightbox(${idx})" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-[4/3] border border-white/10">
-            <img loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="${item.src}" alt="${item.title}">
+            <img loading="lazy" class="${imgFitClass}" src="${item.src}" alt="${item.title}">
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300 flex items-end p-5">
               <div class="text-white text-xs space-y-1">
                 <span class="font-bold block text-sm text-retroAmber font-display leading-snug">${item.title}</span>
