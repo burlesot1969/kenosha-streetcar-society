@@ -1347,31 +1347,91 @@
 
         </div>
 
-        <!-- Official Kenosha Streetcar Society Instagram Companion Strip -->
-        <div class="mt-8 glass-card rounded-3xl p-5 sm:p-6 border border-white/10 hover:border-retroOrange/35 transition duration-300 font-sans" data-aos="fade-up" data-aos-delay="150">
-          <div class="flex flex-col md:flex-row items-center gap-6">
-            <a href="https://www.instagram.com/kenoshastreetcarsociety/" target="_blank" rel="noopener noreferrer" class="w-full md:w-56 aspect-video md:aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-950 border border-white/10 shrink-0 block group">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 3.jpeg" alt="Kenosha Streetcar Society on Instagram — Car 4615 in morning sunlight">
-            </a>
-            <div class="flex-1 space-y-2 text-center md:text-left">
-              <div class="flex items-center justify-center md:justify-start gap-2.5">
-                <img src="Assets/kss-logo.png" alt="Kenosha Streetcar Society" class="w-8 h-8 rounded-full object-contain drop-shadow shrink-0">
-                <span class="font-bold text-white text-sm">@kenoshastreetcarsociety</span>
-                <span class="font-mono text-[9px] uppercase tracking-wider bg-retroOrange/10 text-retroOrange px-2.5 py-0.5 rounded-full border border-retroOrange/25">Official Instagram</span>
+        <!-- Companion Row: 114-Video Curated YouTube Playlist & Official KSS Instagram -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 font-sans" data-aos="fade-up" data-aos-delay="150">
+
+          <!-- Curated 114-Video Kenosha Streetcars YouTube Playlist -->
+          <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-retroAmber/35 transition duration-300 flex flex-col justify-between gap-5">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-2xl bg-red-600/90 border border-red-400/30 flex items-center justify-center font-bold text-white text-xs shadow-lg shrink-0">▶</div>
+                  <div>
+                    <h3 class="font-bold text-base text-white leading-tight">Kenosha Streetcar Video Archive</h3>
+                    <span class="text-xs text-retroCream/60 block">Curated YouTube Playlist · Auto-Updating</span>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider bg-red-500/15 text-red-300 px-3 py-1 rounded-full border border-red-400/30 font-bold shrink-0">114 Videos</span>
               </div>
-              <p class="text-xs sm:text-sm text-retroCream/70 font-light leading-relaxed max-w-2xl">
-                Follow the official Kenosha Streetcar Society Instagram for lakefront streetcar photography, seasonal service announcements, Streetcar Day updates, and moments along the rails.
+
+              <div onclick="openYouTubePlaylistById('PLdOLt0pnzddw', 'Kenosha Streetcars — 114-Video YouTube Archive')" class="rounded-2xl overflow-hidden aspect-video bg-zinc-950 relative border border-white/10 cursor-pointer group/pl">
+                <img class="w-full h-full object-cover opacity-85 group-hover/pl:scale-105 group-hover/pl:opacity-95 transition duration-700"
+                     src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 12.jpeg"
+                     alt="Kenosha Streetcar Video Archive — 114-Video YouTube Playlist">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/15"></div>
+                <div class="absolute top-3 left-3 flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm border border-white/15 text-retroAmber text-[10px] font-bold uppercase tracking-wider">▶ Full Playlist</span>
+                  <span class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/15 text-retroCream text-[10px] font-mono">114 Clips</span>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="w-14 h-14 bg-red-600/95 rounded-full flex items-center justify-center text-white shadow-xl group-hover/pl:scale-110 transition duration-300">
+                    <svg class="w-6 h-6 fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+                <div class="absolute bottom-3 left-3 right-3">
+                  <div class="text-[10px] uppercase tracking-wider text-retroAmber font-bold">Watch Without Leaving The Site</div>
+                  <div class="text-sm font-bold text-white leading-snug">4K Ride-Alongs, TMJ4 News, 2000 Launch &amp; Streetcar Days</div>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-retroCream/75 font-light leading-relaxed">
+                Dive into a curated 114-video collection spanning 25+ years of Kenosha streetcar history—including 4K railfan rides, TMJ4 News features, 2000 launch footage, SEPTA 2185 runs, and Streetcar Day celebrations. Use the playlist menu inside the player to skip to any video.
               </p>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
-              <a href="https://www.instagram.com/kenoshastreetcarsociety/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-retroOrange/15 hover:bg-retroOrange/25 border border-retroOrange/40 text-retroOrange font-bold text-xs uppercase tracking-wider transition-colors">
-                Follow on Instagram →
-              </a>
-              <a href="experience.html" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-retroCream/80 hover:text-white font-semibold text-xs transition-colors">
-                Photo Wall
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <button type="button" onclick="openYouTubePlaylistById('PLdOLt0pnzddw', 'Kenosha Streetcars — 114-Video YouTube Archive')" class="px-4 py-2 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-retroNavy font-bold transition-colors shadow">
+                ▶ Launch Playlist Player
+              </button>
+              <a href="https://youtube.com/playlist?list=PLdOLt0pnzddw" target="_blank" rel="noopener noreferrer" class="text-retroCream/80 hover:text-retroAmber font-semibold transition-colors">
+                Browse All 114 on YouTube →
               </a>
             </div>
           </div>
+
+          <!-- Official Kenosha Streetcar Society Instagram -->
+          <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-retroOrange/35 transition duration-300 flex flex-col justify-between gap-5">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center space-x-3">
+                  <img src="Assets/kss-logo.png" alt="Kenosha Streetcar Society" class="w-10 h-10 rounded-full object-contain drop-shadow shrink-0">
+                  <div>
+                    <h3 class="font-bold text-base text-white leading-tight">@kenoshastreetcarsociety</h3>
+                    <span class="text-xs text-retroCream/60 block">Official Society · Instagram</span>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider bg-retroOrange/15 text-retroOrange px-3 py-1 rounded-full border border-retroOrange/30 font-bold shrink-0">Instagram</span>
+              </div>
+
+              <a href="https://www.instagram.com/kenoshastreetcarsociety/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-white/10 group/ig">
+                <img class="w-full h-full object-cover group-hover/ig:scale-105 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 3.jpeg" alt="Kenosha Streetcar Society on Instagram — Car 4615 in morning sunlight">
+              </a>
+
+              <p class="text-xs sm:text-sm text-retroCream/75 font-light leading-relaxed">
+                Follow the official Kenosha Streetcar Society Instagram for lakefront streetcar photography, seasonal service announcements, Streetcar Day updates, and moments along the rails.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <a href="https://www.instagram.com/kenoshastreetcarsociety/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-retroOrange/15 hover:bg-retroOrange/25 border border-retroOrange/40 text-retroOrange font-bold uppercase tracking-wider transition-colors">
+                Follow on Instagram →
+              </a>
+              <a href="experience.html" class="text-retroCream/80 hover:text-white font-semibold transition-colors">
+                Explore Photo Wall →
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -1760,6 +1820,17 @@
         title || 'Brad Preston — Kenosha Streetcar Playlist',
         'https://www.youtube.com/@streetcarbrad/videos',
         'Full Channel on YouTube ↗'
+      );
+    }
+
+    function openYouTubePlaylistById(playlistId, title) {
+      const iframe = document.getElementById('lightbox-iframe');
+      iframe.src = `https://www.youtube.com/embed/videoseries?list=${playlistId}&autoplay=1&rel=0`;
+      configureLightboxLayout(
+        'youtube',
+        title || 'Kenosha Streetcars — Video Archive',
+        `https://www.youtube.com/playlist?list=${playlistId}`,
+        'Open Playlist on YouTube ↗'
       );
     }
 
