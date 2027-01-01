@@ -394,45 +394,68 @@
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center space-x-8">
-          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='index.html'>Home</a>
-          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='ride.html'>Ride & Schedule</a>
+        <nav class="hidden md:flex items-center space-x-7">
+          <a class='text-retroCream/80 hover:text-retroOrange transition-colors font-medium tracking-wide text-sm' href='index.html'>Home</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='ride.html'>Ride &amp; Map</a>
           <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='fleet.html'>The Fleet</a>
-          <a class='text-retroOrange font-semibold tracking-wide text-sm border-b-2 border-retroOrange pb-1' href='experience.html'>Experience</a>
-          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='support.html'>Support & Shop</a>
-          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='events.html'>Events & Charters</a>
+          <a class='text-retroOrange font-semibold tracking-wide text-sm border-b-2 border-retroOrange pb-1' href='experience.html'>Tour &amp; Gallery</a>
+          <a class='text-retroCream/80 hover:text-retroAmber transition-colors font-medium tracking-wide text-sm' href='events.html'>Events</a>
         </nav>
 
-        <!-- Interactive Header Bell -->
-          
-          <button onclick="ringTrolleyBell()" id="bell-btn" class="p-2.5 rounded-xl bg-white/5 hover:bg-retroOrange/10 border border-white/10 hover:border-retroOrange/30 text-retroAmber hover:text-retroOrange transition-all duration-300" title="Ring the Trolley Bell!">
-          <svg class="w-5 h-5 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
-          </svg>
-        </button>
+        <!-- Right Side Desktop Actions (Support Button + Bell) -->
+        <div class="flex items-center space-x-4">
+          <a class='hidden md:inline-flex px-5 py-2 rounded-full bg-[#D4AF37] text-white hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-md shadow-[#D4AF37]/15 hover:shadow-lg hover:shadow-[#D4AF37]/30 border border-[#D4AF37]/30' href='support.html' style="font-family: 'Jost', sans-serif;">
+            Support &amp; Shop
+          </a>
 
-        <!-- Mobile Menu Toggle Button -->
-        <button id="mobile-toggle" class="md:hidden p-2 text-retroCream/80 hover:text-white" onclick="toggleMobileMenu()">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
-        </button>
+          <button onclick="ringTrolleyBell()" id="bell-btn" class="p-2.5 rounded-xl bg-white/5 hover:bg-retroOrange/10 border border-white/10 hover:border-retroOrange/30 text-retroAmber hover:text-retroOrange transition-all duration-300" title="Ring the Trolley Bell!">
+            <svg class="w-5 h-5 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </button>
+
+          <!-- Mobile Menu Toggle Button -->
+          <button id="mobile-toggle" class="md:hidden p-2 text-retroCream/80 hover:text-white" onclick="toggleMobileMenu()">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+          </button>
+        </div>
       </div>
     </div>
     
     <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden md:hidden glass-card border-b border-white/10 px-6 py-4 space-y-3">
       <a class='block text-retroCream/80 hover:text-white py-1' href='index.html'>Home</a>
-      <a class='block text-retroCream/80 hover:text-white py-1' href='ride.html'>Ride & Schedule</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='ride.html'>Ride &amp; Map</a>
       <a class='block text-retroCream/80 hover:text-white py-1' href='fleet.html'>The Fleet</a>
-      <a class='block text-retroOrange font-bold py-1' href='experience.html'>Experience</a>
-      <a class='block text-retroCream/80 hover:text-white py-1' href='support.html'>Support & Shop</a>
-      <a class='block text-retroCream/80 hover:text-white py-1' href='events.html'>Events & Charters</a>
+      <a class='block text-retroOrange font-bold py-1' href='experience.html'>Tour &amp; Gallery</a>
+      <a class='block text-retroAmber hover:text-white py-1 pl-3 text-sm' href='#history-wall' onclick='toggleMobileMenu()'>&rarr; Photo Gallery (24)</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='events.html'>Events</a>
+      <a class='block text-retroCream/80 hover:text-white py-1' href='support.html'>Support &amp; Shop</a>
     </div>
   </header>
 
   <main class="flex-grow">
+
+    <!-- Quick-Jump Sub-Bar: Makes Guestbook, GPS Audio Tour, and 24-Photo Gallery 1 Click Away -->
+    <div class="bg-retroNavy-dark/80 border-b border-white/10 py-3.5">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-wrap items-center justify-center sm:justify-between gap-3 font-sans">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-retroCream/60 hidden sm:inline">On This Page:</span>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <a href="#guestbook" class="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-retroOrange/15 border border-white/10 hover:border-retroOrange/40 text-xs font-semibold text-retroCream hover:text-retroOrange transition-colors">
+            🌍 Global Guestbook
+          </a>
+          <a href="#live-audio-tour" class="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-retroOrange/15 border border-white/10 hover:border-retroOrange/40 text-xs font-semibold text-retroCream hover:text-retroOrange transition-colors">
+            🎧 Live GPS Audio Tour
+          </a>
+          <a href="#history-wall" class="px-3.5 py-1.5 rounded-full bg-retroAmber/15 hover:bg-retroAmber/25 border border-retroAmber/40 text-xs font-bold text-retroAmber transition-colors">
+            📸 Photo Gallery (24)
+          </a>
+        </div>
+      </div>
+    </div>
     
     <!-- Section A: The Global Digital Guestbook -->
-    <section class="py-16 bg-retroNavy-light/40 border-b border-white/5 relative overflow-hidden">
+    <section id="guestbook" class="py-16 bg-retroNavy-light/40 border-b border-white/5 relative overflow-hidden scroll-mt-20">
       <!-- Glow ambient backlights -->
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-retroOrange/5 filter blur-[80px]"></div>
       
@@ -1029,12 +1052,14 @@
         </div>
         
         <!-- Social & Action links -->
-        <div class="flex justify-center md:justify-end space-x-6 text-sm text-retroCream/60">
-          <a class='hover:text-retroOrange transition-colors' href='ride.html'>Timetables</a>
-          <a class='hover:text-retroOrange transition-colors' href='fleet.html'>Fleet Guide</a>
-          <a class='hover:text-retroOrange transition-colors' href='experience.html'>Experience</a>
-          <a class='hover:text-retroOrange transition-colors' href='support.html'>Shop</a>
-          <a class='hover:text-retroOrange transition-colors' href='events.html'>Charters</a>
+        <div class="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2 text-sm text-retroCream/60">
+          <a class='hover:text-retroOrange transition-colors' href='ride.html'>Ride &amp; Map</a>
+          <a class='hover:text-retroOrange transition-colors' href='fleet.html'>The Fleet</a>
+          <a class='hover:text-retroOrange transition-colors' href='pcc-history.html'>PCC History</a>
+          <a class='hover:text-retroOrange transition-colors' href='experience.html'>Tour &amp; Gallery</a>
+          <a class='hover:text-retroOrange transition-colors' href='experience.html#history-wall'>Photo Gallery</a>
+          <a class='hover:text-retroOrange transition-colors' href='events.html'>Events</a>
+          <a class='hover:text-retroOrange transition-colors' href='support.html'>Support &amp; Shop</a>
         </div>
       </div>
 
