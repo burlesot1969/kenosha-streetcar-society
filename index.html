@@ -957,7 +957,16 @@
                 </div>
               </div>
 
-
+              <!-- Direct Link to Full Fleet Guide & PCC #4616 Technical Blueprints -->
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="fleet.html#blueprints" class="inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-retroNavy font-bold text-xs uppercase tracking-wider shadow-lg shadow-retroOrange/20 hover:-translate-y-0.5 transition-all">
+                  <span>📐 Explore PCC #4616 Blueprints</span>
+                  <span>→</span>
+                </a>
+                <a href="fleet.html" class="inline-flex items-center space-x-1.5 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-retroCream hover:text-white font-semibold text-xs transition-colors">
+                  <span>Full 7-Car Fleet Guide →</span>
+                </a>
+              </div>
 
             </div>
           </div>
@@ -1504,15 +1513,11 @@
           </div>
 
           <!-- Sustaining Membership -->
-          <div class="glass-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group hover:border-retroAmber/40 transition duration-300 border-2 border-retroAmber/40">
-            <div class="absolute top-0 right-0 bg-retroAmber text-retroNavy text-[9px] uppercase tracking-widest font-extrabold py-1.5 px-6 rotate-45 translate-x-6 translate-y-3">
-              Appreciated
-            </div>
-            
+          <div class="glass-card rounded-3xl p-8 flex flex-col justify-between relative group hover:border-retroAmber/40 transition duration-300 border-2 border-retroAmber/40">
             <div class="space-y-6">
-              <div class="flex justify-between items-center">
+              <div class="flex flex-wrap justify-between items-center gap-2">
                 <span class="text-xs uppercase tracking-wider font-bold text-retroAmber font-mono">Premium Support</span>
-                <span class="px-3 py-1 bg-retroAmber/25 text-retroAmber rounded-full text-xs font-bold font-serif">Sustaining</span>
+                <span class="px-3 py-1 bg-retroAmber text-retroNavy rounded-full text-[10px] uppercase tracking-wider font-extrabold shadow-sm">★ Most Appreciated</span>
               </div>
               <div class="space-y-2">
                 <h3 class="text-serif text-2xl text-white">Annual Sustaining Membership</h3>
@@ -2400,11 +2405,11 @@
           .width(width)
           .height(height)
           .backgroundColor('rgba(0,0,0,0)') 
-          .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-dark.jpg') 
+          .globeImageUrl('Assets/kss-globe-theme.webp') 
           .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
           .showAtmosphere(true)
-          .atmosphereColor('#D4AF37') 
-          .atmosphereAltitude(0.15)
+          .atmosphereColor('#A3E4D7') 
+          .atmosphereAltitude(0.18)
           .htmlElementsData(visitorPins)
           .htmlAltitude(0.015)
           .htmlElement(d => {
@@ -2422,6 +2427,15 @@
           .htmlElementVisibilityModifier((el, isVisible) => {
             el.style.opacity = isVisible ? 1 : 0;
           });
+
+        // Brighten Three.js scene lighting so the heritage emerald & gold globe pops cleanly
+        if (globeInstance.lights) {
+          const lights = globeInstance.lights();
+          lights.forEach(l => {
+            if (l.isAmbientLight) l.intensity = 2.4;
+            if (l.isDirectionalLight) l.intensity = 1.1;
+          });
+        }
 
         globeInstance.controls().autoRotate = true;
         globeInstance.controls().autoRotateSpeed = 0.6;

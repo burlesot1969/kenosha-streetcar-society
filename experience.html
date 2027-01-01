@@ -2103,11 +2103,11 @@
         .width(width)
         .height(height)
         .backgroundColor('rgba(0,0,0,0)') 
-        .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-dark.jpg') 
+        .globeImageUrl('Assets/kss-globe-theme.webp') 
         .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
         .showAtmosphere(true)
-        .atmosphereColor('#D4AF37') 
-        .atmosphereAltitude(0.15)
+        .atmosphereColor('#A3E4D7') 
+        .atmosphereAltitude(0.18)
         .htmlElementsData(visitorPins)
         .htmlAltitude(0.015)
         .htmlElement(d => {
@@ -2125,6 +2125,15 @@
         .htmlElementVisibilityModifier((el, isVisible) => {
           el.style.opacity = isVisible ? 1 : 0;
         });
+
+      // Brighten Three.js scene lighting so the heritage emerald & gold globe pops cleanly
+      if (globeInstance.lights) {
+        const lights = globeInstance.lights();
+        lights.forEach(l => {
+          if (l.isAmbientLight) l.intensity = 2.4;
+          if (l.isDirectionalLight) l.intensity = 1.1;
+        });
+      }
 
       globeInstance.controls().autoRotate = true;
       globeInstance.controls().autoRotateSpeed = 0.6;
