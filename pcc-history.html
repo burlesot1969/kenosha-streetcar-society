@@ -230,6 +230,9 @@
           <a href="#specs" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-retroOrange/15 border border-white/10 hover:border-retroOrange/40 text-xs font-semibold text-retroCream hover:text-retroOrange transition-colors">
             📐 Blueprints &amp; Specs
           </a>
+          <a href="#technical-manual" class="px-3 py-1.5 rounded-full bg-retroOrange/15 hover:bg-retroOrange/25 border border-retroOrange/40 text-xs font-bold text-retroOrange transition-colors">
+            ⚡ Technical Manual
+          </a>
         </div>
       </div>
     </div>
@@ -606,54 +609,217 @@
           </dl>
         </div>
 
-        <figure>
-          <div onclick="openExhibitLightbox('Assets/pcc-history/pcc-factory-blueprint.webp?v=2', 'Original PCC Side Elevation & Floor Plan Blueprint (46\'-0&quot; Over Anti-Climbers)')" class="rounded-2xl overflow-hidden bg-[#0E254D] p-2 sm:p-4 border border-retroOrange/30 shadow-2xl cursor-zoom-in relative group">
-            <img src="Assets/pcc-history/pcc-factory-blueprint.webp?v=2"
-                 alt="Original cobalt-blue white-line PCC factory blueprint showing full side elevation, 10-foot height, 46-foot overall length, 22-foot-9-inch truck centers, and passenger seating plan"
-                 loading="lazy"
-                 class="w-full h-auto object-contain rounded-lg block">
-            <span class="absolute right-4 bottom-4 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-sm text-[11px] font-sans font-semibold text-white/90">Click to zoom</span>
+        <!-- Unified Archival Blueprints Card (3 Historic Drawings with Fullscreen Popout Lightbox) -->
+        <div id="archival-blueprints" class="glass-card rounded-3xl p-6 sm:p-8 border border-retroOrange/30 shadow-2xl space-y-6 scroll-mt-24">
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
+            <div class="space-y-1">
+              <p class="text-xs font-mono uppercase tracking-widest text-retroOrange font-bold">Archival Engineering Plates &bull; Click Any Drawing to Enlarge</p>
+              <h3 class="text-serif text-2xl sm:text-3xl font-semibold text-white">
+                Historic PCC Blueprints &amp; Scale Drawings
+              </h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-retroNavy/80 border border-white/10 font-mono text-xs text-retroAmber font-bold">
+              3 Plates &middot; Full-Resolution Zoom
+            </span>
           </div>
-          <figcaption class="mt-3 text-sm text-retroCream/75 font-serif italic">
-            Period white-on-blue PCC general arrangement blueprint from the same Westinghouse promotional booklet, illustrating the 46&prime;-0&Prime; body over anti-climbers, 22&prime;-9&Prime; truck centers, center exit doors, and transverse interior seating plan.
-          </figcaption>
-        </figure>
+
+          <p class="text-base text-retroCream/85 leading-relaxed">
+            Compare three period technical drawings side-by-side&mdash;from a factory cobalt general arrangement and a 55-point annotated mechanical cutaway to the exact 1948 Philadelphia series that built Kenosha&rsquo;s Car #2185. Click any blueprint below to pop it open at full screen.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Plate 1: Cobalt Factory Blueprint -->
+            <button type="button"
+                    onclick="openExhibitLightbox('Assets/pcc-history/pcc-factory-blueprint.webp?v=2', 'Original PCC Side Elevation & Floor Plan Blueprint (46\'-0&quot; Over Anti-Climbers)')"
+                    class="group text-left rounded-2xl overflow-hidden bg-retroNavy/75 border border-white/10 hover:border-retroOrange/60 transition-all duration-300 flex flex-col shadow-lg hover:shadow-retroOrange/10 focus:outline-none focus:ring-2 focus:ring-retroOrange">
+              <div class="relative w-full aspect-[4/3] bg-[#0E254D] p-2.5 flex items-center justify-center overflow-hidden">
+                <img src="Assets/pcc-history/pcc-factory-blueprint.webp?v=2"
+                     alt="Original cobalt-blue white-line PCC factory blueprint showing full side elevation, 46-foot length, 22-foot-9-inch truck centers, and seating plan"
+                     loading="lazy"
+                     class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500">
+                <span class="absolute right-2.5 bottom-2.5 px-2.5 py-0.5 rounded-full bg-black/80 text-[10px] font-sans font-semibold text-white/95 border border-white/15 group-hover:bg-retroOrange group-hover:text-retroNavy transition-colors">
+                  Zoom Plate &nearr;
+                </span>
+              </div>
+              <div class="p-4 space-y-1.5 flex-grow">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-retroAmber font-bold">Plate 01 &middot; Factory General Arrangement</span>
+                <h4 class="text-display text-base font-bold text-white group-hover:text-retroOrange transition-colors">Cobalt PCC Side Elevation &amp; Floor Plan</h4>
+                <p class="text-sm text-retroCream/80 leading-relaxed">
+                  Period white-on-blue Westinghouse drawing detailing the 46&prime;-0&Prime; body over anti-climbers, 22&prime;-9&Prime; truck centers, and transverse seating layout.
+                </p>
+              </div>
+            </button>
+
+            <!-- Plate 2: Willis L. Nye 55-Point O-Gauge Blueprint -->
+            <button type="button"
+                    onclick="openExhibitLightbox('Assets/pcc-history/willis-nye-pcc-blueprint.webp', 'Willis L. Nye 55-Point O-Gauge PCC Type Trolley Car Blueprint (1/4&quot; = 1\')')"
+                    class="group text-left rounded-2xl overflow-hidden bg-retroNavy/75 border border-white/10 hover:border-retroOrange/60 transition-all duration-300 flex flex-col shadow-lg hover:shadow-retroOrange/10 focus:outline-none focus:ring-2 focus:ring-retroOrange">
+              <div class="relative w-full aspect-[4/3] bg-white p-2 flex items-center justify-center overflow-hidden">
+                <img src="Assets/pcc-history/willis-nye-pcc-blueprint.webp"
+                     alt="Willis L. Nye O-Gauge PCC Type Trolley Car blueprint with 55 numbered callouts showing front, aft, side elevation, and interior plan"
+                     loading="lazy"
+                     class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500">
+                <span class="absolute right-2.5 bottom-2.5 px-2.5 py-0.5 rounded-full bg-black/80 text-[10px] font-sans font-semibold text-white/95 border border-white/15 group-hover:bg-retroOrange group-hover:text-retroNavy transition-colors">
+                  Zoom Plate &nearr;
+                </span>
+              </div>
+              <div class="p-4 space-y-1.5 flex-grow">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-retroAmber font-bold">Plate 02 &middot; 55-Point Annotated Plan</span>
+                <h4 class="text-display text-base font-bold text-white group-hover:text-retroOrange transition-colors">Willis L. Nye O-Gauge PCC Blueprint</h4>
+                <p class="text-sm text-retroCream/80 leading-relaxed">
+                  Classic 1/4&Prime; = 1&prime; scale drafting with front, aft, side, and seating views plus 55 numbered mechanical &amp; body callouts from trolley shoe to track brake.
+                </p>
+              </div>
+            </button>
+
+            <!-- Plate 3: 1948 SEPTA Series 2091-2200 Drawing -->
+            <button type="button"
+                    onclick="openExhibitLightbox('Assets/pcc-history/septa-1948-blueprint.webp', '1948 Philadelphia SEPTA PCC Series 2091–2200 Scale Drawing by John T. Derr (Class of Kenosha Car #2185)')"
+                    class="group text-left rounded-2xl overflow-hidden bg-retroNavy/75 border border-white/10 hover:border-retroOrange/60 transition-all duration-300 flex flex-col shadow-lg hover:shadow-retroOrange/10 focus:outline-none focus:ring-2 focus:ring-retroOrange">
+              <div class="relative w-full aspect-[4/3] bg-[#F5E7C6] p-2 flex items-center justify-center overflow-hidden">
+                <img src="Assets/pcc-history/septa-1948-blueprint.webp"
+                     alt="1948 vintage engineering drawing of Philadelphia SEPTA PCC Series 2091 to 2200 by John T. Derr, the exact class of Kenosha Car 2185"
+                     loading="lazy"
+                     class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500">
+                <span class="absolute right-2.5 bottom-2.5 px-2.5 py-0.5 rounded-full bg-black/80 text-[10px] font-sans font-semibold text-white/95 border border-white/15 group-hover:bg-retroOrange group-hover:text-retroNavy transition-colors">
+                  Zoom Plate &nearr;
+                </span>
+              </div>
+              <div class="p-4 space-y-1.5 flex-grow">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-retroAmber font-bold">Plate 03 &middot; Class of Kenosha #2185</span>
+                <h4 class="text-display text-base font-bold text-white group-hover:text-retroOrange transition-colors">1948 Philadelphia SEPTA Series 2091&ndash;2200</h4>
+                <p class="text-sm text-retroCream/80 leading-relaxed">
+                  Archival scale drawing by John T. Derr depicting the exact 1948 St. Louis Car Co. series that built Kenosha&rsquo;s oldest operating streetcar, Car #2185.
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4b. Deep-Dive Technical Archive: Harre Demoro 1975 Article & Complete 115-Page TTC PCC Manual -->
+      <section id="technical-manual" aria-labelledby="technical-manual-heading" class="pb-16 max-w-5xl mx-auto px-6 lg:px-8 scroll-mt-24">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-retroAmber/35 shadow-2xl space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
+            <div class="space-y-2 max-w-2xl">
+              <p class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">For Railfans &amp; Engineers &bull; 115-Page Archival Dossier (PDF)</p>
+              <h2 id="technical-manual-heading" class="text-serif text-2xl sm:text-4xl font-semibold text-white leading-tight">
+                &ldquo;The PCC Car&mdash;Still a Good Idea&rdquo; &amp; TTC Technical Manual
+              </h2>
+            </div>
+            <a href="docs/PCC-Still-A-Good-Idea-and-TTC-Technical-Manual.pdf" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center space-x-2 px-5 py-3.5 rounded-xl bg-retroAmber hover:bg-retroOrange text-retroNavy font-bold text-xs uppercase tracking-wider shadow-lg transition-colors shrink-0">
+              <span>Read / Download Full 115-Page PDF (7.4 MB) &nearr;</span>
+            </a>
+          </div>
+
+          <p class="text-base text-retroCream/90 leading-relaxed">
+            Want to see what actually happens beneath the floorboards when a PCC operator presses the accelerator pedal? This remarkable 115-page archival compilation opens with transit historian <strong class="text-white font-semibold">Harre Demoro&rsquo;s June 1975 <em>Mass Transit</em> feature</strong> (&ldquo;The PCC car&mdash;still a good idea&rdquo;) and dives straight into an authentic <strong class="text-white font-semibold">Toronto Transit Commission (TTC) PCC shop training manual</strong>&mdash;complete with labeled cab &amp; under-floor photographs, Westinghouse XD 473 rotary accelerator diagrams, troubleshooting flowcharts, and original <strong class="text-white font-semibold">Class A-8 (Cars 4500&ndash;4549) electrical wiring schematics</strong> for the exact ex-Toronto fleet running in Kenosha today.
+          </p>
+
+          <!-- Contents at a Glance Badges -->
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-3 py-1.5 rounded-lg bg-retroNavy/80 border border-white/10 text-retroCream/90"><strong class="text-retroAmber">pp. 1&ndash;3:</strong> 1975 Harre Demoro Essay</span>
+            <span class="px-3 py-1.5 rounded-lg bg-retroNavy/80 border border-white/10 text-retroCream/90"><strong class="text-retroAmber">pp. 11&ndash;36:</strong> Labeled Cab &amp; Under-Floor Photos</span>
+            <span class="px-3 py-1.5 rounded-lg bg-retroNavy/80 border border-white/10 text-retroCream/90"><strong class="text-retroAmber">pp. 37&ndash;72:</strong> Relays, Regulators &amp; Troubleshooting</span>
+            <span class="px-3 py-1.5 rounded-lg bg-retroNavy/80 border border-white/10 text-retroCream/90"><strong class="text-retroAmber">pp. 73&ndash;107:</strong> TTC Class A-6 to A-13 Wiring Schematics</span>
+          </div>
+
+          <!-- 4 Clickable Sample Preview Plates -->
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-wider text-retroCream/70">Inside the Manual &mdash; Click Any Sample Page to Inspect Full-Screen:</p>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <button type="button"
+                      onclick="openExhibitLightbox('Assets/pcc-history/manual-p01-demoro-1975.webp', 'Page 1 — &quot;The PCC car—still a good idea&quot; by Harre Demoro (Mass Transit, June 1975)')"
+                      class="group text-left rounded-xl overflow-hidden bg-retroNavy/70 border border-white/10 hover:border-retroAmber/60 transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-retroAmber">
+                <div class="relative aspect-[3/4] bg-white p-1.5 flex items-center justify-center overflow-hidden">
+                  <img src="Assets/pcc-history/manual-p01-demoro-1975.webp"
+                       alt="Page 1 of the June 1975 Mass Transit article The PCC car still a good idea by Harre Demoro"
+                       loading="lazy"
+                       class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500">
+                  <span class="absolute right-2 bottom-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-white">p. 1</span>
+                </div>
+                <div class="p-3 space-y-0.5">
+                  <p class="text-xs font-bold text-white group-hover:text-retroAmber transition-colors">1975 Mass Transit Essay</p>
+                  <p class="text-xs text-retroCream/75">Harre Demoro &amp; Barry G. Smith art</p>
+                </div>
+              </button>
+
+              <button type="button"
+                      onclick="openExhibitLightbox('Assets/pcc-history/manual-p11-operator-cab.webp', 'Page 11 — Labeled TTC PCC Operator Cab: Foot Pedals, Reverse Key &amp; Control Switches')"
+                      class="group text-left rounded-xl overflow-hidden bg-retroNavy/70 border border-white/10 hover:border-retroAmber/60 transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-retroAmber">
+                <div class="relative aspect-[3/4] bg-white p-1.5 flex items-center justify-center overflow-hidden">
+                  <img src="Assets/pcc-history/manual-p11-operator-cab.webp"
+                       alt="Labeled vintage photograph of a PCC streetcar operator cab showing accelerator, brake, and foot interlock pedals"
+                       loading="lazy"
+                       class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500">
+                  <span class="absolute right-2 bottom-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-white">p. 11</span>
+                </div>
+                <div class="p-3 space-y-0.5">
+                  <p class="text-xs font-bold text-white group-hover:text-retroAmber transition-colors">Operator Cab Controls</p>
+                  <p class="text-xs text-retroCream/75">Pedals, reverse key &amp; gang switch</p>
+                </div>
+              </button>
+
+              <button type="button"
+                      onclick="openExhibitLightbox('Assets/pcc-history/manual-p89-xd473-accelerator.webp', 'Page 89 — TTC Class A-8 (Cars 4500–4549) Type XD 473 Accelerator Ribbon &amp; Interlock Diagram (Oct. 30, 1951)')"
+                      class="group text-left rounded-xl overflow-hidden bg-retroNavy/70 border border-white/10 hover:border-retroAmber/60 transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-retroAmber">
+                <div class="relative aspect-[3/4] bg-white p-1.5 flex items-center justify-center overflow-hidden">
+                  <img src="Assets/pcc-history/manual-p89-xd473-accelerator.webp"
+                       alt="1951 TTC Class A-8 Cars 4500 to 4549 Type XD 473 rotary accelerator resistance ribbon arrangement and interlock diagram"
+                       loading="lazy"
+                       class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500">
+                  <span class="absolute right-2 bottom-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-white">p. 89</span>
+                </div>
+                <div class="p-3 space-y-0.5">
+                  <p class="text-xs font-bold text-white group-hover:text-retroAmber transition-colors">XD 473 Accelerator</p>
+                  <p class="text-xs text-retroCream/75">Class A-8 (4500&ndash;4549) &middot; 1951</p>
+                </div>
+              </button>
+
+              <button type="button"
+                      onclick="openExhibitLightbox('Assets/pcc-history/manual-p87-a8-motor-schematic.webp', 'Page 87 — TTC Class A-8 (Cars 4500–4549) 600V DC Motor Circuit Schematic (Print D 5450, Oct. 1964)')"
+                      class="group text-left rounded-xl overflow-hidden bg-retroNavy/70 border border-white/10 hover:border-retroAmber/60 transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-retroAmber">
+                <div class="relative aspect-[3/4] bg-white p-1.5 flex items-center justify-center overflow-hidden">
+                  <img src="Assets/pcc-history/manual-p87-a8-motor-schematic.webp"
+                       alt="1964 hand-drawn 600V DC motor circuit schematic for TTC Class A-8 PCC streetcars 4500 to 4549"
+                       loading="lazy"
+                       class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500">
+                  <span class="absolute right-2 bottom-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-white">p. 87</span>
+                </div>
+                <div class="p-3 space-y-0.5">
+                  <p class="text-xs font-bold text-white group-hover:text-retroAmber transition-colors">A-8 Motor Schematic</p>
+                  <p class="text-xs text-retroCream/75">600V DC traction circuit (Print D5450)</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs text-retroCream/70 font-sans leading-relaxed pt-2 border-t border-white/10">
+            Includes Harre Demoro&rsquo;s <em>&ldquo;The PCC car&mdash;still a good idea&rdquo;</em> (<em>Mass Transit</em>, June 1975), Toronto Transit Commission Westinghouse PCC training plates and Class A-6 through A-13 electrical schematics (1950s&ndash;1970s), and George Brown College meter reference notes.
+          </p>
+        </div>
       </section>
 
       <!-- 5. "From Global Standard to Kenosha" Closing Card -->
       <section aria-labelledby="kenosha-bridge-heading" class="pb-20 max-w-5xl mx-auto px-6 lg:px-8">
         <div class="glass-card rounded-3xl p-8 sm:p-10 border border-retroAmber/30 shadow-2xl space-y-6">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7 space-y-4">
-              <p class="text-xs uppercase tracking-[0.25em] text-retroAmber font-bold">Living History on Lake Michigan</p>
-              <h2 id="kenosha-bridge-heading" class="text-serif text-3xl sm:text-4xl font-semibold text-white">
-                From Global Standard to Kenosha
-              </h2>
-              <p class="text-base text-retroCream/90 leading-relaxed">
-                Kenosha&rsquo;s 1.73-mile lakefront loop keeps this landmark chapter of transit engineering in everyday motion. Our seven operating PCC streetcars—six 1950&ndash;1951 Canadian Car &amp; Foundry / St. Louis Car Co. ex-Toronto Class A-8 cars and one 1948 St. Louis Car Co. ex-Philadelphia SEPTA car (Car #2185, from the exact 2091&ndash;2200 series shown at right)—wear classic North American city liveries and carry riders year-round along HarborPark.
-              </p>
-              <div class="flex flex-wrap items-center gap-4 pt-2">
-                <a href="index.html#fleet" class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-retroNavy font-bold text-sm uppercase tracking-wider shadow-lg transition-colors">
-                  <span>&larr; Back to Kenosha&rsquo;s Fleet</span>
-                </a>
-                <a href="fleet.html#blueprints" class="inline-flex items-center space-x-2 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-retroCream hover:text-white font-semibold text-sm transition-colors">
-                  <span>Explore PCC #4616 Blueprints &rarr;</span>
-                </a>
-              </div>
+          <div class="space-y-4 max-w-3xl">
+            <p class="text-xs uppercase tracking-[0.25em] text-retroAmber font-bold">Living History on Lake Michigan</p>
+            <h2 id="kenosha-bridge-heading" class="text-serif text-3xl sm:text-4xl font-semibold text-white">
+              From Global Standard to Kenosha
+            </h2>
+            <p class="text-base text-retroCream/90 leading-relaxed">
+              Kenosha&rsquo;s 1.73-mile lakefront loop keeps this landmark chapter of transit engineering in everyday motion. Our seven operating PCC streetcars&mdash;six 1950&ndash;1951 Canadian Car &amp; Foundry / St. Louis Car Co. ex-Toronto Class A-8 cars and one 1948 St. Louis Car Co. ex-Philadelphia SEPTA car (Car #2185)&mdash;wear classic North American city liveries and carry riders year-round along HarborPark.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="index.html#fleet" class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-retroOrange hover:bg-retroOrange-dark text-retroNavy font-bold text-sm uppercase tracking-wider shadow-lg transition-colors">
+                <span>&larr; Back to Kenosha&rsquo;s Fleet</span>
+              </a>
+              <a href="fleet.html#blueprints" class="inline-flex items-center space-x-2 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-retroCream hover:text-white font-semibold text-sm transition-colors">
+                <span>Explore PCC #4616 Blueprints &rarr;</span>
+              </a>
             </div>
-
-            <figure class="lg:col-span-5 space-y-2">
-              <div onclick="openExhibitLightbox('Assets/pcc-history/septa-1948-blueprint.webp', '1948 Philadelphia SEPTA PCC Series 2091–2200 Scale Drawing (Class of Kenosha Car #2185)')" class="rounded-2xl overflow-hidden bg-[#F5E7C6] border border-retroAmber/35 shadow-xl cursor-zoom-in relative group">
-                <img src="Assets/pcc-history/septa-1948-blueprint.webp"
-                     alt="1948 vintage engineering drawing of Philadelphia SEPTA PCC Series 2091 to 2200, the exact class of Kenosha Car 2185"
-                     loading="lazy"
-                     class="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500">
-                <span class="absolute right-2.5 bottom-2.5 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-sans font-semibold text-white">Click to zoom</span>
-              </div>
-              <figcaption class="text-xs text-retroCream/75 font-serif italic">
-                1948 Philadelphia SEPTA Series 2091&ndash;2200 scale drawing by John T. Derr&mdash;the exact St. Louis Car Co. series that built Kenosha&rsquo;s Car #2185.
-              </figcaption>
-            </figure>
           </div>
 
           <p class="pt-6 border-t border-white/10 text-sm text-retroCream/70 leading-relaxed">
