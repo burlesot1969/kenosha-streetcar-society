@@ -798,123 +798,96 @@
     </section>
 
     <!-- Section D: Southport Historical Gallery -->
-    <section class="py-20 lg:py-24 relative overflow-hidden border-b border-white/5 bg-retroNavy">
+    <section id="history-wall" class="py-20 lg:py-24 relative overflow-hidden border-b border-white/5 bg-retroNavy scroll-mt-20">
       <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         
         <!-- Header Tag and Headline -->
-        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4" data-aos="fade-up">
+        <div class="text-center max-w-3xl mx-auto mb-10 space-y-4" data-aos="fade-up">
           <div class="inline-flex items-center space-x-3 bg-retroOrange/10 border border-retroOrange/20 px-4 py-1.5 rounded-full text-retroOrange text-xs font-semibold uppercase tracking-[0.2em]">
             <span class="w-2 h-2 rounded-full bg-retroOrange animate-pulse"></span>
-            <span>Historical Archives</span>
+            <span>Community Photography Archive</span>
           </div>
           <h2 class="text-display text-4xl sm:text-5xl font-extrabold text-white">
             Southport <span class="bg-gradient-to-r from-retroOrange via-retroAmber to-retroOrange bg-clip-text text-transparent italic">History Wall.</span>
           </h2>
-          <p class="text-retroCream/70 font-light max-w-xl mx-auto leading-relaxed text-sm">
-            Explore authentic moments from the return of vintage streetcar services to Kenosha, captured by local preservationists and society volunteers.
+          <p class="text-retroCream/75 font-light max-w-2xl mx-auto leading-relaxed text-sm sm:text-base">
+            Real moments along Kenosha&rsquo;s lakefront loop—spanning all seven historic PCC streetcars, winter runs, car-barn craftsmanship, and HarborPark views. Click any photograph to view fullscreen.
           </p>
           <div class="w-16 h-1 bg-retroOrange mx-auto rounded-full mt-4"></div>
         </div>
 
-        <!-- Asymmetric/Masonry Photo Gallery Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-sans" data-aos="fade-up" data-aos-delay="100">
-          
-          <!-- Photo 1 -->
-          <div onclick="openGalleryLightbox(0)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-square">
-            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 7.jpeg" alt="Southport Historic Streetcar in Town">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-              <div class="text-white text-xs">
-                <span class="font-bold block text-sm text-retroAmber font-display">Historic Southport Route</span>
-                <span class="font-light">Vintage PCC rolling through central downtown loops.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Photo 2 -->
-          <div onclick="openGalleryLightbox(1)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-[4/3] md:col-span-2 lg:col-span-1">
-            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 12.jpeg" alt="PCC Streetcar at Lakefront">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-              <div class="text-white text-xs">
-                <span class="font-bold block text-sm text-retroAmber font-display">Lakeshore Scenic Run</span>
-                <span class="font-light">PCC streetcar on Southport lakefront curves, Southport Lighthouse in distance.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Photo 3 -->
-          <div onclick="openGalleryLightbox(2)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-video lg:col-span-2">
-            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 13.jpeg" alt="Car 4615 catches the morning sun">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-              <div class="text-white text-xs">
-                <span class="font-bold block text-sm text-retroAmber font-display">Sunrise Loop</span>
-                <span class="font-light">Car 4615 catches the early morning rays crossing Southport loop stops.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Photo 4 -->
-          <div onclick="openGalleryLightbox(3)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-square">
-            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 10.jpeg" alt="Streetcar Maintenance Work">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-              <div class="text-white text-xs">
-                <span class="font-bold block text-sm text-retroAmber font-display">Volunteers At Work</span>
-                <span class="font-light">Restoration of body mechanics and electrical assemblies in Southport barns.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Photo 5 -->
-          <div onclick="openGalleryLightbox(4)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-[4/3]">
-            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 11.jpeg" alt="Historic Streetcar Operations">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-              <div class="text-white text-xs">
-                <span class="font-bold block text-sm text-retroAmber font-display">Lakeshore Operations</span>
-                <span class="font-light">Classic PCC operations along HarborPark shoreline loops.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Photo 6 -->
-          <div onclick="openGalleryLightbox(5)" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-video md:col-span-2 lg:col-span-1">
-            <img class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 9.jpeg" alt="Panoramic Streetcar Crossing">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-              <div class="text-white text-xs">
-                <span class="font-bold block text-sm text-retroAmber font-display">Lakeside Crossing</span>
-                <span class="font-light">A sweeping panorama of a historic transit car passing Lake Michigan.</span>
-              </div>
-            </div>
-          </div>
-
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-10 font-sans" role="tablist" aria-label="Filter gallery photos">
+          <button type="button" onclick="filterHistoryWall('all')" data-gal-cat="all" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-retroOrange text-retroNavy shadow transition-all">All Photos (24)</button>
+          <button type="button" onclick="filterHistoryWall('lakefront')" data-gal-cat="lakefront" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Lakefront &amp; Loop</button>
+          <button type="button" onclick="filterHistoryWall('fleet')" data-gal-cat="fleet" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Fleet &amp; Details</button>
+          <button type="button" onclick="filterHistoryWall('barn')" data-gal-cat="barn" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Car Barn &amp; Seasons</button>
+          <button type="button" onclick="filterHistoryWall('art')" data-gal-cat="art" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all">Fine Art &amp; Motion</button>
         </div>
+
+        <!-- Real Photography Grid (Populated Dynamically) -->
+        <div id="history-wall-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 font-sans" data-aos="fade-up" data-aos-delay="100"></div>
+
+        <!-- Expand / Collapse Toggle -->
+        <div id="history-wall-more-wrap" class="mt-10 text-center">
+          <button type="button" id="history-wall-more-btn" onclick="toggleShowAllGallery()" class="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-retroOrange/15 border border-white/15 hover:border-retroOrange/40 text-retroCream hover:text-retroOrange font-bold text-xs uppercase tracking-wider transition-all">
+            <span>View All 24 Photographs</span>
+            <span>↓</span>
+          </button>
+        </div>
+
+        <!-- Community Photo Submission Callout -->
+        <div class="mt-14 glass-card rounded-3xl p-6 sm:p-8 border border-retroAmber/30 shadow-xl font-sans" data-aos="fade-up">
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center lg:text-left max-w-2xl">
+              <span class="inline-block text-[10px] font-mono uppercase tracking-widest text-retroAmber font-bold">Community Archive &bull; Help Grow The Wall</span>
+              <h3 class="text-serif text-2xl sm:text-3xl font-bold text-white">Have Great Kenosha Streetcar Photos?</h3>
+              <p class="text-sm text-retroCream/80 font-light leading-relaxed">
+                We&rsquo;re building the Southport History Wall into a living community gallery. Email us your favorite photos of Kenosha&rsquo;s streetcars along with your <strong class="text-white font-medium">name (for photo credit)</strong>, the <strong class="text-white font-medium">date or season</strong>, and the <strong class="text-white font-medium">car number or location</strong> if you know it.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <a href="mailto:kenoshastreetcarsociety@gmail.com?subject=Southport%20History%20Wall%20%E2%80%94%20Community%20Photo%20Submission&body=Hi%20Kenosha%20Streetcar%20Society%2C%0A%0AI%27d%20love%20to%20share%20a%20photo%20for%20the%20Southport%20History%20Wall!%0A%0APhotographer%20Name%20(for%20credit)%3A%20%0ADate%20%2F%20Season%20Taken%3A%20%0ACar%20Number%20or%20Location%20(if%20known)%3A%20%0ABrief%20Story%20%2F%20Caption%20(optional)%3A%20%0A%0A(Attach%20your%20photo(s)%20to%20this%20email%20%E2%80%94%20by%20sending%2C%20you%20grant%20KSS%20permission%20to%20feature%20your%20photo%20with%20credit%20on%20kenoshastreetcarsociety.com.)" class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-retroAmber hover:bg-retroOrange text-retroNavy font-bold text-xs uppercase tracking-wider shadow-lg transition-all hover:-translate-y-0.5">
+                <span>✉️ Submit Your Photos</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- Fullscreen Gallery Lightbox Modal -->
-    <div id="gallery-lightbox" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div id="gallery-lightbox" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
       <div class="absolute inset-0 bg-retroNavy/95 backdrop-blur-md" onclick="closeGalleryLightbox()"></div>
-      <div class="relative max-w-4xl max-h-[85vh] w-full mx-6 z-10 flex flex-col justify-between items-center text-center font-sans">
-        <!-- Close Button -->
-        <button onclick="closeGalleryLightbox()" class="absolute right-0 -top-12 text-white/70 hover:text-white transition-colors">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+      <div class="relative max-w-5xl max-h-[92vh] w-full mx-2 sm:mx-6 z-10 flex flex-col justify-between items-center text-center font-sans">
+        <!-- Top Bar -->
+        <div class="w-full flex items-center justify-between mb-3 px-2">
+          <span id="lightbox-gallery-counter" class="text-xs font-mono uppercase tracking-widest text-retroAmber font-bold">1 / 24</span>
+          <button type="button" onclick="closeGalleryLightbox()" aria-label="Close photo lightbox" class="w-9 h-9 rounded-full bg-white/10 hover:bg-retroOrange text-white hover:text-retroNavy transition-colors flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
 
         <!-- Main Photo Frame -->
-        <div class="relative bg-zinc-950 p-3 rounded-2xl border border-white/10 shadow-2xl flex items-center justify-center max-h-[70vh] overflow-hidden">
-          <img id="lightbox-gallery-img" class="max-h-[68vh] object-contain rounded-lg" src="" alt="">
+        <div class="relative bg-zinc-950 p-2 sm:p-3 rounded-2xl border border-white/10 shadow-2xl flex items-center justify-center max-h-[72vh] overflow-hidden w-full">
+          <img id="lightbox-gallery-img" class="max-h-[68vh] max-w-full object-contain rounded-lg" src="" alt="">
           
           <!-- Prev/Next Controls inside Frame -->
-          <button onclick="navigateGallery(-1, event)" class="absolute left-6 w-12 h-12 rounded-full bg-black/60 hover:bg-black text-white hover:text-retroAmber transition flex items-center justify-center shadow-lg border border-white/5">
-            <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+          <button type="button" onclick="navigateGallery(-1, event)" aria-label="Previous photo" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-black/65 hover:bg-black text-white hover:text-retroAmber transition flex items-center justify-center shadow-lg border border-white/10">
+            <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <button onclick="navigateGallery(1, event)" class="absolute right-6 w-12 h-12 rounded-full bg-black/60 hover:bg-black text-white hover:text-retroAmber transition flex items-center justify-center shadow-lg border border-white/5">
-            <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          <button type="button" onclick="navigateGallery(1, event)" aria-label="Next photo" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-black/65 hover:bg-black text-white hover:text-retroAmber transition flex items-center justify-center shadow-lg border border-white/10">
+            <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
 
         <!-- Details -->
-        <div class="pt-4 max-w-lg space-y-1">
-          <h4 id="lightbox-gallery-title" class="text-display text-2xl font-bold text-white leading-tight"></h4>
-          <p id="lightbox-gallery-desc" class="text-xs text-white/60 font-light leading-relaxed"></p>
+        <div class="pt-4 max-w-2xl space-y-1">
+          <h4 id="lightbox-gallery-title" class="text-display text-xl sm:text-2xl font-bold text-white leading-tight"></h4>
+          <p id="lightbox-gallery-desc" class="text-xs sm:text-sm text-retroCream/80 font-light leading-relaxed"></p>
+          <p id="lightbox-gallery-credit" class="text-[11px] font-mono text-retroAmber/90 pt-1"></p>
         </div>
       </div>
     </div>
@@ -2352,41 +2325,247 @@
       }, 4500);
     }
 
-    // Southport Historical Gallery Lightbox
+    // Southport History Wall — Curated Real Photography Gallery (24 Photos)
     const galleryItems = [
       {
-        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 7.jpeg",
-        title: "Historic Southport Route",
-        desc: "Vintage PCC rolling through central downtown loops, representing Wisconsin preservation."
+        src: "Assets/gallery/01-lakefront-cincinnati-4616.webp",
+        title: "Cincinnati #4616 Along Lake Michigan",
+        desc: "Yellow PCC #4616 gliding past lush lakeside trees with Lake Michigan and the Kenosha pier sparkling in the background.",
+        cat: "lakefront",
+        credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 12.jpeg",
-        title: "Lakeshore Scenic Run",
-        desc: "PCC streetcar on Southport lakefront curves, Southport Lighthouse in distance."
+        src: "Assets/gallery/02-lighthouse-corridor.webp",
+        title: "Southport Lighthouse & Tree-Lined Corridor",
+        desc: "Looking straight down the grass-lined HarborPark trackway with the historic red Kenosha North Pierhead Lighthouse visible to the left.",
+        cat: "lakefront",
+        credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 13.jpeg",
-        title: "Sunrise Loop",
-        desc: "Car 4615 catches the early morning rays crossing Southport loop stops."
+        src: "Assets/gallery/03-downtown-toronto-4610.webp",
+        title: "Toronto \"Red Rocket\" #4610 Downtown",
+        desc: "Classic maroon-and-cream PCC #4610 curving past downtown Kenosha storefronts on a bright summer afternoon.",
+        cat: "lakefront",
+        credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 10.jpeg",
-        title: "Volunteers At Work",
-        desc: "Restoration of body mechanics and electrical assemblies in Southport barns."
+        src: "Assets/gallery/04-harborpark-marina-panorama.webp",
+        title: "HarborPark Marina Panorama",
+        desc: "Elevated harbor view capturing a green PCC rolling along the waterfront beside moored sailboats.",
+        cat: "lakefront",
+        credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 11.jpeg",
-        title: "Lakeshore Operations",
-        desc: "Classic PCC operations along HarborPark shoreline loops."
+        src: "Assets/gallery/05-harbor-twilight-4615.webp",
+        title: "Blue Hour at HarborPark (#4615)",
+        desc: "Orange Johnstown PCC #4615 illuminated at dusk against calm evening reflections in the Kenosha harbor.",
+        cat: "art",
+        credit: "Photo: Todd Burleson"
       },
       {
-        src: "Assets/kenosha_streetcar_data/images/Burleson Images/Todd Burleson - 9.jpeg",
-        title: "Lakeside Crossing",
-        desc: "A sweeping panorama of a historic transit car passing Lake Michigan."
+        src: "Assets/gallery/06-station-stop-pittsburgh-4609.webp",
+        title: "Pittsburgh #4609 at the Boarding Platform",
+        desc: "Crisp red-and-white PCC #4609 paused at a brick HarborPark station stop under clear blue skies.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/07-sculpture-walk-muni-4617.webp",
+        title: "Sculpture Walk & San Francisco #4617",
+        desc: "HarborPark's steel lakefront sculpture framing green San Francisco Muni \"Wings\" PCC #4617.",
+        cat: "lakefront",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/08-bw-motion-study.webp",
+        title: "Streamlined Motion (Monochrome Study)",
+        desc: "Fine-art black-and-white panning photograph capturing the timeless Art Deco speed of a PCC in motion.",
+        cat: "art",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/09-car-barn-trio-2185-4616.webp",
+        title: "Inside the Car Barn: Three Liveries Side-by-Side",
+        desc: "Behind the scenes inside the Joseph McCarthy Transit Center featuring Philadelphia SEPTA #2185, green PCC #4617, and Cincinnati #4616.",
+        cat: "barn",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/10-winter-snow-4609.webp",
+        title: "Wisconsin Winter Service (#4609)",
+        desc: "Pittsburgh #4609 faithfully rolling through fresh winter snow along Kenosha's year-round streetcar loop.",
+        cat: "barn",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/11-harbor-curve-4610.webp",
+        title: "Harbor Waterfront Curve (#4610)",
+        desc: "Wide scenic shot of Toronto #4610 curving along the grassy harbor promenade under summer skies.",
+        cat: "lakefront",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/12-streetcar-day-4609.webp",
+        title: "Streetcar Day Celebration",
+        desc: "PCC #4609 gleaming in red and white as visitors and Society volunteers gather for Kenosha's annual Streetcar Day.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/13-red-rocket-4610-portrait.webp",
+        title: "Portrait of \"Red Rocket\" #4610",
+        desc: "Sunlit front three-quarter view of ex-TTC Class A-8 streetcar #4610 rolling along the grass trackway.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/14-cabin-sunbeams-interior.webp",
+        title: "Afternoon Sunbeams Inside the Cabin",
+        desc: "Warm Lake Michigan sunlight pouring through standee windows onto classic mid-century seats and chrome stanchions.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/15-maintenance-pit-4615.webp",
+        title: "Over the Inspection Pit (#4615)",
+        desc: "Johnstown #4615 positioned over the car barn maintenance pit where Kenosha's streetcar mechanics keep 1951 hardware rolling.",
+        cat: "barn",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/16-downtown-monochrome-4610.webp",
+        title: "Downtown Corner in Black & White",
+        desc: "Timeless monochrome architectural portrait of PCC #4610 rounding the downtown Kenosha loop.",
+        cat: "art",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/17-brick-promenade-approach.webp",
+        title: "Approaching Along the Brick Promenade",
+        desc: "Sweeping perspective of Pittsburgh #4609 arriving down the brick HarborPark walkway.",
+        cat: "lakefront",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/18-museum-motion-4616.webp",
+        title: "Golden Blur Past the Museum (#4616)",
+        desc: "Slow-shutter panning study of yellow Cincinnati #4616 gliding past Kenosha's Civil War Museum.",
+        cat: "art",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/19-sunlit-profile-4610.webp",
+        title: "Low-Angle Profile of PCC #4610",
+        desc: "Dramatic sunlit profile showcasing the streamlined cream roofline and maroon beltline of #4610.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/20-ttc-wing-crest-detail.webp",
+        title: "Heritage Craftsmanship: TTC Wing Crest",
+        desc: "Close-up detail of the classic gold Toronto Transit Commission wing emblem and gleaming enamel finish on #4610.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/21-summer-tracks-4609.webp",
+        title: "Summer Green & Pittsburgh Red (#4609)",
+        desc: "Vertical portrait of PCC #4609 gliding down the lush green lawn right-of-way.",
+        cat: "fleet",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/22-neighborhood-trees-4617.webp",
+        title: "Shady Trees & Historic Architecture (#4617)",
+        desc: "San Francisco #4617 rolling quietly past mature summer trees and historic downtown Kenosha landmarks.",
+        cat: "lakefront",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/23-fifth-avenue-crossing-4609.webp",
+        title: "5th Avenue Streetcar Crossing",
+        desc: "Classic mixed-traffic urban transit moment as PCC #4609 shares 5th Avenue in downtown Kenosha.",
+        cat: "lakefront",
+        credit: "Photo: Todd Burleson"
+      },
+      {
+        src: "Assets/gallery/24-winter-motion-4609.webp",
+        title: "Winter Panning Blur (#4609)",
+        desc: "Dynamic motion study of red-and-white PCC #4609 slicing past snow-dusted harbor tracks.",
+        cat: "art",
+        credit: "Photo: Todd Burleson"
       }
     ];
 
+    let activeGalleryCategory = 'all';
+    let showAllGallery = false;
     let currentGalleryIdx = 0;
+
+    function getVisibleGalleryIndices() {
+      const indices = [];
+      galleryItems.forEach((item, i) => {
+        if (activeGalleryCategory === 'all' || item.cat === activeGalleryCategory) {
+          indices.push(i);
+        }
+      });
+      return indices;
+    }
+
+    function renderHistoryWall() {
+      const grid = document.getElementById('history-wall-grid');
+      const moreWrap = document.getElementById('history-wall-more-wrap');
+      const moreBtn = document.getElementById('history-wall-more-btn');
+      if (!grid) return;
+
+      const matching = getVisibleGalleryIndices();
+      const limit = (activeGalleryCategory === 'all' && !showAllGallery) ? 12 : matching.length;
+      const toRender = matching.slice(0, limit);
+
+      grid.innerHTML = toRender.map((idx) => {
+        const item = galleryItems[idx];
+        return `
+          <div onclick="openGalleryLightbox(${idx})" class="relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300 cursor-pointer group bg-zinc-950 aspect-[4/3] border border-white/10">
+            <img loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition duration-700" src="${item.src}" alt="${item.title}">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300 flex items-end p-5">
+              <div class="text-white text-xs space-y-1">
+                <span class="font-bold block text-sm text-retroAmber font-display leading-snug">${item.title}</span>
+                <span class="font-light text-retroCream/85 line-clamp-2 block">${item.desc}</span>
+                <span class="font-mono text-[10px] text-retroCream/60 block pt-0.5">${item.credit}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (moreWrap && moreBtn) {
+        if (activeGalleryCategory === 'all' && matching.length > 12) {
+          moreWrap.classList.remove('hidden');
+          moreBtn.innerHTML = showAllGallery
+            ? '<span>Show Fewer Photos</span><span>↑</span>'
+            : `<span>View All ${matching.length} Photographs</span><span>↓</span>`;
+        } else {
+          moreWrap.classList.add('hidden');
+        }
+      }
+    }
+
+    function filterHistoryWall(cat) {
+      activeGalleryCategory = cat;
+      document.querySelectorAll('.gal-filter-btn').forEach((btn) => {
+        const active = btn.dataset.galCat === cat;
+        if (active) {
+          btn.className = 'gal-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-retroOrange text-retroNavy shadow transition-all';
+        } else {
+          btn.className = 'gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-retroCream/80 hover:text-white border border-white/10 transition-all';
+        }
+      });
+      renderHistoryWall();
+    }
+
+    function toggleShowAllGallery() {
+      showAllGallery = !showAllGallery;
+      renderHistoryWall();
+    }
 
     function openGalleryLightbox(idx) {
       currentGalleryIdx = idx;
@@ -2401,8 +2580,13 @@
     function updateGalleryLightbox() {
       const item = galleryItems[currentGalleryIdx];
       document.getElementById('lightbox-gallery-img').src = item.src;
+      document.getElementById('lightbox-gallery-img').alt = item.title;
       document.getElementById('lightbox-gallery-title').innerText = item.title;
       document.getElementById('lightbox-gallery-desc').innerText = item.desc;
+      const creditEl = document.getElementById('lightbox-gallery-credit');
+      if (creditEl) creditEl.innerText = item.credit || '';
+      const counterEl = document.getElementById('lightbox-gallery-counter');
+      if (counterEl) counterEl.innerText = `${currentGalleryIdx + 1} / ${galleryItems.length}`;
     }
 
     function navigateGallery(direction, event) {
@@ -2411,12 +2595,21 @@
       updateGalleryLightbox();
     }
 
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('gallery-lightbox');
+      if (!lb || lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeGalleryLightbox();
+      if (e.key === 'ArrowRight') navigateGallery(1);
+      if (e.key === 'ArrowLeft') navigateGallery(-1);
+    });
+
     // On Load Initializations
     window.addEventListener('DOMContentLoaded', () => {
       initGlobe();
       loadLiveGuestbookPins();
       initGpsRouteTour();
       handleCheckinUrlParams();
+      renderHistoryWall();
     });
   </script>
 
